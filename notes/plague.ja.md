@@ -1,14 +1,14 @@
 ---
 topic: ペスト / plague (Yersinia pestis)
 slug: plague
-updated: 2026-11-16
+updated: 2026-11-23
 ---
 
 # 🌱 生きたノート: ペスト（Yersinia pestis） (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-16 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-11-23 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -191,6 +191,12 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 
 ## 🪵 更新ログ
 <!-- LN:LOG:START -->
+
+### ⏳ 2026-11-23 収集分 (2件・織り待ち)
+
+- **A single-dose membrane-anchored F1/LcrV mRNA vaccine confers protection against pneumonic plague: a preclinical study.** — Cohen H, Levy Y, Gur D et al. *EBioMedicine* (2026). PMID [43050906](https://pubmed.ncbi.nlm.nih.gov/43050906/) / [DOI](https://doi.org/10.1016/j.ebiom.2026.106555)
+  - 抄録: The success of mRNA-lipid nanoparticle (LNP) platforms has prompted significant interest in their application against bacterial pathogens. However, adapting these platforms requires optimising host-expressed antigen structure to ensure robust immunogenicity. While membrane anchoring enhances the eff…
+- **A one-shot mRNA-LNP vaccine approach to prevent plague?** — Na J, Walker MJ *EBioMedicine* (2026). PMID [43044422](https://pubmed.ncbi.nlm.nih.gov/43044422/) / [DOI](https://doi.org/10.1016/j.ebiom.2026.106567)
 
 ### ⏳ 2026-11-16 収集分 (1件・織り待ち)
 
