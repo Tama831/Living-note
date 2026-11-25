@@ -1,7 +1,7 @@
 ---
 topic: Copilot活用 (ヘルスケア) / copilot in healthcare
 slug: copilot-healthcare
-updated: 2026-11-18
+updated: 2026-11-25
 mode: hybrid (エビデンス=PubMed自動収集・週次 / 製品・制度・活用術=手織り)
 ---
 
@@ -9,7 +9,7 @@ mode: hybrid (エビデンス=PubMed自動収集・週次 / 製品・制度・�
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-18 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-11-25 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -266,6 +266,32 @@ Microsoft は多数の AI 製品に Copilot の名を与えており、**どの 
 
 ## 🆕 新着ログ
 <!-- LN:LOG:START -->
+
+### ⏳ 2026-11-25 収集分 (12件・織り待ち)
+
+- **Artificial intelligence as a tool in primary care practice: From burnout to breakthrough.** — Wong E *Can Fam Physician* (2026). PMID [43078637](https://pubmed.ncbi.nlm.nih.gov/43078637/) / [DOI](https://doi.org/10.46747/cfp.721112673)
+  - 抄録: To provide family physicians with a practical overview of artificial intelligence (AI) applications in primary care practice and their potential to address burnout, improve workflow, support clinical decision making, and enhance patient care. A comprehensive narrative review of AI tools in primary c…
+- **Rapid comparative evaluation of 2 ambient artificial intelligence applications in a learning health system.** — Dorr DA, Joslin T, Young E et al. *J Am Med Inform Assoc* (2026). PMID [43077293](https://pubmed.ncbi.nlm.nih.gov/43077293/) / [DOI](https://doi.org/10.1093/jamia/ocag192)
+  - 抄録: To evaluate ambient Artificial Intelligence (AI) scribe systems (AAS) across multiple domains using a rapid learning health system (LHS) approach, including provider satisfaction, efficiency, documentation quality, usability, and patient sentiment. This LHS evaluation compared 2 AAS systems (Abridge…
+- **Ambient AI documentation for structured EMR import in ophthalmology: consultation time, physician gaze behaviour and comparative accuracy.** — Regitnig P, Hackl C, Rotter A et al. *Eye (Lond)* (2026). PMID [43073367](https://pubmed.ncbi.nlm.nih.gov/43073367/) / [DOI](https://doi.org/10.1038/s41433-026-05028-5)
+  - 抄録: EMR documentation contributes to physician workload and reduced patient-physician interaction, with ophthalmology particularly affected by specialist data requirements. This study compared ambient AI-assisted documentation for structured EMR import with conventional entry in standardised ophthalmic …
+- **[What digital scribes still have to prove. About goals, validation and clinical experience in the consultation room].** — Notermans FV, Van der Boon RMA, Silkens MEWM *Ned Tijdschr Geneeskd* (2026). PMID [43055319](https://pubmed.ncbi.nlm.nih.gov/43055319/)
+  - 抄録: The rapid pace with which digital scribes are being implemented in healthcare settings, outpaces scientific evaluation. Current validation efforts mainly focus on the scribes' technical performance, while offering limited insights into their actual impact on quality of care, workflow integration and…
+- **Artificial intelligence in pediatrics.** — Singer H, Gantwerker E *Curr Probl Pediatr Adolesc Health Care* (2026). PMID [43067579](https://pubmed.ncbi.nlm.nih.gov/43067579/) / [DOI](https://doi.org/10.1016/j.cppeds.2026.102011)
+  - 抄録: Artificial intelligence (AI) is already part of pediatric practice, particularly for triage, early detection, documentation, and point-of-care decision support. Some currently available tools perform at an expert level, including bone age estimation and fracture detection. Ambient documentation is e…
+- **Generative AI adoption is more widespread than predictive AI at US hospitals.** — Richwine C, Everson J, Nong P *Health Aff Sch* (2026). PMID [43061560](https://pubmed.ncbi.nlm.nih.gov/43061560/) / [DOI](https://doi.org/10.1093/haschl/qxag301)
+  - 抄録: Artificial intelligence (AI) adoption among U.S. hospitals has accelerated rapidly, yet national estimates of predictive and generative AI implementation across clinical and administrative settings remain limited. Using data from 2203 nonfederal acute care hospitals in the 2025 American Hospital Ass…
+- **Artificial intelligence in primary care: perceptions, implementation, and what it means for clinical practice.** — Chan CHY, Kirubaharan A, Oberkirsch J et al. *Fam Pract* (2026). PMID [43055135](https://pubmed.ncbi.nlm.nih.gov/43055135/) / [DOI](https://doi.org/10.1093/fampra/cmag094)
+  - 抄録: Artificial intelligence (AI) is increasingly integrated into primary care, yet its adoption is shaped by clinician and patient perceptions, workflow integration, and ethical and system-level considerations. The rapid evolution of generative AI introduces new opportunities and challenges that remain …
+- **Protocol for an EHR-embedded pragmatic randomized controlled trial of ambient AI to reduce nursing staff documentation time.** — Wieben A, Pfaff J, Baumann MR et al. *Contemp Clin Trials* (2026). PMID [43057368](https://pubmed.ncbi.nlm.nih.gov/43057368/) / [DOI](https://doi.org/10.1016/j.cct.2026.108534)
+  - 抄録: Documentation burden significantly impacts nursing workload and well-being, with nurses spending an estimated 20-40% of their time on documentation. Ambient AI technologies offer potential to reduce documentation time by mapping real-time nurse-patient conversations to structured EHR data entries wi…
+- **Listening to the future: pharmacy student and preceptor perspectives on ambient AI documentation in an ambulatory care APPE rotation.** — Lin KP, Koo J, Lerma H et al. *Curr Pharm Teach Learn* (2026). PMID [43056915](https://pubmed.ncbi.nlm.nih.gov/43056915/) / [DOI](https://doi.org/10.1016/j.cptl.2026.102851)
+  - 抄録: Artificial intelligence (AI) is increasingly integrated into healthcare workflows, including clinical documentation. As these technologies become widely adopted, pharmacy education must prepare students for an AI-integrated healthcare environment. This commentary presents the perspectives of two pha…
+- **Validation of Computer Vision in the Operating Room for Ambient Documentation.** — Nobuhara CK, Sakref Y, Forrester JD et al. *JAMA Surg* (2026). PMID [43050227](https://pubmed.ncbi.nlm.nih.gov/43050227/) / [DOI](https://doi.org/10.1001/jamasurg.2026.5500)
+- **Ambient AI as a Tool for Returning Time to Care.** — Stephens J, Babula B, McArthur M et al. *NEJM Catal Innov Care Deliv* (2026). PMID [43049313](https://pubmed.ncbi.nlm.nih.gov/43049313/) / [DOI](https://doi.org/10.1056/cat.26.0269)
+  - 抄録: Ambient AI scribes offer the ability to return clinician time to the patient encounter by taking on a meaningful share of the documentation work that pulled clinicians away from patients in the first place. The question now is whether that returned time benefits the clinicians who need it the most a…
+- **Clinical readiness of artificial intelligence in urology and andrology: A PubMed-indexed scoping review and evidence map.** — Liegertová M, Hujová A, Vostrý M et al. *Ther Adv Urol* (2026). PMID [43047875](https://pubmed.ncbi.nlm.nih.gov/43047875/) / [DOI](https://doi.org/10.1177/17562872261496667)
+  - 抄録: Artificial intelligence is widely reported across urology and andrology, but publication volume does not show which applications are ready for supervised clinical evaluation. To map the PubMed-indexed clinical literature on artificial intelligence in urology and andrology and identify use cases with…
 
 ### ⏳ 2026-11-18 収集分 (11件・織り待ち)
 

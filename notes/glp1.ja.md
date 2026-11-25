@@ -1,14 +1,14 @@
 ---
 topic: GLP-1受容体作動薬 / GLP-1 receptor agonists
 slug: glp1
-updated: 2026-11-18
+updated: 2026-11-25
 ---
 
 # 💉 生きたノート: GLP-1受容体作動薬 (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-18 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-11-25 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -76,6 +76,32 @@ updated: 2026-11-18
 
 ## 🪵 更新ログ
 <!-- LN:LOG:START -->
+
+### ⏳ 2026-11-25 収集分 (12件・織り待ち)
+
+- **Dose-formulation risk gradients of gastrointestinal adverse events with subcutaneous and oral semaglutide in type 2 diabetes: a systematic review and dose-response network meta-analysis.** — Yue D, Xu B, Lai H et al. *Front Endocrinol (Lausanne)* (2026). PMID [43080482](https://pubmed.ncbi.nlm.nih.gov/43080482/) / [DOI](https://doi.org/10.3389/fendo.2026.1981282)
+  - 抄録: To quantify formulation- and dose-dependent risk gradients of gastrointestinal adverse events (GI AEs) with subcutaneous and oral semaglutide in adults with type 2 diabetes mellitus (T2DM) and assess follow-up duration as a potential moderator, to inform hypothesis-generating clinical considerations…
+- **The pharmacogenetic landscape of glucagon like peptide-1 receptor agonist response: a systematic review and meta-analysis of genetic variants associated with efficacy and safety.** — Sridharan K, Sivaramakrishnan G *Pharmacogenet Genomics* (2027). PMID [43080224](https://pubmed.ncbi.nlm.nih.gov/43080224/) / [DOI](https://doi.org/10.1097/fpc.0000000000000615)
+- **Sarcopenia Assessment in Patients Post Metabolic Surgery With Suboptimal Weight Loss and Outcomes of Subsequent Liraglutide 3.0 mg.** — Stanley C, Slee A, Jassil FC et al. *J Cachexia Sarcopenia Muscle* (2026). PMID [43080012](https://pubmed.ncbi.nlm.nih.gov/43080012/) / [DOI](https://doi.org/10.1002/jcsm.70428)
+  - 抄録: Sarcopenia risk in post-metabolic surgery populations and in patients subsequently treated with Glucagon-like peptide-1 (GLP-1) RA raises clinical concern due to potential long-term risks of muscle atrophy, frailty and disability. The aims of secondary data analysis from the BARI-OPTIMISE trial were…
+- **Glucagon-like peptide-1 receptor agonists and eye-related outcomes - A systematic review and meta-analysis. OphthoEvidence Report 1.** — Lima JP, Chowdhury SR, Islam N et al. *Ophthalmology* (2026). PMID [43078246](https://pubmed.ncbi.nlm.nih.gov/43078246/) / [DOI](https://doi.org/10.1016/j.ophtha.2026.11.029)
+  - 抄録: Systematic review and meta-analysis of randomized trials examining the association between glucagon-like peptide-1 receptor agonists (GLP-1 RAs) use across all clinical indications and ocular outcomes. GLP-1 RAs are widely used to manage diabetes, obesity, and other cardiometabolic conditions. Howev…
+- **Complementary Metabolic Effects of Exercise and GLP-1-Based Pharmacotherapy in Type 2 Diabetes: A Systematic Review and Multilevel Meta-Analysis.** — Dong Y, Wan B, Ma X et al. *Diabetes Obes Metab* (2026). PMID [43074480](https://pubmed.ncbi.nlm.nih.gov/43074480/) / [DOI](https://doi.org/10.1111/dom.71574)
+  - 抄録: To assess exercise added to glucagon-like peptide-1 (GLP-1)-based pharmacotherapy and pharmacotherapy added to care incorporating exercise or physical-activity advice in Type 2 diabetes. Five databases were searched through 6 October 2026. Two- and three-level random-effects models included selectiv…
+- **Strengths and limitations of synthetic versus reference semaglutide in Indian adults with type 2 diabetes or obesity: A systematic review and critical appraisal of published phase III evidence.** — Singh AK, Singh A, Singh R et al. *Diabetes Metab Syndr* (2026). PMID [43072348](https://pubmed.ncbi.nlm.nih.gov/43072348/) / [DOI](https://doi.org/10.1016/j.dsx.2026.103509)
+  - 抄録: To date, eight randomized Indian Phase III trials have compared chemically synthesized injectable semaglutide with reference products. We systematically reviewed their efficacy, dose exposure, safety, immunogenicity, reporting, and risk of bias. We searched PubMed through 10 September 2026 and suppl…
+- **Effect of GLP-1 Receptor Agonist Therapy on Spinal Fusion Outcomes: A Systematic Review and Meta-Analysis.** — Shaikh S, Coban D, Abdelmalek G et al. *J Am Acad Orthop Surg* (2026). PMID [43070991](https://pubmed.ncbi.nlm.nih.gov/43070991/) / [DOI](https://doi.org/10.5435/jaaos-d-25-01552)
+  - 抄録: Spinal fusion remains the benchmark procedure for degenerative spine disease, but outcomes are frequently limited by complications such as pseudarthrosis and revision surgery. With the rise in glucagon-like peptide-1 receptor agonist (GLP-1 RA) use for diabetes and weight management, interest has gr…
+- **Repurposing glucagon-like peptide-1 receptor agonists in inflammatory bowel disease: clinical and metabolic outcomes from a systematic review and meta-analysis.** — Mademlis C, Patoulias D, Kefas A et al. *Ann Gastroenterol* (2026). PMID [43065737](https://pubmed.ncbi.nlm.nih.gov/43065737/) / [DOI](https://doi.org/10.20524/aog.2026.1115)
+  - 抄録: Obesity is increasingly prevalent among individuals with inflammatory bowel disease (IBD). Glucagon-like peptide-1 receptor agonists (GLP-1RAs) induce clinically meaningful weight loss and may exert anti-inflammatory effects in the gut, but their effectiveness in modifying the course of IBD remains …
+- **Ocular Outcomes of Glucagon-Like Peptide-1 Receptor Agonists Versus Sodium-Glucose Cotransporter-2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis of Real-World Evidence.** — Abu Sabah S, Bargaa I, Alharthi HA et al. *Cureus* (2026). PMID [43061344](https://pubmed.ncbi.nlm.nih.gov/43061344/) / [DOI](https://doi.org/10.7759/cureus.118203)
+  - 抄録: While sodium-glucose cotransporter-2 inhibitors (SGLT2is) and glucagon-like peptide-1 receptor agonists (GLP-1RAs) offer proven cardiometabolic benefits, clinical evidence regarding their comparative ocular safety remains complex and contradictory. This study aimed to evaluate the ocular outcomes of…
+- **Testosterone Added to Incretin Therapy in Men With Overweight or Obesity: A Systematic Review of Body Composition Evidence and Gaps.** — Bruna-Mejías A, Valenzuela-Fuenzalida JJ, Oyanedel G et al. *Diabetes Obes Metab* (2026). PMID [43058082](https://pubmed.ncbi.nlm.nih.gov/43058082/) / [DOI](https://doi.org/10.1111/dom.71565)
+  - 抄録: To characterize body-composition evidence and muscle and safety gaps for testosterone replacement therapy (TRT) added to incretin treatment in men with overweight or obesity and hypogonadism. PROSPERO CRD420261489220. Seven databases and two registries were searched through 4 September 2026; citatio…
+- **GLP-1 Receptor Agonists and the Risk of Glaucoma and Ocular Hypertension: A Systematic Review and Meta-Analysis.** — Alotaibi HA, Alshaibani AK, Alzahrani RM et al. *Semin Ophthalmol* (2026). PMID [43052191](https://pubmed.ncbi.nlm.nih.gov/43052191/) / [DOI](https://doi.org/10.1080/08820538.2026.2767204)
+  - 抄録: Whether glucagon-like peptide-1 receptor agonist (GLP-1RA) use is associated with a lower risk of incident glaucoma or ocular hypertension (OHT) in adults, and whether the association differs by diabetes status or comparator. Glaucoma is the leading cause of irreversible blindness worldwide, and eve…
+- **Weight-loss effects of GLP-1 receptor agonists in reproductive-age women with overweight or obesity and polycystic ovary syndrome: a systematic review and meta-analysis of randomized controlled trials.** — Wu HY, Zhang M, Yao F *Minerva Endocrinol (Torino)* (2026). PMID [43046905](https://pubmed.ncbi.nlm.nih.gov/43046905/) / [DOI](https://doi.org/10.23736/s2724-6507.26.04588-4)
+  - 抄録: In reproductive-aged women with polycystic ovary syndrome, overweight or obesity exacerbates metabolic and reproductive risks; lifestyle interventions and metformin have limited weight-loss effects, and more effective pharmacological weight-loss strategies are urgently needed. The aim of this articl…
 
 ### ⏳ 2026-11-18 収集分 (16件・織り待ち)
 

@@ -1,14 +1,14 @@
 ---
 topic: フッ化水素酸曝露 / hydrofluoric acid exposure
 slug: hydrofluoric-acid
-updated: 2026-11-11
+updated: 2026-11-25
 ---
 
 # 🧪 生きたノート: フッ化水素酸曝露の治療とマネジメント (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-18 JST — 新着なし (ノートは前回のまま)。**
+> がここに push されます。**最終チェック: 2026-11-25 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -99,6 +99,11 @@ HF (pKa≈3.2) は酸としては弱く、腐食性の顔は塩酸に劣る。�
 
 ## 🪵 更新ログ
 <!-- LN:LOG:START -->
+
+### ⏳ 2026-11-25 収集分 (1件・織り待ち)
+
+- **Fluoride-Free Siloxane Circularity at Room Temperature: Tetrabutylammonium Hydroxide as a Dual-Functional De- and Repolymerization Initiator for Silicone Oils, Elastomers, and Hybrid Coatings.** — Fischer C, Zupaniec D, Lau D et al. *ACS Omega* (2026). PMID [43065869](https://pubmed.ncbi.nlm.nih.gov/43065869/) / [DOI](https://doi.org/10.1021/acsomega.6c07298)
+  - 抄録: With increasing EU restrictions on fluoride chemistries and their toxicity related to the potential generation of hydrofluoric acid (HF) as well as their corrosivity, there is an urgent need to develop fluoride-free depolymerization methods to enable safe and sustainable siloxane recycling. In this …
 
 ### ⏳ 2026-11-11 収集分 (1件・織り待ち)
 
