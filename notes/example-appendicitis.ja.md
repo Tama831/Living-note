@@ -1,14 +1,14 @@
 ---
 topic: 虫垂炎 / appendicitis
 slug: appendicitis
-updated: 2026-11-25
+updated: 2026-12-02
 ---
 
 # 🌱 生きたノート: 虫垂炎 (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-25 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-12-02 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -17,10 +17,10 @@ updated: 2026-11-25
 ## 📌 5行サマリ
 <!-- LN:SUMMARY:START -->
 - 虫垂炎は外科的急腹症で最も多い。生涯リスク6-9%、ピーク10-19歳。病態は「栄養-マイクロバイオーム-遺伝軸」で捉えられ、非複雑性と複雑性はサイトカイン像が異なる「二つの病気」かもしれない (Ryoo / Han 2026)。微生物は培養菌 (小児複雑性で大腸菌最多・確実性低, Almeida-Gomes 2026)・細菌叢・ウイルスの三層で語られるが、**ウイルス関与も自然軽快の機序も仮説止まり** (Berikkhanov 2026)
-- 診断は「**一つの検査で決めない・一時点で決めない**」へ収束: Alvarado は単独使用不可、連続型 pARC > 固定加点式、早期の曖昧例は**観察して測り直す** (単発 AAS の AUROC 0.629 → ∆AAS 0.932)。さらに**スコアは集団を越えて持ち運べない** — 小児で特異度に強い AIR も妊婦では AUC 0.752 にとどまる (Tchouala Tchakoute / Lastunen / Tavakoli 2026)
-- 画像は院内 CT 最強・妊婦 MRI (感度0.95/特異度0.97)・POCUS は rule-in 専用。AI/ML の高い AUC は**「臨床準備度より方法論の脆さ」の表れ** — 較正・外部検証・臨床有用性の報告が欠ける (Bašković & Pogorelić 2026)。土俵は精度競争から一次医療での振り分けへ (Hogervorst 2026, NCT06762275)
-- 非穿孔性の手術 vs 抗菌薬は shared decision-making だが、**時間軸で像が変わる** — 2年超追跡では NOM 失敗38.9%・虫垂切除到達36.3%、一方でコスト優位は €1535 と長期でも保たれる (Kahana 2026)。ウイルス症状・検査陽性は適応のある抗菌薬・手術を控える理由にならない (Berikkhanov 2026)。手術側は腹腔鏡が gold standard (WSES 2025 準拠, Štefanová 2026) — 小児でも創部感染・腸閉塞・再手術・在院で開腹に勝り、**腹腔内膿瘍は同等** (Bardisi 2026, 25研究・大半は観察研究)
-- 複雑性は**個別化 step-up** (静注抗菌薬+経皮ドレナージ → 切除)。術後抗菌薬は**3日経口が静注に非劣性** (膿瘍 6.8% vs 4.9%・在院 -41時間・再入院 +4.7%, Abdirahman Mohamud 2026)。interval appendectomy の判断軸は年齢連動の腫瘍リスクへ — IA 例の虫垂腫瘍 12.2%、**40歳以上 15.2% vs 未満 2.1%** (Wu 2026, 閾値は未確立)。蔵書3本→47本、living evidence map (Kleindienst 2026) と同型の「生きたレビュー」が要る速度
+- 診断は「**一つの検査で決めない・一時点で決めない**」へ収束: Alvarado は単独使用不可、連続型 pARC > 固定加点式、早期の曖昧例は**観察して測り直す** (単発 AAS の AUROC 0.629 → ∆AAS 0.932)。**スコアは集団を越えて持ち運べない** (妊婦の AIR は AUC 0.752, Tavakoli 2026)。逆向きの落とし穴として、**切ったあとも熱と腹痛が続くなら診断を開き直す** (Behçet 病, Shi 2026)
+- 画像は院内 CT 最強。妊婦は**超音波が先・MRI が次** (MRI 感度0.95/特異度0.97・陰性 MRI の見落とし報告なし, Habiro Alves / Khalaji 2026)。POCUS は rule-in 専用。AI/ML の高い AUC は**「臨床準備度より方法論の脆さ」の表れ** — 較正・外部検証・臨床有用性の報告が欠ける (Bašković & Pogorelić 2026)。土俵は精度競争から一次医療での振り分けへ (Hogervorst 2026, NCT06762275)
+- 非穿孔性の手術 vs 抗菌薬は shared decision-making だが、**時間軸で像が変わる** — 2年超で NOM 失敗38.9%・コスト優位は長期でも保たれる (Kahana 2026)。小児8 RCT でも1年の手術回避は62.5-70.0%で、**確実な根治は手術側** (Hamodat 2026)。ERAT は技術成功>95%でも再発が多く**まだ研究段階** (Rehné Jensen 2026)。腹腔鏡は小児でも創部感染・腸閉塞・再手術・在院で開腹に勝り、**腹腔内膿瘍は同等** (Bardisi 2026, 大半は観察研究)
+- 周術期は「抗菌薬で時間を稼いで24時間以内に切る」・**非複雑性の術後抗菌薬は不要へ** (Feltracco 2026)。複雑性は**個別化 step-up**、術後は**3日経口が静注に非劣性** (膿瘍 6.8% vs 4.9%・在院 -41時間・再入院 +4.7%, Abdirahman Mohamud 2026)。interval appendectomy の判断軸は年齢連動の腫瘍リスクへ (**40歳以上 15.2% vs 未満 2.1%**, Wu 2026)。蔵書3本→52本
 <!-- LN:SUMMARY:END -->
 
 ## 🧵 横断まとめ
@@ -31,6 +31,12 @@ updated: 2026-11-25
 0.96-1.0・特異度 0.91-1.0 と全対象集団で最強。妊婦は MRI が代替の軸 (Danawar 2026) — この
 位置づけは34研究の更新メタ解析 (Habiro Alves 2026) で**感度0.95・特異度0.97 (AUC 0.961) の
 定量的裏付け**を得て、「超音波不確定例に続く第二選択の標準」として推奨されるに至った。
+2020-2025年の研究に絞って読み直した系統的レビュー (Khalaji 2026, 12研究・妊婦1610例・QUADAS-2 評価)
+も同じ像を返す — 感度はおおむね80-100%、特異度は多くが90%超で、**陰性 MRI が後に見落としと
+判明した例を報告した研究は一つもなかった**。著者らは**「超音波が先・MRI が次」** (超音波が診断に
+至らないか、臨床的な疑いと食い違うときに MRI) の経路を支持し、**MRI を第一選択とする根拠はない**
+とも明言する。ただし量的統合はしておらず、撮像プロトコル・診断基準の異質性と、妊娠週数別の解析の
+欠如は残る。
 「US は術者依存」という指摘は POCUS 時代に定量化された: 救急医による POCUS は感度0.78・
 特異度0.89 で、**陽性なら rule-in に使えるが陰性では除外できず**、fellowship 訓練の有無で
 精度が変わる (Kamal 2026, 15研究メタ解析)。
@@ -51,7 +57,8 @@ updated: 2026-11-25
 99.1%→36.8% に落ち、特異度は 42.4%→97.0% に上がる。妊娠に伴う白血球・CRP の生理的変化を思えば
 炎症反応ベースのスコアが揺れるのは自然で、著者らも**単独診断ではなく臨床評価の補助**と結論し、
 妊婦専用のカットオフを前向き多施設研究で定めるよう求めている。妊婦では「スコアで絞って MRI で
-決める」という前段の構図が、数字の上でも裏打ちされた形である。ただし 5研究と少なく、信頼区間も広い。
+決める」という前段の構図が、数字の上でも裏打ちされた形である (その後段の「US が先・MRI が次」は
+Khalaji 2026 が再確認)。ただし 5研究と少なく、信頼区間も広い。
 
 2026-09 の新着は、この脱・スコア単独の流れに**「時間」という次元**を加えた。成人の早期・判断困難例
 (early equivocal) だけを集めた DIAMOND trial 観察群の二次解析 (Lastunen 2026, 83例) によれば、
@@ -106,19 +113,38 @@ GP の臨床判断と本人・保護者の希望で選ぶ、≥50 mg/L は即時
 **鮮血便**で発症し、壊死性腸炎 (NEC) が疑われる状況で、開腹して急性虫垂炎が見つかった症例報告
 (Kılıç 2026)。新生児虫垂炎は極めて稀で、診断の遅れと穿孔のリスクが高い。著者らは**血便に腹部膨満・
 腸閉塞/イレウス所見を伴う新生児では鑑別に入れる**よう求めている (1例報告であり頻度は語れない)。
+もう一つの逆向きは、**虫垂炎の診断そのものが別の病気を覆い隠す**ことである。12歳女児が急性化膿性
+虫垂炎として虫垂切除を受けたのち、術後も発熱と腹痛を繰り返し、反復する口腔潰瘍・陰部潰瘍・皮疹と
+針反応 (pathergy) 陽性から **Behçet 病**と最終診断された症例報告 (Shi 2026)。消化管に病変が及ぶ
+Behçet 病は腹痛・下痢・血便で虫垂炎や炎症性腸疾患と紛らわしく、小児の初期像は不完全で認識が
+遅れやすい。**手術で「答えが出た」あとも症状が続くなら、診断を開き直す** — 口腔・陰部潰瘍や皮疹
+といった腹部の外の所見が手がかりになる (1例報告)。
 
 ### 治療
 **非穿孔性 (uncomplicated)**: 虫垂切除と抗菌薬先行の両方が選択肢で、糞石の有無を見た上での
 shared decision-making が型 (Talan & Di Saverio 2021) — この骨格は不変だが、2026年の新着で
 議論は三方向に深まった。(1) **小児・思春期**でも抗菌薬 vs 手術の RCT メタ解析が登場した
 (Allocati 2026) が、予測区間を考慮すると結論の頑健性に疑義との指摘が付いた (Nasri & Dziri
-2026)。(2) さらに一歩進んで**「抗菌薬自体が要るのか」を問う抗菌薬 vs 無投薬観察のメタ解析**
+2026)。その後の更新版メタ解析 (Hamodat 2026, PROSPERO 登録・8 RCT・1920児・RoB 2/GRADE 評価、
+検索は2026年7-10月まで) は、統合できない数字は統合しないという慎重な作りで、**1年時点の比較試験
+2件はどちらも手術を支持** (複合エンドポイントが異なるため非統合)、**NOM で1年時点に手術を避けられた
+のは 62.5-70.0%** (3試験)、合併症は不確実 (RR 1.61, 95%CI 0.63-4.13; I² 54.9%)、在院と日常復帰には
+有意差なし、と整理した。結論は「**確実な根治は手術、NOM は選ばれた子で手術を避けうるが失敗・再発の
+リスクを抱える**」で、家族にこのトレードオフと統合エビデンスの限界を伝えるよう求めている。
+(2) さらに一歩進んで**「抗菌薬自体が要るのか」を問う抗菌薬 vs 無投薬観察のメタ解析**
 (Lin 2026) が現れ、小児の至適レジメン比較 (Kakar 2026) も続く。なぜ一部が抗菌薬なしでも
 治まるのか — その生物学はまだ説明されておらず、ウイルス性だから自然に引くという筋書きも
 証明されていない (Berikkhanov 2026, 後述)。(3) **費用対効果**は保存的
 治療が優位 (手術は16.5-83%高コスト、Farhad 2026)。患者選択・アルゴリズムの整理は narrative
 review 群 (Rincon Mora / Baana / Lehovsky & Hall / 小児は Hong, いずれも2026) で進み、小児では
 **内視鏡的虫垂治療 (ERAT) が手術・抗菌薬に続く第三の選択肢**として論じられ始めた (Hong 2026)。
+ただし ERAT を批判的に吟味した総説 (Rehné Jensen & Penninga 2026, 対象年齢を限らない) は、選ばれた
+患者での技術成功率は95%を超えるものの、**技術的に成功しても持続する臨床的成功とは限らない**とする —
+再発は RCT で3年 14.5%、比較観察研究で1年 24%、腹腔鏡下虫垂切除と比べたメタ解析 (抄録では書誌が
+特定できず未確認) では治療成功が低く (OR 0.15, 95%CI 0.04-0.57)、再発が多い (OR 7.68, 2.32-25.46)。
+しかも**虫垂を残すので病理検査ができず、虫垂腫瘍を見逃す懸念**がある (後述の腫瘍リスク軸と衝突する)。
+根拠はアジアの専門施設に偏り、専門的な内視鏡の技量・設備・処置枠も要るため、著者らは ERAT を
+**確立した代替ではなく研究段階の治療**と位置づけた。
 エビデンス増加が速すぎるため、分野全体を living systematic review で追う evidence map
 (Kleindienst 2026) まで登場した。手術は依然第一選択の位置で腹腔鏡が標準 (Vidarsdottir 2025)。
 その「標準」は小児でも数字で確かめ直された: 18歳以下で腹腔鏡下虫垂切除 (LA) と開腹虫垂切除 (OA) を
@@ -144,11 +170,12 @@ WSES 2025 ガイドラインと ACS の手引きに沿って治療史と現行�
 3883例・うち3件が RCT、5件が小児、追跡中央値33.6ヶ月/最長312ヶ月) は別の像を返す:
 **NOM の長期失敗率は 38.9% (95%CI 31.1-46.7)、RCT に限れば 44.4% (41.4-47.4)、NOM 後に虫垂切除へ
 至った割合は 36.3% (28.9-43.7)**。つまり「1年時点で8割成功」の話は、**数年単位では『4割前後が結局
-手術に行き着く』という説明に置き換わる** — SDM で患者に渡す数字そのものが変わる。上記の総説
-(Štefanová & Sákra 2026) も、一次抗菌薬治療を「選ばれた患者での妥当な代替」と認めつつ**長期再発率は
-相当高い**と明記しており、ガイドライン準拠の総説の側でもこの数字が前提になりつつある。一方で費用は
-長期でも NOM 優位が保たれ (**差 €1535, 95%CI -1892〜-1178**)、Farhad 2026 の「12ヶ月止まり」という
-限界を一段延ばした。NOM 中に見つかる虫垂腫瘍は約0.3%で、後述の腫瘍リスク軸とも接続する。
+手術に行き着く』という説明に置き換わる** — SDM で患者に渡す数字そのものが変わる。小児 RCT の
+1年時点の手術回避 62.5-70.0% (Hamodat 2026) も、この長期像と矛盾しない入口の数字として読める。
+上記の総説 (Štefanová & Sákra 2026) も、一次抗菌薬治療を「選ばれた患者での妥当な代替」と認めつつ
+**長期再発率は相当高い**と明記しており、ガイドライン準拠の総説の側でもこの数字が前提になりつつある。
+一方で費用は長期でも NOM 優位が保たれ (**差 €1535, 95%CI -1892〜-1178**)、Farhad 2026 の「12ヶ月止まり」
+という限界を一段延ばした。NOM 中に見つかる虫垂腫瘍は約0.3%で、後述の腫瘍リスク軸とも接続する。
 ただし非 RCT 6件が混在し「失敗」の定義も研究間で揺れるため、この4割という数字は**再発の重症度・
 QOL・満足度を伴わない粗い指標**である点は留意が要る。
 
@@ -171,6 +198,8 @@ appendectomy (IA) を受けた成人を集めた系統的レビュー・メタ�
 3研究のみで年齢の切り方も揃わず、著者らも**年齢による一律の推奨は控え、個別の患者選択の材料**に
 とどめている。非複雑性の NOM 中に見つかる腫瘍が約0.3% (Kahana 2026) であることとの桁の違いも、
 病型 (非複雑性 vs 複雑性) と母集団 (NOM 全体 vs IA 選択例) の違いとして読む必要がある。
+逆に、虫垂を残す治療 — 抗菌薬による NOM や ERAT — では、この**病理による発見の機会そのものが
+失われる** (Rehné Jensen 2026 が ERAT について指摘)。
 この腫瘍リスクの軸は虫垂の外 — 大腸 — にも伸びる: **40歳以上では虫垂炎後の
 大腸腫瘍の発見率 0.5-34.6%・リスク上昇 1.2-38.5倍**と報告される (Spota 2026, scoping review
 17研究) が、全て後ろ向きでフォローアップ標準の推奨には至らず、前向き研究の枠組み提案に
@@ -182,15 +211,23 @@ appendectomy (IA) を受けた成人を集めた系統的レビュー・メタ�
 術式を腹腔鏡に替えても膿瘍は減らない (Bardisi 2026) —、修正 ERAS プロトコルの RCT で在院期間短縮
 (Calderón-Alvarado 2026) と、「切った後」の最適化が
 進んでいる — 疼痛管理・感染予防・退院支援を担う**看護ケアの evidence-based 統合** (Stansell
-2026) もこの列に加わった。術後抗菌薬の stewardship には、「期間」(Ozen 2026) に続いて**「経路」**の
-軸が加わった。デンマーク12病院のプラグマティックな非盲検クラスター・ランダム化クロスオーバー非劣性試験
-(Abdirahman Mohamud 2026, NCT04803422) は、腹腔鏡下虫垂切除を受けた複雑性虫垂炎の成人1021例
-(経口567・静注454) で、**3日間の経口抗菌薬が静注に対し30日腹腔内膿瘍で非劣性**であることを示した
-(ITT で 6.8% vs 4.9%、絶対差 1.9%・90%CI -0.4〜4.2、非劣性マージン5ポイント。per-protocol でも
-4.9% vs 3.0%)。経口群は**在院が 41.1時間短縮**した一方、**再入院は 4.7% 増えた** (95%CI 0.5-8.9)。
-著者らは臨床的に安定した患者のルーチン選択肢として推すが、膿瘍の点推定は一貫して経口側でやや高く、
-「早く帰れる代わりに戻ってくる人が少し増える」というトレードオフは、患者に渡す説明の数字として
-添えておきたい。抄録からは使用薬剤も、再入院の中身 (膿瘍か他の理由か) も読み取れない。
+2026) もこの列に加わった。小児の非複雑性に絞って手術と周術期の変遷をまとめた総説 (Feltracco &
+Bence 2026) は、この最適化がどこまで来たかを一望させる: 腹腔鏡は疼痛・在院・回復・創部感染で
+開腹に勝って標準となり (創部感染と在院は Bardisi 2026 の数字とも合う)、単孔式 (SILS)・内視鏡・
+ロボットの変法は低侵襲と整容を伸ばすが、費用と資源が壁になる。周術期では、**抗菌薬を始めたうえで
+なら診断から24時間以内の待機的虫垂切除は安全**とされ、虫垂炎は「すぐ切る緊急」から「抗菌薬で
+時間を稼いで切る準緊急」へ移った。術前抗菌薬は標準のまま、**非複雑性の術後抗菌薬はもはや推奨
+されず**、ERAS と外来経路で**当日退院**も可能になっている。ナラティブな章立ての総説で、個々の
+主張の根拠の強さは抄録からは読めない。
+術後抗菌薬の stewardship には、「要るか」(非複雑性では不要へ, Feltracco 2026)・「期間」(Ozen 2026) に
+続いて**「経路」**の軸が加わった。デンマーク12病院のプラグマティックな非盲検クラスター・ランダム化
+クロスオーバー非劣性試験 (Abdirahman Mohamud 2026, NCT04803422) は、腹腔鏡下虫垂切除を受けた複雑性
+虫垂炎の成人1021例 (経口567・静注454) で、**3日間の経口抗菌薬が静注に対し30日腹腔内膿瘍で非劣性**で
+あることを示した (ITT で 6.8% vs 4.9%、絶対差 1.9%・90%CI -0.4〜4.2、非劣性マージン5ポイント。
+per-protocol でも 4.9% vs 3.0%)。経口群は**在院が 41.1時間短縮**した一方、**再入院は 4.7% 増えた**
+(95%CI 0.5-8.9)。著者らは臨床的に安定した患者のルーチン選択肢として推すが、膿瘍の点推定は一貫して
+経口側でやや高く、「早く帰れる代わりに戻ってくる人が少し増える」というトレードオフは、患者に渡す
+説明の数字として添えておきたい。抄録からは使用薬剤も、再入院の中身 (膿瘍か他の理由か) も読み取れない。
 
 抗菌薬を「どれだけ短く」「どの経路で」使うかの議論の手前には、「何を狙うか」という問いがある。小児複雑性虫垂炎の
 起炎菌を集めた系統的レビュー (Almeida-Gomes 2026, 12年間・観察コホート23研究) によれば、**最多は
@@ -253,7 +290,8 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 - 抗菌薬 vs 無投薬観察 (Lin 2026 が提起) の大規模 RCT — 「抗菌薬先行」の中身そのものの再検証
 - **自然軽快の生物学とウイルスの位置** — 抗菌薬なしで治まる非複雑性は何が違うのか。ウイルス前駆症状・検査陽性は
   独立した診断・予後価値を持つか。感染の時系列を局所炎症と転帰に結ぶ前向き研究が要る (Berikkhanov 2026 が枠組みを提示)
-- 小児 NOM 推奨の頑健性 — 予測区間問題 (Nasri & Dziri 2026) をクリアする追試。長期失敗率4割 (Kahana 2026, 9研究中5件が小児) との統合も要る
+- 小児 NOM 推奨の頑健性 — 予測区間問題 (Nasri & Dziri 2026) をクリアする追試。8 RCT の更新版 (Hamodat 2026) でも1年比較試験は
+  2件のみで複合エンドポイントが不揃いのため統合できず、合併症は不確実。長期失敗率4割 (Kahana 2026, 9研究中5件が小児) との統合も要る
 - **小児の腹腔鏡 vs 開腹の長期成績と病型別の比較** — 166,755例の大半は観察研究で RCT は7件 (Bardisi 2026)。癒着性腸閉塞・
   整容・費用の長期像、非複雑性/複雑性別の効果、膿瘍が術式で減らないなら何で減らすか (抗菌薬設計との接続)
 - 連続型リスクモデル pARC の外部検証と他集団への移植 — 固定加点式より優れるという知見 (Tchouala Tchakoute 2026) が
@@ -261,8 +299,9 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 - **∆AAS (観察して測り直す) の外部検証** — 最適な観察時間、閾値の妥当性 (Lastunen 2026 は n=83 の単一試験二次解析で
   閾値が内部データ由来)、小児・妊婦への移植、そして「時間差分」を pARC 型の連続モデルに組み込めるか
 - **妊婦専用の AIR カットオフ** — 5研究・I² 75.6% でカットオフが特異度を大きく動かす (Tavakoli 2026)。前向き多施設研究で
-  妊娠週数別の閾値を定め、MRI へ進む前段の振り分けにどう組み込むか
-- ERAT (内視鏡的虫垂治療) の小児での位置づけ — 手術・抗菌薬との比較試験 (Hong 2026 が提起)
+  妊娠週数別の閾値を定め、MRI へ進む前段の振り分けにどう組み込むか。MRI 側も撮像プロトコルの標準化と妊娠週数別の解析が要る (Khalaji 2026)
+- **ERAT (内視鏡的虫垂治療) の位置づけ** — 小児で第三の選択肢として提起 (Hong 2026) されたが、対象年齢を限らない吟味では研究段階
+  (Rehné Jensen 2026)。長期の無再発生存・その後の虫垂切除・腫瘍学的安全性 (病理が取れない)・費用・アジア外の医療体制での実施可能性を前向き多施設で
 - **interval appendectomy 適応の年齢閾値** — IA 例の虫垂腫瘍は 40歳以上 15.2% vs 未満 2.1% (Wu 2026) と差は出たが、年齢層別は
   3研究のみ・年齢の切り方が不揃い・分母は IA 選択例に限られる。保存的治療例全体での真の有病率と、画像所見を組み合わせた層別の定量化が要る
 - 40歳以上の虫垂炎後の大腸内視鏡フォロー — 適応・時期の前向き検証 (Spota 2026 が枠組みを提案)。IA の判断 (Wu 2026) と同じ年齢帯で一本化できるか
@@ -326,13 +365,18 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 45. **Abdirahman Mohamud A, Kleif J, Al-Rahimi HI et al.** Oral versus intravenous postoperative antibiotics after laparoscopic appendectomy following complicated appendicitis: an open-label cluster-randomized cluster-crossover multiperiod non-inferiority study. *Br J Surg* 2026;113(11). PMID [43021726](https://pubmed.ncbi.nlm.nih.gov/43021726/) / [DOI](https://doi.org/10.1093/bjs/znag141) — ClinicalTrials.gov [NCT04803422](https://clinicaltrials.gov/study/NCT04803422)・デンマーク12病院のプラグマティック非劣性試験
 46. **Wu ZJ, Wu MB, Ye YQ, Wang B.** Appendiceal neoplasm detection after interval appendectomy for complicated appendicitis in adults: a systematic review and age-stratified meta-analysis. *Int J Colorectal Dis* 2026;41(1). PMID [43020910](https://pubmed.ncbi.nlm.nih.gov/43020910/) / [DOI](https://doi.org/10.1007/s00384-026-05218-3)
 47. **Bardisi ES, Bin Saddiq BW, Morad AS et al.** Laparoscopic versus open appendectomy for appendicitis in children: a systematic review and meta-analysis. *BMC Surg* 2026;26(1):793. PMID [43064974](https://pubmed.ncbi.nlm.nih.gov/43064974/) / [DOI](https://doi.org/10.1186/s12893-026-04155-w) — [PMC13786915](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13786915/)・PROSPERO CRD42025620445・25研究 (RCT 7・観察研究18)
+48. **Shi Y, Ren YF, Li YD.** Behçet's disease masked by appendicitis: a case report of a 12-year-old child. *BMC Pediatr* 2026;26(1):1281. PMID [43120452](https://pubmed.ncbi.nlm.nih.gov/43120452/) / [DOI](https://doi.org/10.1186/s12887-026-07685-7) — 症例報告+文献レビュー
+49. **Rehné Jensen L, Penninga L.** Endoscopic Retrograde Appendicitis Therapy: A Narrative Review of Current Evidence and Challenges for European Implementation. *Cureus* 2026;18(10):e118796. PMID [43107299](https://pubmed.ncbi.nlm.nih.gov/43107299/) / [DOI](https://doi.org/10.7759/cureus.118796) — [PMC13816207](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13816207/)
+50. **Khalaji A, Kiani P, Emami A et al.** MRI performance in diagnosing acute appendicitis during pregnancy: a systematic review of contemporary evidence. *Am J Nucl Med Mol Imaging* 2026;16(5):250-262. PMID [43101330](https://pubmed.ncbi.nlm.nih.gov/43101330/) / [DOI](https://doi.org/10.62347/PWSA7291) — [PMC13809679](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13809679/)・12研究1610例 (2020-2025年)・量的統合なし
+51. **Hamodat O, Najjar S, Alnamous A et al.** Antibiotic-Based Nonoperative Management Versus Appendectomy for Uncomplicated Acute Appendicitis in Children: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. *J Clin Med* 2026;15(22):8910. PMID [43090943](https://pubmed.ncbi.nlm.nih.gov/43090943/) / [DOI](https://doi.org/10.3390/jcm15228910) — [PMC13803771](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13803771/)・PROSPERO CRD420261447254・8 RCT・1920児
+52. **Feltracco H, Bence CM.** Advances in appendectomy for uncomplicated appendicitis. *Semin Pediatr Surg* 2026;45:151703. PMID [43067584](https://pubmed.ncbi.nlm.nih.gov/43067584/) / [DOI](https://doi.org/10.1016/j.sempedsurg.2026.151703) — 小児の総説 (章)
 
 > ※ No.4-28 は 2026-08-07 第1便、No.29-33 は同日第2便、No.34 は 2026-08-14 便、No.35-36 は 2026-08-29 便、
-> No.37 は 2026-09-13 便、No.38 は 2026-10-11 便、No.39-43 は 2026-10-19 便、No.44 は 2026-11-03 便、No.45-46 は 2026-11-18 便、No.47 は 2026-11-25 便の編み込み分。書誌はいずれも PubMed メタデータ (get_article_metadata / efetch) と全件照合済み。
+> No.37 は 2026-09-13 便、No.38 は 2026-10-11 便、No.39-43 は 2026-10-19 便、No.44 は 2026-11-03 便、No.45-46 は 2026-11-18 便、No.47 は 2026-11-25 便、No.48-52 は 2026-12-02 便の編み込み分。書誌はいずれも PubMed メタデータ (get_article_metadata / efetch) と全件照合済み。
 > 収集ログ側の DOI は第1便で9件 (No.5, 10, 11, 15, 16, 17, 21, 23, 24 相当)、第2便でも2件 (No.29, 30 相当) に
 > 別論文の DOI が混入していたため、本リストでは PubMed 照合値に訂正した。2026-08-14 便 (No.34)・2026-08-29 便
-> (No.35-36)・2026-09-13 便 (No.37)・2026-10-11 便 (No.38)・2026-10-19 便 (No.39-43)・2026-11-03 便 (No.44)・2026-11-18 便 (No.45-46)・2026-11-25 便 (No.47) は PMID・DOI とも収集ログと
-> PubMed 照合値が一致 — **8便連続で混入なし**。混入は第1・第2便 (2026-08-07) に限られ、収集ロジックかソース側の変化で自然に解消したと
+> (No.35-36)・2026-09-13 便 (No.37)・2026-10-11 便 (No.38)・2026-10-19 便 (No.39-43)・2026-11-03 便 (No.44)・2026-11-18 便 (No.45-46)・2026-11-25 便 (No.47)・2026-12-02 便 (No.48-52) は PMID・DOI とも収集ログと
+> PubMed 照合値が一致 (No.50 の DOI は大文字小文字の表記差のみ) — **9便連続で混入なし**。混入は第1・第2便 (2026-08-07) に限られ、収集ロジックかソース側の変化で自然に解消したと
 > 判断し、`living_notes_update.py` の DOI 抽出は**「修理不要・監視のみ」に格下げ済み**
 > (今後も編み込み時の PubMed 照合は続け、再発したら修理に戻す)。
 
@@ -340,6 +384,19 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 
 ## 🆕 新着ログ
 <!-- LN:LOG:START -->
+
+### ✅ 2026-12-02 収集分 (5件・編み込み済み)
+
+- **Behçet's disease masked by appendicitis: a case report of a 12-year-old child.** — Shi Y, Ren YF, Li YD *BMC Pediatr* (2026). PMID [43120452](https://pubmed.ncbi.nlm.nih.gov/43120452/) / [DOI](https://doi.org/10.1186/s12887-026-07685-7)
+  - 抄録: Chronic multisystem vasculitis, Behçet's disease (BD), is characterized by relapsing autoinflammatory episodes that may affect multiple body systems and organs. Despite their heterogeneous clinical manifestations, both clinical features and laboratory findings are frequently nonspecific. However, if…
+- **Endoscopic Retrograde Appendicitis Therapy: A Narrative Review of Current Evidence and Challenges for European Implementation.** — Rehné Jensen L, Penninga L *Cureus* (2026). PMID [43107299](https://pubmed.ncbi.nlm.nih.gov/43107299/) / [DOI](https://doi.org/10.7759/cureus.118796)
+  - 抄録: Endoscopic retrograde appendicitis therapy (ERAT) is a minimally invasive, appendix-preserving approach to acute uncomplicated appendicitis. This narrative review critically evaluates the ERAT technique, patient selection, clinical outcomes, and challenges associated with potential implementation in…
+- **MRI performance in diagnosing acute appendicitis during pregnancy: a systematic review of contemporary evidence.** — Khalaji A, Kiani P, Emami A et al. *Am J Nucl Med Mol Imaging* (2026). PMID [43101330](https://pubmed.ncbi.nlm.nih.gov/43101330/) / [DOI](https://doi.org/10.62347/pwsa7291)
+  - 抄録: Acute appendicitis in pregnancy is a common surgical emergency which presents diagnostic challenges because of the limitations of ultrasound and the potential risks of ionizing radiation with computed tomography (CT). Magnetic resonance imaging (MRI) has been shown to be a safe second-line imaging m…
+- **Antibiotic-Based Nonoperative Management Versus Appendectomy for Uncomplicated Acute Appendicitis in Children: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.** — Hamodat O, Najjar S, Alnamous A et al. *J Clin Med* (2026). PMID [43090943](https://pubmed.ncbi.nlm.nih.gov/43090943/) / [DOI](https://doi.org/10.3390/jcm15228910)
+  - 抄録: Background/Objectives: Acute appendicitis is the leading cause of emergency abdominal surgery in children. Although appendectomy remains the standard treatment, antibiotic-based nonoperative management (NOM) is an alternative for selected patients. We performed an updated systematic review and meta-…
+- **Advances in appendectomy for uncomplicated appendicitis.** — Feltracco H, Bence CM *Semin Pediatr Surg* (2026). PMID [43067584](https://pubmed.ncbi.nlm.nih.gov/43067584/) / [DOI](https://doi.org/10.1016/j.sempedsurg.2026.151703)
+  - 抄録: Appendicitis is the most common surgical emergency in children and a leading cause of hospitalization among pediatric patients. Over recent decades, considerable advances have transformed both operative and perioperative management of acute uncomplicated appendicitis. This chapter highlights histori…
 
 ### ✅ 2026-11-25 収集分 (1件・編み込み済み)
 
@@ -386,10 +443,5 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
   - 抄録: Acute appendicitis is a leading pediatric surgical emergency. Timely diagnosis remains challenging, particularly in young children with atypical presentations. Clinical evaluation alone yields variable diagnostic performance, prompting the use of risk stratification tools. To evaluate and compare th…
 - **Long-term outcomes of non-operative compared to operative management of acute uncomplicated appendicitis - a systematic review and meta-analysis.** — Kahana N, Boaz E, Emile SH et al. *Am J Surg* (2026). PMID [42636733](https://pubmed.ncbi.nlm.nih.gov/42636733/) / [DOI](https://doi.org/10.1016/j.amjsurg.2026.117203)
   - 抄録: We evaluated long-term outcomes of non-operative management (NOM) versus surgical management of acute uncomplicated appendicitis. Systematic review of studies comparing NOM versus surgery with ≥2 years follow-up. Primary outcome was long-term failure rate. 9/1635 studies were included (3 RCTs; 6 non…
-
-### ✅ 2026-08-14 収集分 (1件・編み込み済み)
-
-- **Impact of a diagnostic strategy for appendicitis in children with acute abdominal pain in primary care: study protocol for a hybrid type 1 cluster randomised controlled trial.** — Hogervorst EM, Venekamp RP, Knol-de Vries GE et al. *Diagn Progn Res* (2026). PMID [42596001](https://pubmed.ncbi.nlm.nih.gov/42596001/) / [DOI](https://doi.org/10.1186/s41512-026-00234-x)
-  - 抄録: Children with acute abdominal pain pose a diagnostic challenge for general practitioners (GPs), as it can be difficult to distinguish appendicitis from self-limiting conditions due to overlapping symptoms. To support GPs, a diagnostic strategy for appendicitis was developed that integrates an extern…
 
 <!-- LN:LOG:END -->

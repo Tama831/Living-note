@@ -1,7 +1,7 @@
 ---
 topic: Copilot活用 (ヘルスケア) / copilot in healthcare
 slug: copilot-healthcare
-updated: 2026-11-25
+updated: 2026-12-02
 mode: hybrid (エビデンス=PubMed自動収集・週次 / 製品・制度・活用術=手織り)
 ---
 
@@ -9,7 +9,7 @@ mode: hybrid (エビデンス=PubMed自動収集・週次 / 製品・制度・�
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-25 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-12-02 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -47,6 +47,7 @@ Microsoft は多数の AI 製品に Copilot の名を与えており、**どの 
 - **規模**: Dragon Copilot は10万人超の臨床医が日常利用、Dragon 系 ambient 技術は650以上の医療組織に導入済み ([Microsoft Cloud Blog, HIMSS 2026](https://www.microsoft.com/en-us/microsoft-cloud/blog/healthcare/2026/03/05/unify-simplify-scale-microsoft-dragon-copilot-meets-the-moment-at-himss-2026/))。[Mount Sinai](https://www.mountsinai.org/about/newsroom/2025/mount-sinai-health-system-to-roll-out-microsoft-dragon-copilot) など大規模システムの採用が続く
 - **機能の広がり (HIMSS 2026 発表)**: 58言語対応、ICD-10 コーディング支援、パートナーアプリ市場 (Optum・Regard 等のエージェントを Copilot 画面内で起動)。**看護向け**にはベッドサイド会話からフローシート項目への構造化入力、放射線科向け機能も ([HIT Consultant](https://hitconsultant.net/2026/03/05/microsoft-dragon-copilot-himss-2026-agentic-clinical-ai-nurses-radiologists/))
 - **外来 EHR への浸透**: athenahealth が athenaOne への組み込みを発表 (2026年上半期提供) ([Fierce Healthcare](https://www.fiercehealthcare.com/ai-and-machine-learning/athenahealth-integrates-dragon-copilot-ai-assistant-microsoft-moves-deeper))。Epic とは以前から深い統合
+- **日本への提供 (2026-12-01 確認・続報なし)**: 日本マイクロソフトの [Dragon Copilot 導入ガイド (日本語ページ)](https://adoption.microsoft.com/ja-jp/dragon-copilot-essentials/) は画面の使い方と環境音録音の言語設定に触れるが、**提供地域・対応言語・国内の提供開始日の記載は確認できなかった**。2026-09〜11月の日本マイクロソフトの発表にも Dragon Copilot の国内提供は見当たらない (プレスリリース一覧を網羅的に開いたわけではなく、検索で確かめた範囲)。2026-03 の HIMSS 時点で日本導入は「未定」と報じた国内メディアがあるが、これは二次情報。国内提供は**引き続き未確認**として扱う
 - **市場評価**: KLAS Research (2026年1月) は ambient AI を「実験的な珍しさから、測定可能なリターンを持つ運用ツールへ移行した」と評価 (上記 Microsoft ブログ経由の二次情報)
 - **外来の外へ広がる**: 入院診療の導入前後比較 ([J Hosp Med, PMID 42734144](https://pubmed.ncbi.nlm.nih.gov/42734144/))、入院記録をめぐる若手医師の質的研究 ([J Med Syst, PMID 42414701](https://pubmed.ncbi.nlm.nih.gov/42414701/))、ICU 多職種回診に合わせて scribe を調整する開発研究 ([JMIR Med Inform, PMID 42412948](https://pubmed.ncbi.nlm.nih.gov/42412948/)) と ICU 臨床家の質的研究 ([PMID 42390378](https://pubmed.ncbi.nlm.nih.gov/42390378/))。病院のアライドヘルス職での受容 ([Digit Health, PMID 42370006](https://pubmed.ncbi.nlm.nih.gov/42370006/))、連邦認定ヘルスセンター (FQHC) での臨床薬剤師の面談記録 ([J Am Coll Clin Pharm, PMID 42350915](https://pubmed.ncbi.nlm.nih.gov/42350915/)) もある。専門科ごとの要件定義も進み、眼科の要件整理 ([Ophthalmologie, PMID 42752949](https://pubmed.ncbi.nlm.nih.gov/42752949/))、外科領域の scoping review ([PMID 42741333](https://pubmed.ncbi.nlm.nih.gov/42741333/))、形成外科で外科医が検証した AI 生成の紹介返書 ([PMID 42431016](https://pubmed.ncbi.nlm.nih.gov/42431016/)) が出た。歯科も加わり、「医療と歯科をまたぐ記録」の総説 ([Br Dent J, PMID 42791295](https://pubmed.ncbi.nlm.nih.gov/42791295/)) と、画像読影から医院経営までを扱う歯科 AI 総説 ([Cas Lek Cesk, PMID 42829829](https://pubmed.ncbi.nlm.nih.gov/42829829/)) がある
 - **大規模展開の設計図が論文化され始めた**: Cleveland Clinic は、ベンダーと協業して全院展開するための4本柱 (ガバナンス・研修とオンボーディングなど) を公開した ([PMID 42581183](https://pubmed.ncbi.nlm.nih.gov/42581183/))。DAX Copilot をマルチサイトで大規模実装し、EHR 効率と well-being への効果を検証した研究も出ている ([PMID 42618038](https://pubmed.ncbi.nlm.nih.gov/42618038/))。研究の関心は「どう入れるか」から「**入れる前に何を測るか**」へ移った。学術界と産業界の視点を突き合わせた採用の概念モデルが提案されている ([JMIR Med Inform, PMID 42684418](https://pubmed.ncbi.nlm.nih.gov/42684418/))。実地性能は施設ごとに大きくばらつくという前提に立ち、採用判断に効く性能指標を整理する試みである。大学病院でない地域の医療システムでは、製品の選定・拡大・価値の測定を段階的に進めた多相パイロットが報告された ([PMID 42361272](https://pubmed.ncbi.nlm.nih.gov/42361272/))。単一医療グループの前向き研究 ([PMID 42337645](https://pubmed.ncbi.nlm.nih.gov/42337645/)) や、病院のリーダーシップ・変革管理から見た教訓 ([J Healthc Leadersh, PMID 42732411](https://pubmed.ncbi.nlm.nih.gov/42732411/)) も含め、「中規模施設の手順書」がそろってきた。採用を左右する要因の scoping review ([Int J Med Inform, PMID 42492420](https://pubmed.ncbi.nlm.nih.gov/42492420/)) が入口になる
@@ -80,7 +81,8 @@ Microsoft は多数の AI 製品に Copilot の名を与えており、**どの 
 ### 4. 事務・運営サイド — M365 Copilot の使いどころ (NHS が実証台)
 臨床記録より先に投資対効果が見えやすいのが**非臨床業務**。ここでの最大の実証例が NHS England:
 
-- **30,000人・90組織での試験**で平均**43分/日**の事務時間削減 (年換算で1人あたり約5週間分) → **505,000人の臨床・支援スタッフへ全面展開**、2026年10月完了予定 ([TheStreet](https://www.thestreet.com/health/microsoft-and-copilot-just-hit-a-jackpot-in-healthcare-ai-nhs))
+- **30,000人・90組織での試験**で平均**43分/日**の事務時間削減 (年換算で1人あたり約5週間分) → **505,000人の臨床・支援スタッフへ全面展開** ([TheStreet](https://www.thestreet.com/health/microsoft-and-copilot-just-hit-a-jackpot-in-healthcare-ai-nhs))。NHS England が 2026-06-07 に発表、Microsoft が 06-08 に出した発表は**12か月の導入計画で、最初の6か月で20万人**とし、試験は3万人超・90組織・平均43分/日の事務時間削減・年換算で1人約5週間分と述べている ([Microsoft Source, 2026-06-08](https://news.microsoft.com/source/2026/06/08/nhs-england-accelerates-ai-adoption-with-microsoft-365-copilot-to-improve-service-delivery-reduce-costs-and-create-more-time-for-care/)・2026-12-01 確認)
+- **全面展開の結果は未確認 (2026-12-01)**: 以前このノートは「2026年10月完了予定」と書いていたが、開いて確かめられた一次資料 (上記 Microsoft 発表) は「12か月計画」としていて、10月完了とは食い違う。NHS England 本体の発表ページは取得できず内容未確認で、「10月まで」は報道経由の記述に留まる。**10月以降に完了や実績を報じた一次資料は見つからなかった**。43分/日は**試験での見積り**で、全面展開後の実測ではない。完了時期と実績は未確認として追う
 - NHS は臨床側の診療録音技術 (AVT) についても、生産性・コスト・職員体験を多様な現場で比べる**第2相評価**を始めた ([JMIR Res Protoc, PMID 42832701](https://pubmed.ncbi.nlm.nih.gov/42832701/))。事務の M365 は全面展開、臨床の AVT は評価付きで段階導入という**二段構えの導入順序**が、制度として明確になった
 - 使い方の中心は: 会議の要約 (Teams)、定型文書・報告書の下書き、メール処理、人事・財務・調達の事務支援、経営会議資料の作成
 - 医療機関向けのシナリオ集は [Microsoft Adoption の Healthcare ライブラリ](https://adoption.microsoft.com/en-us/scenario-library/healthcare/) に整理されている (スケジューリング、患者向け文書の平易化、症例カンファ準備など)
@@ -122,11 +124,12 @@ Microsoft は多数の AI 製品に Copilot の名を与えており、**どの 
 将来、国内でも ambient scribe が使えるようになったときに備えて、一般診療の先行例を読んでおく価値がある。英国では「**助けか妨げか**」の論争が始まっている ([Br J Gen Pract, PMID 42532861](https://pubmed.ncbi.nlm.nih.gov/42532861/))。争点は精度ではなく**診察の質**だ。沈黙や言い淀みが要約から落ちること、患者が「記録される」と意識して語り方を変えること、要約という行為そのものが持つ選別の力が問われている。英国 GP の全国調査は、採用の実態と並んで、**利用者が報告するエラー率と同意の取り方**を尋ねた ([BMJ Health Care Inform, PMID 42386325](https://pubmed.ncbi.nlm.nih.gov/42386325/))。デンマークでは、通常の一般診療での GP の受容と前後比較が出ている ([PMID 42826248](https://pubmed.ncbi.nlm.nih.gov/42826248/))。プライマリケアに限った市販7製品の精度比較 ([PMID 42712320](https://pubmed.ncbi.nlm.nih.gov/42712320/)) と騒音・マイク位置の影響 ([PMID 42712284](https://pubmed.ncbi.nlm.nih.gov/42712284/)) は、診療所の机の配置にまでかかわる話になる。家庭医療の研修現場のパイロット ([PRiMER, PMID 42518625](https://pubmed.ncbi.nlm.nih.gov/42518625/)) と合わせて読むと、実務上の備えは3つに絞れる。**録音を止める判断と同意の取り方を自分の手に残しておくこと**、**静かな環境とマイク位置を整えること**、**浮いた時間を何に使うかを先に決めておくこと** (§3 の staffing trap) だ。リアルタイムで鑑別を示す diagnostic copilot が来たときには、§3 の interpretive drift と inference impersonation が自分ごとになる。
 
 ### 8. 日本での現在地と見通し (要ウォッチ)
-- **Dragon Copilot の国内提供は本格化前** (2026-09時点)。2025年3月の発表は日本語でも行われたが ([Windows Blog Japan](https://blogs.windows.com/japan/2025/03/17/a-deeper-look-at-microsoft-dragon-copilot-transforming-clinical-workflow-with-ai/))、一般提供は米国・カナダから段階展開中。58言語対応の進展と国内電子カルテベンダーとの接続が普及の鍵
+- **Dragon Copilot の国内提供は本格化前** (2026-12-01 再確認でも国内提供開始の一次資料は見つからず・§2 参照)。2025年3月の発表は日本語でも行われたが ([Windows Blog Japan](https://blogs.windows.com/japan/2025/03/17/a-deeper-look-at-microsoft-dragon-copilot-transforming-clinical-workflow-with-ai/))、一般提供は米国・カナダから段階展開中。58言語対応の進展と国内電子カルテベンダーとの接続が普及の鍵
 - **非英語圏の先例が増えたことの意味**: スペイン語外来の230万回規模の実地評価 ([PMID 42518737](https://pubmed.ncbi.nlm.nih.gov/42518737/)) は、言語対応の本質が「翻訳できるか」ではなく「**その言語の臨床語彙と診療様式に馴染むか**」にあることを、意味的一致という指標で測ってみせた。日本語版が来たときの評価軸として、そのまま使える。同じスペインから救急12か月 ([PMID 42456601](https://pubmed.ncbi.nlm.nih.gov/42456601/)) と、**拡大の限界**まで書いた小児外来 ([PMID 42447762](https://pubmed.ncbi.nlm.nih.gov/42447762/)) が続いた。デンマークの一般診療 ([PMID 42826248](https://pubmed.ncbi.nlm.nih.gov/42826248/))、チェコ ([PMID 42829828](https://pubmed.ncbi.nlm.nih.gov/42829828/))、ドイツ語圏の眼科要件 ([PMID 42752949](https://pubmed.ncbi.nlm.nih.gov/42752949/)) も加わり、「中規模の非英語圏で導入するとどうなるか」の参照例はそろいつつある。一方、通訳を介した診療での誤りの伝播 ([PMID 42520279](https://pubmed.ncbi.nlm.nih.gov/42520279/)) は、多言語対応が進むほど検証の負担が増えることを示している
 - 国内では **AmiVoice 系の医療音声認識**や **ユビーの AI 問診**など、部分機能を担う国産勢が先行。ambient scribe 型の国産サービスも出始めており、Copilot 一強ではない。院内オンプレ配備という第三の道 ([PMID 42570565](https://pubmed.ncbi.nlm.nih.gov/42570565/)) も選択肢に入る。どの製品を選ぶにしても、**施設が自前で再現できる評価の型** ([PMID 42776572](https://pubmed.ncbi.nlm.nih.gov/42776572/)) を持っておくと、ベンダーの数字に頼らずに済む
 - 海外では、制度の違いによる文書化の格差 (オーストラリア [PMID 42489436](https://pubmed.ncbi.nlm.nih.gov/42489436/)) や、農村部での信頼と採用のギャップ (カナダ [PMID 42468397](https://pubmed.ncbi.nlm.nih.gov/42468397/)) が論じられている。病院と診療所、都市と地方で導入速度が分かれるおそれは、日本の地域医療でも先回りして考えておきたい論点だ
-- **電子カルテ情報共有サービスは2026年度冬頃の全国展開開始を目指す**段階 (モデル事業9地域の課題対応中) — 標準型電子カルテ・情報共有基盤が整うほど、ambient AI の書き込み先としての価値が上がる。制度と製品の交点を継続ウォッチ。制度側の詳細は姉妹ノート [ehr-sharing-service](ehr-sharing-service.md) へ
+- **電子カルテ情報共有サービスは2026年度冬頃の全国展開開始を目指す**段階。厚生労働省の第35回医療等情報利活用ワーキンググループ (2026-09-10) 資料は、**10月から「技術解説書 (検証用)」で再度の検証**を行い、結果で改版したうえで「技術解説書 (運用開始用)」を冬頃に公開、運用開始後も**電子カルテ更新時期に合わせ、準備の整った医療機関から順次**の利用と書いている。モデル事業は**10地域・33医療機関**で運用開始済み (2026-08-31 時点) ([厚労省 資料1, 2026-09-10](https://www.mhlw.go.jp/content/10808000/001748289.pdf)・2026-12-01 確認)。「全国展開」は一斉開始ではない — 標準型電子カルテ・情報共有基盤が整うほど、ambient AI の書き込み先としての価値が上がる。制度と製品の交点を継続ウォッチ。制度側の詳細は姉妹ノート [ehr-sharing-service](ehr-sharing-service.md) へ
+- **2026年度診療報酬改定 (2026-06-01 施行分あり)**: 厚労省の改定概要 ([令和8年度診療報酬改定について【全体概要版】, 2026-03-10版](https://www.mhlw.go.jp/content/12400000/001745822.pdf)・2026-12-01 確認) に、この話題に直結する点が2つある。**①医師事務作業補助体制加算**: 生成AIを活用した医療文書等の作成補助システムを組織的に導入し、3省2ガイドライン・AI事業者ガイドラインの順守と全補助者への研修を満たせば、補助者1人を**1.2人 (音声入力・RPA・説明動画のいずれかも広く活用すれば1.3人) として配置人数に算入**できる。生成AIによる文書作成の活用が施設基準に明示された形で、院内文書の下書き用途 (§4) と同じ側の話である。**②電子的診療情報連携体制整備加算の新設**: 医療DX推進体制整備加算・医療情報取得加算を改組したもので、上位区分の要件に電子カルテ情報共有サービスとの接続インターフェース等が入る。ambient AI scribe そのものを評価する項目は、確認した範囲では**見当たらない**。限界: 確認したのは改定概要資料 (3月版) で、告示・通知の原文と施設基準の最終版までは開いていない。算定の可否は告示・通知で確かめること
 <!-- LN:SYNTHESIS:END -->
 
 ## 📚 文献リスト
@@ -266,6 +269,19 @@ Microsoft は多数の AI 製品に Copilot の名を与えており、**どの 
 
 ## 🆕 新着ログ
 <!-- LN:LOG:START -->
+
+### ⏳ 2026-12-02 収集分 (5件・織り待ち)
+
+- **Ambient digital scribes in health care: a scoping review and evaluation checklist.** — Ke Y, Liew JCK, Yap C et al. *Lancet Digit Health* (2026). PMID [43103916](https://pubmed.ncbi.nlm.nih.gov/43103916/) / [DOI](https://doi.org/10.1016/j.landig.2026.101109)
+  - 抄録: Clinical documentation is essential to quality care, although the shift to electronic health records has increased documentation burden, contributing to clinician burnout and workforce attrition. Ambient digital scribes (ADSs), artificial intelligence (AI)-enabled systems that passively capture clin…
+- **Copilot medicine: A framework and narrative review of clinical artificial intelligence integration.** — Li J, Chen S, Sheng B et al. *Chin Med J (Engl)* (2026). PMID [43102990](https://pubmed.ncbi.nlm.nih.gov/43102990/) / [DOI](https://doi.org/10.1097/cm9.0000000000004443)
+  - 抄録: Although medical artificial intelligence (AI) has advanced from single-task algorithms to foundation models, its clinical value depends less on benchmark accuracy than on whether it improves a specific decision and the outcome that follows. This review uses copilot medicine as an operational lens fo…
+- **The First Lawsuits at the Center of Medical AI Adoption.** — Spichak S *J Med Internet Res* (2026). PMID [43096143](https://pubmed.ncbi.nlm.nih.gov/43096143/) / [DOI](https://doi.org/10.2196/116575)
+  - 抄録: As AI enters nearly every aspect of the health care journey-from research to intake to insurance claims-new questions around responsibility and liability are being raised. In this News and Perspectives article, JMIR Correspondent Simon Spichak reports on some of the early lawsuits emerging around me…
+- **Integrating AI scribes into clinical documentation workflows: Netnographic qualitative analysis of workflow challenges.** — Atiku SO, Owolanke K, Olakotan O *PLOS Digit Health* (2026). PMID [43084571](https://pubmed.ncbi.nlm.nih.gov/43084571/) / [DOI](https://doi.org/10.1371/journal.pdig.0001857)
+  - 抄録: AI-powered ambient scribes have been introduced to support clinical documentation by automating transcription and note generation. Early studies suggest possible reductions in documentation burden, burnout, after-hours charting, and modest time savings, although the workflow mechanisms through which…
+- **What Drives Clinician Adoption of Telehealth and Ambient Technologies? A Cross-Sectional UTAUT-Based Survey in an Integrated Health System.** — Malveaux JA, Machnik JV, Kalaydjian A et al. *Telemed J E Health* (2026). PMID [43083840](https://pubmed.ncbi.nlm.nih.gov/43083840/) / [DOI](https://doi.org/10.1177/15305627261509809)
+  - 抄録: Clinician use of telehealth and ambient technologies remains uneven. Using the Unified Theory of Acceptance and Use of Technology (UTAUT), we examined what drives intention to use these tools, whether intention translates into use when access is partly assigned by role, and how trainees differ. We c…
 
 ### ⏳ 2026-11-25 収集分 (12件・織り待ち)
 

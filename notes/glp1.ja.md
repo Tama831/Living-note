@@ -1,14 +1,14 @@
 ---
 topic: GLP-1受容体作動薬 / GLP-1 receptor agonists
 slug: glp1
-updated: 2026-11-25
+updated: 2026-12-02
 ---
 
 # 💉 生きたノート: GLP-1受容体作動薬 (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-11-25 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-12-02 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -76,6 +76,27 @@ updated: 2026-11-25
 
 ## 🪵 更新ログ
 <!-- LN:LOG:START -->
+
+### ⏳ 2026-12-02 収集分 (9件・織り待ち)
+
+- **Comparative Gastrointestinal Safety of CagriSema, Survodutide, Mazdutide, Retatrutide and Cotadutide in Adults With Overweight or Obesity: A Systematic Review and Network Meta-Analysis.** — Akram HT, Khan BW, Amjad MM et al. *Diabetes Obes Metab* (2026). PMID [43114904](https://pubmed.ncbi.nlm.nih.gov/43114904/) / [DOI](https://doi.org/10.1111/dom.71608)
+  - 抄録: Emerging GLP-1-based multi-agonists provide substantial weight-loss efficacy, but gastrointestinal (GI) adverse events remain a major tolerability concern. We conducted a network meta-analysis to compare GI adverse events associated with CagriSema, retatrutide, survodutide, mazdutide and cotadutide …
+- **Atrial Fibrillation in Patients Treated with Tirzepatide: A Systematic Review and Meta-analysis.** — Marino G, Graziano E, Di Fusco SA et al. *Am J Cardiovasc Drugs* (2026). PMID [43106401](https://pubmed.ncbi.nlm.nih.gov/43106401/) / [DOI](https://doi.org/10.1007/s40256-026-00837-1)
+  - 抄録: Tirzepatide, a dual glucose-dependent insulinotropic polypeptide (GIP) and glucagon-like peptide-1 (GLP-1) receptor agonist, has large metabolic benefits but also raises heart rate slightly, which has prompted questions about atrial arrhythmias. We reviewed the randomized evidence on atrial fibrilla…
+- **Atrial Fibrillation in Patients Treated With Semaglutide: A Systematic Review and Meta-Analysis.** — Marino G, Graziano E, Di Fusco SA et al. *Rev Cardiovasc Med* (2026). PMID [43101591](https://pubmed.ncbi.nlm.nih.gov/43101591/) / [DOI](https://doi.org/10.31083/rcm54203)
+  - 抄録: Obesity and type 2 diabetes mellitus (T2DM) are independent drivers of atrial remodeling and arrhythmogenesis. Semaglutide improves metabolic and inflammatory pathways, potentially mitigating the risk of atrial fibrillation (AF). This meta-analysis aims to evaluate the incidence of AF in patients tr…
+- **Dual GLP-1/glucagon receptor agonists in metabolic dysfunction-associated steatotic liver disease: a meta-analysis of randomized controlled trials.** — Elbahloul MA, Badran AS, Abu Rumman OM et al. *BMC Gastroenterol* (2026). PMID [43099378](https://pubmed.ncbi.nlm.nih.gov/43099378/) / [DOI](https://doi.org/10.1186/s12876-026-05324-0)
+  - 抄録: Metabolic dysfunction-associated steatotic liver disease (MASLD) affects approximately one-third of the global population. We aimed to evaluate the efficacy and safety of dual glucagon-like peptide-1 and glucagon receptor agonists (GLP-1/Gcg RAs) in patients with MASLD. PubMed, Web of Science, Scopu…
+- **Mind over metabolism: a systematic review of GLP-1 receptor agonists in the treatment of stress-related disorders.** — Rye CS, Baker G, Milton AL *Transl Psychiatry* (2026). PMID [43098993](https://pubmed.ncbi.nlm.nih.gov/43098993/) / [DOI](https://doi.org/10.1038/s41398-026-04425-4)
+  - 抄録: Depression and post-traumatic stress disorder (PTSD) are highly prevalent and debilitating stress-related psychiatric disorders, yet current pharmacological treatments fail to provide meaningful benefit for approximately half of patients. Converging evidence implicates metabolic dysregulation across…
+- **Application of GLP-1 receptor agonists in kidney disease: a bibliometric analysis.** — Qian M, Zhao D, Dai J et al. *Front Med (Lausanne)* (2026). PMID [43094783](https://pubmed.ncbi.nlm.nih.gov/43094783/) / [DOI](https://doi.org/10.3389/fmed.2026.1952453)
+  - 抄録: The global burden of chronic kidney disease (CKD) continues to grow, posing considerable challenges to healthcare systems worldwide. Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) were originally developed to lower blood glucose in patients with diabetes mellitus. However, growing evidence su…
+- **Postprandial Glucose and GLP-1 Responses Following Pre-Meal Gum Chewing: A Randomized Crossover Study Using a Mastication-Free Semi-Liquid Meal Model.** — Kurioka Y, Yanagisawa Y, Hosaka T et al. *Nutrients* (2026). PMID [43092962](https://pubmed.ncbi.nlm.nih.gov/43092962/) / [DOI](https://doi.org/10.3390/nu18223845)
+  - 抄録: Background: Mastication may influence glucose metabolism via glucagon-like peptide-1 (GLP-1); however, its effects are difficult to distinguish from nutrient-stimulated responses following food intake. We hypothesized that pre-meal mastication would increase GLP-1 secretion in a duration-dependent m…
+- **Adolescent Girls' Obesity and Women's Health: Nutrition and Pharmacotherapy in the GLP-1 Era: A Narrative Review with Metaanalysis.** — Szili K, Dézsi C, Gulyás-Oldal V et al. *Nutrients* (2026). PMID [43092889](https://pubmed.ncbi.nlm.nih.gov/43092889/) / [DOI](https://doi.org/10.3390/nu18223772)
+  - 抄録: Obesity in adolescent girls is associated with metabolic and reproductive changes that can persist into adult life. This review examines nutrition therapy and glucagon-like peptide-1 (GLP-1) receptor agonist pharmacotherapy in girls aged 8-18 years. PubMed/MEDLINE, Scopus and OpenAlex were searched;…
+- **Incretin-Based Therapies and SGLT2 Inhibitors in Obesity-Associated HFpEF: A Systematic Review of Direct and BMI-Stratified Randomized Evidence.** — Liu H, Han Q, Ji Y et al. *J Clin Med* (2026). PMID [43090917](https://pubmed.ncbi.nlm.nih.gov/43090917/) / [DOI](https://doi.org/10.3390/jcm15228885)
+  - 抄録: Background/Objectives: Incretin-based therapies have been tested in trials specifically enrolling patients with obesity-related heart failure with preserved ejection fraction (HFpEF), whereas much of the obesity-relevant evidence for sodium-glucose cotransporter 2 (SGLT2) inhibitors derives from bod…
 
 ### ⏳ 2026-11-25 収集分 (12件・織り待ち)
 
