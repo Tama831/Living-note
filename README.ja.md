@@ -246,6 +246,7 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 | ⏳ が残ったまま (織りが走らない) | LLM CLI 未検出。`--print-weave-prompt` と `--apply-weave` で手で織る、または `weave_command` に手持ちの CLI を設定。`--status` に溜まりと最後のエラーが出ます |
 | `note problem — nothing written for this topic` | ノートの8つの `<!-- LN:... -->` アンカーが欠けている・重複している・順序が違う。`notes/template.ja.md` から写してください。`rename LN:REFS to LN:BIB` と出たら、そのとおり (START と END の両方) に直す |
 | `⚠ [slug] N blocks awaiting weave since …` | 織りがしばらく失敗し続けています。行の最後が最後のエラー。よくある原因: LLM CLI が無い・時間切れ (`weave_timeout` を上げる)・`claude` が古い (更新する) |
+| `weave LLM failed … can't respond …` (モデルが返事を断った) | モデルによっては扱わない題材があります (例: 危険な病原体)。問いを言い換えて通そうとせず、そのトピックに `"weave_model"` で別のモデルを指定するか、そのノートだけ手で織ってください (`--print-weave-prompt` + `--apply-weave`) |
 | `weave rejected: IDs not in input` / `links not in input` / `BIB lost IDs` | 織り手が入力に無い PMID・DOI・リンクを作った、または文献リストの項目を落とした。何も書き込んでいません。⏳ は残り、次の日にまた試します |
 | `weave paused after 3 failures — next automatic try on the next collection day` | 織りが3回続けて失敗したので、毎日の再挑戦を次の収集の日 (ふつうは週1回) まで休んでいます。`--status` に出る原因を直してから、`--force` で今すぐ試せます |
 | `⚠ … query matched N papers but only the newest … are read` | 1つの窓で `search_cap` を超える論文に当たっています。検索式を絞るか `search_cap` を上げる |

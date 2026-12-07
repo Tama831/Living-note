@@ -43,7 +43,7 @@ Edit `config/living-notes.json`:
 | `weave_command` | weaver LLM CLI, e.g. `["gemini", "-p"]` — the prompt is appended as the last argument (default: `claude -p` without tools, prompt on stdin) |
 | `weave_stdin` | `true` = pass the prompt to `weave_command` on stdin instead (for long prompts; default `false`) |
 | `weave_timeout` | seconds before a weave is abandoned and retried the next day (default 1800) |
-| `weave_model` | model name passed to the default `claude` as `--model` (default: the CLI's own default) |
+| `weave_model` | model name passed to the default `claude` as `--model` (default: the CLI's own default). A topic can carry its own `weave_model`, which wins over this one |
 | `max_weave_entries` | papers per weave, oldest ⏳ first; the rest wait for the next day (default 50, `0` = all) |
 | `search_cap` | most PubMed results read per query per run (default 1000). Above it the run prints a warning — narrow the query or raise the cap |
 

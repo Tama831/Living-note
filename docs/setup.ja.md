@@ -42,7 +42,7 @@ cp notes/template.ja.md notes/my-topic.md   # slug と合わせたファイル�
 | `weave_command` | 織り手 LLM CLI。例 `["gemini", "-p"]` — 問いは最後の引数として足される (省略時は道具なしの `claude -p`・問いは標準入力) |
 | `weave_stdin` | `true` なら `weave_command` に問いを標準入力で渡す (長い問い向け・既定 `false`) |
 | `weave_timeout` | 織りを打ち切って次の日に回すまでの秒数 (既定 1800) |
-| `weave_model` | 既定の `claude` に `--model` として渡すモデル名 (省略時は CLI の既定) |
+| `weave_model` | 既定の `claude` に `--model` として渡すモデル名 (省略時は CLI の既定)。トピックに `weave_model` を書けば、そちらが優先される |
 | `max_weave_entries` | 1回の織りで織る論文の本数・古い ⏳ から。残りは次の日に (既定 50・`0` は全部) |
 | `search_cap` | 1回の実行で検索式1本あたりに読む PubMed の結果の上限 (既定 1000)。超えたら警告が出る — 検索式を絞るか上限を上げる |
 

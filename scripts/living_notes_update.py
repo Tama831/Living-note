@@ -912,11 +912,12 @@ def should_run(topic_state: dict, interval_days: int, force: bool, now: datetime
     return (now.date() - datetime.fromisoformat(last).date()).days >= interval_days
 
 
-def _runner_from_cfg(cfg: dict):
+def _runner_from_cfg(cfg: dict, topic: dict | None = None):
+    # トピックに weave_model が在れば、設定全体のものより優先する（モデルによっては扱わない題材がある）
     def runner(prompt: str) -> str:
         return run_claude(prompt, timeout=int(cfg.get("weave_timeout", 1800)),
                           cmd=cfg.get("weave_command"), use_stdin=bool(cfg.get("weave_stdin", False)),
-                          model=cfg.get("weave_model"))
+                          model=(topic or {}).get("weave_model") or cfg.get("weave_model"))
     return runner
 
 
@@ -1100,7 +1101,7 @@ def process_topic(topic: dict, cfg: dict, state: dict, lib: set[str], *,
         print(f"[{slug}] weave paused after {streak} failures — next automatic try on the next "
               "collection day; --force to try now")
     if weave and pending_blocks(note_text) and weave_ok_today:
-        woven, reason, blocks = weave_topic(note_text, topic, cfg, today, _runner_from_cfg(cfg))
+        woven, reason, blocks = weave_topic(note_text, topic, cfg, today, _runner_from_cfg(cfg, topic))
         _record_weave(ts, woven is not None, reason, now)
         if woven is not None:
             atomic_write(note_path, woven)

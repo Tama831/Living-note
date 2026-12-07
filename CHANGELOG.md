@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-07
+
+- A topic can set its own `"weave_model"`; it wins over the config-wide one. Why: some models
+  decline some subjects (for example dangerous pathogens), and the place to fix that is the model
+  for that one topic, not the wording of the prompt. The clearer error message in 0.2.0 is what
+  made such a refusal visible.
+
 ## 0.2.0 — 2026-12-07
 
 ### Why
