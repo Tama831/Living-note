@@ -126,12 +126,12 @@ def test_bump_updated_only_frontmatter():
 
 def test_filter_new_drops_seen_and_library():
     entries = [
-        {"pmid": "1", "doi": "10.1/a"},
-        {"pmid": "2", "doi": "10.1/b"},
+        {"pmid": "1", "doi": "10.1000/a"},
+        {"pmid": "2", "doi": "10.1000/b"},
         {"pmid": "3", "doi": ""},
-        {"pmid": "4", "doi": "10.1/d"},
+        {"pmid": "4", "doi": "10.1000/d"},
     ]
-    lib = {"doi:10.1/b", "pmid:3"}
+    lib = {"doi:10.1000/b", "pmid:3"}
     fresh = ln.filter_new(entries, seen_pmids={"1"}, lib=lib)
     assert [e["pmid"] for e in fresh] == ["4"]
 
@@ -149,12 +149,12 @@ def test_should_run_gate():
 # ── ログブロック整形 ────────────────────────────────────────
 
 def test_format_log_block_links_and_snippet():
-    e = {"pmid": "42", "doi": "10.1/x", "title": "T", "authors": ["A B", "C D", "E F", "G H"],
+    e = {"pmid": "42", "doi": "10.1000/x", "title": "T", "authors": ["A B", "C D", "E F", "G H"],
          "journal": "J", "year": "2026", "abstract": "x" * 400}
     block = ln.format_log_block([e], "2026-08-07")
     assert "### ⏳ 2026-08-07 収集分 (1件・織り待ち)" in block
     assert "https://pubmed.ncbi.nlm.nih.gov/42/" in block
-    assert "https://doi.org/10.1/x" in block
+    assert "https://doi.org/10.1000/x" in block
     assert "et al." in block
     assert ("x" * 300 + "…") in block and ("x" * 301) not in block
 
@@ -245,7 +245,7 @@ def _topic_env(monkeypatch, tmp_path):
 
 
 ARTICLES = [
-    {"pmid": "111", "doi": "10.1/aaa", "title": "New paper one", "authors": ["A B"],
+    {"pmid": "111", "doi": "10.1000/aaa", "title": "New paper one", "authors": ["A B"],
      "journal": "J1", "year": "2026", "abstract": "abs one"},
     {"pmid": "222", "doi": "", "title": "New paper two", "authors": [],
      "journal": "J2", "year": "2026", "abstract": ""},
@@ -300,7 +300,7 @@ def test_process_topic_respects_library_dedupe(monkeypatch, tmp_path):
     topic, cfg, note = _topic_env(monkeypatch, tmp_path)
     _fake_fetchers(monkeypatch, ["111", "222"], ARTICLES)
     state = {}
-    n = ln.process_topic(topic, cfg, state, lib={"doi:10.1/aaa"}, dry_run=False, force=True, weave=False)
+    n = ln.process_topic(topic, cfg, state, lib={"doi:10.1000/aaa"}, dry_run=False, force=True, weave=False)
     assert n == 1  # 111 は蔵書済み扱い
     text = note.read_text(encoding="utf-8")
     assert "New paper one" not in text and "New paper two" in text
@@ -326,7 +326,7 @@ BIB_SAMPLE = """
   author  = {Someone, Else},
   journal = {J Unrelated},
   year    = 2020,
-  doi     = {10.1/xyz}
+  doi     = {10.1000/xyz}
 }
 """
 
@@ -364,11 +364,11 @@ def test_library_mode_seeds_from_bib_and_is_idempotent(monkeypatch, tmp_path):
 
 
 def test_format_log_block_without_pmid():
-    e = {"pmid": "", "doi": "10.1/x", "title": "T", "authors": ["A"],
+    e = {"pmid": "", "doi": "10.1000/x", "title": "T", "authors": ["A"],
          "journal": "J", "year": "2020", "abstract": ""}
     block = ln.format_log_block([e], "2026-08-07", source="蔵書より")
     assert "pubmed.ncbi.nlm.nih.gov" not in block
-    assert "doi.org/10.1/x" in block
+    assert "doi.org/10.1000/x" in block
     assert "蔵書より" in block
 
 
@@ -379,10 +379,10 @@ def test_note_contents_count_as_seen(monkeypatch, tmp_path):
     text = text.replace(
         "1. 既存文献",
         "1. 既存A PMID [111](https://pubmed.ncbi.nlm.nih.gov/111/)\n"
-        "2. 既存B [DOI](https://doi.org/10.1/AAA)",
+        "2. 既存B [DOI](https://doi.org/10.1000/AAA)",
     )
     note.write_text(text, encoding="utf-8")
-    articles = ARTICLES + [{"pmid": "333", "doi": "10.1/aaa", "title": "Doi dup", "authors": [],
+    articles = ARTICLES + [{"pmid": "333", "doi": "10.1000/aaa", "title": "Doi dup", "authors": [],
                             "journal": "J", "year": "2026", "abstract": ""}]
     _fake_fetchers(monkeypatch, ["111", "222", "333"], articles)
     n = ln.process_topic(topic, cfg, {}, lib=set(), dry_run=False, force=True, weave=False)
@@ -403,7 +403,7 @@ def test_weave_prompt_english_variant():
 
 
 def test_format_log_block_english_labels():
-    e = {"pmid": "42", "doi": "10.1/x", "title": "T", "authors": ["A B"],
+    e = {"pmid": "42", "doi": "10.1000/x", "title": "T", "authors": ["A B"],
          "journal": "J", "year": "2026", "abstract": "some abstract"}
     block = ln.format_log_block([e], "2026-08-08", source="collected", lang="en")
     assert "### ⏳ 2026-08-08 collected (1 papers, awaiting weave)" in block

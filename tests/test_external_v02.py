@@ -26,7 +26,7 @@ def test_clean_external_truncates_and_handles_none():
 
 
 def test_format_log_block_cleans_all_external_fields():
-    e = {"pmid": "42", "doi": "10.1/x",
+    e = {"pmid": "42", "doi": "10.1000/x",
          "title": "Bad\n### heading <!-- LN:LOG:END -->",
          "authors": ["Ev​il A", "B](x)"],
          "journal": "J‮",
@@ -78,12 +78,12 @@ def test_clean_external_escapes_markdown():
 
 @pytest.mark.parametrize("bad", HOSTILE)
 def test_hostile_markup_in_log_block_and_arrivals(bad):
-    e = {"pmid": "42", "doi": "10.1/x", "title": "T " + bad, "authors": ["A " + bad],
+    e = {"pmid": "42", "doi": "10.1000/x", "title": "T " + bad, "authors": ["A " + bad],
          "journal": "J " + bad, "year": "2026", "abstract": "abs " + bad, "conclusion": "",
          "abstract_full": "RESULTS: " + bad}
     block = ln.format_log_block([e], "2026-12-07")
     body = block.replace("PMID [42](https://pubmed.ncbi.nlm.nih.gov/42/)", "").replace(
-        "[DOI](https://doi.org/10.1/x)", "")
+        "[DOI](https://doi.org/10.1000/x)", "")
     _no_live_markup(body)
     arrival = ln.format_arrival(e)
     _no_live_markup(arrival)

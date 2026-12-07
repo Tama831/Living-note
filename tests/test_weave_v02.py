@@ -28,7 +28,7 @@ def note_with(log: str = "", synthesis: str = "### 診断\n本文", bib: str = "
 
 
 def pending_block(date: str, pmids: list[str], lang: str = "ja") -> str:
-    entries = [{"pmid": p, "doi": f"10.1/p{p}", "title": f"Paper {p}", "authors": ["A B"],
+    entries = [{"pmid": p, "doi": f"10.1000/p{p}", "title": f"Paper {p}", "authors": ["A B"],
                 "journal": "J", "year": "2026", "abstract": f"abstract {p}"} for p in pmids]
     src = "collected" if lang == "en" else "収集分"
     return ln.format_log_block(entries, date, source=src, lang=lang)
@@ -109,7 +109,7 @@ def test_pending_blocks_reads_heading_date_ids_count():
     assert [b["date"] for b in blocks] == ["2026-12-02", "2026-11-25"]
     assert blocks[0]["heading"] == "### ⏳ 2026-12-02 収集分 (2件・織り待ち)"
     assert blocks[0]["pmids"] == ["111", "222"]
-    assert blocks[0]["dois"] == ["10.1/p111", "10.1/p222"]
+    assert blocks[0]["dois"] == ["10.1000/p111", "10.1000/p222"]
     assert blocks[0]["count"] == 2 and blocks[1]["count"] == 1
     assert "Paper 111" in blocks[0]["body"]
 
@@ -136,20 +136,20 @@ def test_build_arrivals_refetches_full_abstract(monkeypatch):
 
     def fake_efetch(ids):
         fetched.extend(ids)
-        return [{"pmid": "111", "doi": "10.1/p111", "title": "Paper​ 111", "authors": ["A B"],
+        return [{"pmid": "111", "doi": "10.1000/p111", "title": "Paper​ 111", "authors": ["A B"],
                  "journal": "J", "year": "2026", "abstract": "short",
                  "abstract_full": "BACKGROUND: why\nRESULTS: " + long_abs, "conclusion": ""}]
     txt = ln.build_arrivals(blocks, fetcher=fake_efetch)
     assert fetched == ["111"]
     assert "BACKGROUND: why" in txt and "RESULTS: " in txt
     assert "​" not in txt
-    assert "https://pubmed.ncbi.nlm.nih.gov/111/" in txt and "https://doi.org/10.1/p111" in txt
+    assert "https://pubmed.ncbi.nlm.nih.gov/111/" in txt and "https://doi.org/10.1000/p111" in txt
     assert "B" * 3900 in txt and "B" * 4001 not in txt
 
 
 def test_build_arrivals_falls_back_to_block_text(monkeypatch, capsys):
     log = pending_block("2026-12-02", ["111"]) + (
-        "### ⏳ 2026-12-01 蔵書より (1件・織り待ち)\n\n- **Lib paper** — X *J* (2020). [DOI](https://doi.org/10.9/lib)\n\n")
+        "### ⏳ 2026-12-01 蔵書より (1件・織り待ち)\n\n- **Lib paper** — X *J* (2020). [DOI](https://doi.org/10.9999/lib)\n\n")
     blocks = ln.pending_blocks(note_with(log=log))
 
     def boom(ids):
@@ -199,7 +199,7 @@ def _base():
 def test_apply_weave_accepts_with_preamble_and_fence():
     note, heads = _base()
     bib = ("1. Old PMID [999](https://pubmed.ncbi.nlm.nih.gov/999/)\n"
-           "2. Paper 111 PMID [111](https://pubmed.ncbi.nlm.nih.gov/111/) [DOI](https://doi.org/10.1/P111)")
+           "2. Paper 111 PMID [111](https://pubmed.ncbi.nlm.nih.gov/111/) [DOI](https://doi.org/10.1000/P111)")
     out = "Here you go:\n```markdown\n" + sections(bib=bib) + "```\nDone."
     new, reason = ln.apply_weave(note, out, heads, "2026-12-07", "ja")
     assert new is not None, reason
@@ -245,9 +245,9 @@ def test_apply_weave_rejects_invented_ids():
 
 def test_apply_weave_ids_from_arrivals_allowed():
     note, heads = _base()
-    bib = "1. Old PMID [999](https://pubmed.ncbi.nlm.nih.gov/999/)\n2. New PMID: 777 doi 10.5/new"
+    bib = "1. Old PMID [999](https://pubmed.ncbi.nlm.nih.gov/999/)\n2. New PMID: 777 doi 10.5555/new"
     new, reason = ln.apply_weave(note, sections(bib=bib), heads, "2026-12-07", "ja",
-                                 arrivals_text="PMID: 777 DOI: 10.5/NEW")
+                                 arrivals_text="PMID: 777 DOI: 10.5555/NEW")
     assert new is not None, reason
 
 
