@@ -94,15 +94,22 @@ INVISIBLE = re.compile(
 
 
 def clean_external(text, max_chars: int = 0) -> str:
-    """外から来た文を1行のデータに整える。
+    """外から来た文を1行のデータに整える（ノートは GitHub で表示されるので、記法を生かさない）。
 
-    不可視・双方向・制御・タグ文字を除き、空白と改行の並びを1つの空白に、`<!--` `-->` を除き、
-    `](` を `] (` に（Markdown のリンクを作らせない）。max_chars > 0 なら切って「…」を付ける。"""
+    1. 不可視・双方向・制御・タグ文字を除き、空白と改行の並びを1つの空白に
+    2. `<!--` と `-->` を除く
+    3. `<` の直後が英字・`/`・`!`・`?` なら `&lt;` に（生の HTML と `<http://…>` の自動リンクを
+       成り立たせない。`p < 0.05` や `<5%` は残る。`>` は変えない）
+    4. `](` → `] (`・`][` → `] [`（リンク記法を作らせない。角括弧そのものは残す）
+    5. `*` と バッククォート をバックスラッシュで逃がす（題名は `**…**` の中に入る）
+    max_chars > 0 なら切って「…」を付ける。抄録に書かれた素の URL は出典の一部として文字のまま残す。"""
     s = "" if text is None else str(text)
     s = INVISIBLE.sub("", s)
-    s = s.replace("<!--", " ").replace("-->", " ").replace("](", "] (")
-    s = re.sub(r"\s+", " ", s)
-    s = s.strip()
+    s = s.replace("<!--", " ").replace("-->", " ")
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"<(?=[A-Za-z/!?])", "&lt;", s)
+    s = s.replace("](", "] (").replace("][", "] [")
+    s = s.replace("*", "\\*").replace("`", "\\`")
     if max_chars and len(s) > max_chars:
         s = s[:max_chars].rstrip() + "…"
     return s
