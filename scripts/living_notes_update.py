@@ -347,21 +347,60 @@ def bump_updated(text: str, date: str) -> str:
     return re.sub(r"^updated: .*$", f"updated: {date}", text, count=1, flags=re.M)
 
 
-def run_claude(prompt: str, timeout: int = 600, cmd: list[str] | None = None, *,
+CLAUDE_FLAGS = ["-p", "--output-format", "text", "--tools", "", "--strict-mcp-config",
+                "--disable-slash-commands", "--no-session-persistence"]
+
+
+def _tail(s: str | None, n: int = 300) -> str:
+    s = (s or "").strip()
+    return s if len(s) <= n else "…" + s[-n:]
+
+
+def run_claude(prompt: str, timeout: int = 1800, cmd: list[str] | None = None, *,
                use_stdin: bool = False, model: str | None = None, env: dict | None = None) -> str:
-    """LLM CLI をヘッドレス実行。既定は claude -p。config "weave_command" で差し替え可。"""
+    """LLM CLI をヘッドレス実行して stdout を返す。失敗は RuntimeError（文にプロンプトを入れない）。
+
+    既定は claude -p を道具なし・MCP なし・スラッシュコマンドなし・会話の記録なしで、使い捨ての
+    一時フォルダから動かし、プロンプトは stdin で渡す（引数の長さの上限と、利用者の設定・hooks の
+    持ち込みを避ける。`--tools` は可変長なので後ろに位置引数を置かない）。
+    config "weave_command" (例: ["gemini", "-p"]) で差し替え可: そのときは [*cmd, prompt]・cwd は ROOT。
+    "weave_stdin": true なら差し替えた CLI にも stdin で渡す。"""
     if cmd:
-        argv = [*cmd, prompt]
+        argv = [*cmd] if use_stdin else [*cmd, prompt]
+        stdin_text = prompt if use_stdin else None
+        tmp = None
+        cwd = str(ROOT)
     else:
         binary = next((c for c in CLAUDE_CANDIDATES if c and Path(c).exists()), None)
         if binary is None:
             raise RuntimeError("LLM CLI not found (install claude, or set weave_command in the config)")
-        argv = [binary, "-p", "--output-format", "text", prompt]
-    result = subprocess.run(
-        argv, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT),
-    )
+        argv = [binary]
+        if model:
+            argv += ["--model", str(model)]
+        argv += CLAUDE_FLAGS
+        stdin_text = prompt
+        tmp = tempfile.TemporaryDirectory(prefix="living-note-weave-")
+        cwd = tmp.name
+    try:
+        try:
+            result = subprocess.run(argv, input=stdin_text, capture_output=True, text=True,
+                                    timeout=timeout, cwd=cwd, env=env)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f"weave LLM timed out after {timeout}s") from None
+        except OSError as e:
+            hint = ("; if the prompt is too long for a command-line argument, "
+                    'set "weave_stdin": true in the config' if cmd else "")
+            raise RuntimeError(f"could not start the weave LLM {argv[0]!r}: {e.strerror or type(e).__name__}"
+                               + hint) from None
+    finally:
+        if tmp is not None:
+            tmp.cleanup()
     if result.returncode != 0:
-        raise RuntimeError(f"weave LLM failed (rc={result.returncode}): {result.stderr.strip()[:500]}")
+        if not cmd and "unknown option" in (result.stderr or "").lower():
+            raise RuntimeError("the installed claude CLI does not know the flags the weaver needs "
+                               f"({_tail(result.stderr, 200)}) — update claude, or set weave_command in the config")
+        raise RuntimeError(f"weave LLM failed (rc={result.returncode}): "
+                           f"stderr: {_tail(result.stderr) or '(empty)'} | stdout: {_tail(result.stdout) or '(empty)'}")
     return result.stdout.strip()
 
 
