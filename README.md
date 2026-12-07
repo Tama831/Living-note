@@ -148,7 +148,23 @@ python3 scripts/living_notes_update.py --wake  my-topic   # 🟢 resume
 cron / launchd registration examples and the full-text layer (`UNPAYWALL_EMAIL`) are in
 [docs/setup.md](docs/setup.md), ready to paste.
 
-### Verified environments (2026-08-07)
+### Verified environments
+
+**v0.2 (2026-12-07)** — fresh clones of this version, following the quickstart from the top:
+
+- **macOS** (Python 3.14, Claude Code 2.1.337) — tests → missing-config message → dry run →
+  collection + automatic weave (25 papers in about 1.5 minutes, `weave_model: haiku`) → manual
+  weave with `--print-weave-prompt` / `--apply-weave` (9 papers) → gate, `--status`,
+  `--sleep` / `--wake`
+- **Linux** (kernel 6.8, Python 3.12, Claude Code 2.1.334) — tests → dry run → collection +
+  automatic weave (25 papers) with the default weaver
+- **A real, large note** — a 134 KB note carrying a 12-block backlog wove its oldest 50 papers in
+  under 3 minutes (Sonnet); all 43 numbers in the new summary and synthesis were found in the
+  abstracts
+- **Not re-run on v0.2**: cron / launchd firing, `weave_command` wrappers (Gemini, Ollama) and the
+  full-text layer end to end (unit tests only). The v0.1 results below still describe those
+
+**v0.1 (2026-08-07)**
 
 - **macOS (dev machine)** — all steps + weave (Claude Code) + full-text layer
 - **Clean Debian 12 LXC** — apt prerequisites → clone → tests → dry run → collection → real cron

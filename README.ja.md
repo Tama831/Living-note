@@ -144,7 +144,20 @@ python3 scripts/living_notes_update.py --wake  my-topic   # 🟢 再開
 cron / launchd への登録例と全文レイヤーの設定は [docs/setup.ja.md](docs/setup.ja.md) に
 そのまま貼れる形で置いてあります。
 
-### 検証済み環境 (2026-08-07)
+### 検証済み環境
+
+**v0.2 (2026-12-07)** — この版をまっさらに clone し、クイックスタートを上から通した結果:
+
+- **macOS** (Python 3.14・Claude Code 2.1.337) — テスト→設定なしの案内→素振り→収集＋自動の織り
+  (25本・約1.5分・`weave_model: haiku`)→手で織る道 (`--print-weave-prompt` / `--apply-weave`・9本)
+  →ゲート・`--status`・`--sleep` / `--wake`
+- **Linux** (kernel 6.8・Python 3.12・Claude Code 2.1.334) — テスト→素振り→収集＋自動の織り (25本・既定の織り手)
+- **実物の大きなノート** — 織り待ちが12ブロック溜まった 134 KB のノートで、古い50本を3分かからずに
+  織り込めた (Sonnet)。新しいサマリとまとめに出てくる数値43個は、すべて抄録の中に在った
+- **v0.2 では通していないもの**: cron / launchd の実発火、`weave_command` のラッパー (Gemini・Ollama)、
+  全文レイヤーの通し (単体テストのみ)。これらは下の v0.1 の結果のまま
+
+**v0.1 (2026-08-07)**
 
 - **macOS (開発機)** — 全手順 + 織り (Claude Code) + 全文レイヤー
 - **まっさらの Debian 12 LXC** — apt 前提→clone→テスト→素振り→収集→cron 実発火→織り手差し替えまで通し確認
