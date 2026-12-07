@@ -20,21 +20,38 @@ The scheduler calls the script **once a day**; the built-in 7-day gate means it 
 **once a week** per topic — measured at ~30 seconds of collection plus a few minutes of weaving
 (4–7 min with `claude -p`, ~5 min with the Gemini wrapper, on 2026-08-07 runs). If the machine is
 asleep at tick time, that day is simply skipped and the next day's tick picks it up — the gate
-compares against `last_run`, so nothing breaks and nothing is lost.
+compares the date of `last_run` with today (calendar days, not hours), so nothing breaks, nothing
+is lost and the weekday does not drift.
+
+**The weave is retried on its own schedule.** Whenever a note still has ⏳ blocks, the daily tick
+tries to weave them — even on days when the 7-day collection gate is closed — at most once per
+topic per day (`--force` skips both limits). Large backlogs are woven oldest first, up to
+`max_weave_entries` papers (default 50) per weave, so a big backlog is digested over several days.
+Each run prints `⚠ [slug] N blocks awaiting weave since YYYY-MM-DD — last error: …` for any note
+whose oldest ⏳ is more than twice `interval_days` old, and `--status` shows `pending_blocks`,
+`pending_since`, `note_problems`, `last_weave_ok` and `last_weave_error` per topic.
 
 **Real-time obligations are close to zero by design.** The honest full list:
 
 1. **Monthly-ish**: check that your LLM CLI login hasn't expired (a dead weaver degrades
-   gracefully — ⏳ entries accumulate, nothing is lost, but nothing gets woven either)
+   gracefully — ⏳ entries accumulate, nothing is lost, but nothing gets woven either). A dead
+   weaver is no longer silent: watch the run output for `⚠ … awaiting weave` lines
 2. **Only if you use library integration**: re-export your .bib occasionally after adding papers (optional)
-3. **If ⏳ entries linger** in a note: run a manual weave (`--print-weave-prompt` → paste into any AI chat)
+3. **If ⏳ entries linger** in a note: run a manual weave (`--print-weave-prompt` → paste into any
+   AI chat → save the reply → `--apply-weave SLUG reply.md`)
 
 ## 3. Weaver requirements & options (as of 2026-08)
 
 A weaver LLM needs three things:
 
-1. **Headless execution** — prompt as an argument, full output to stdout
-2. **Long input/output** — the full note (30–60 KB) goes in, a full note comes out
+1. **Headless execution** — the prompt goes in (on stdin for the default `claude`; as the last
+   argument for a `weave_command`, or on stdin with `"weave_stdin": true`), the answer comes out on
+   stdout
+2. **Enough context** — the input is the note's three woven sections (summary, synthesis,
+   bibliography) plus the ⏳ papers being woven, each with its full abstract (up to 4,000
+   characters per paper, up to `max_weave_entries` papers). The arrivals log itself is not sent.
+   The output is only the three sections. So the prompt grows with your synthesis and
+   bibliography, not with the log
 3. **Flat-rate plan coverage, or free/local** — weekly weaves on metered billing are technically
    fine but psychologically corrosive; a weaver that rides an existing subscription (or runs free
    locally) is what makes "leave it alone" real
@@ -53,7 +70,23 @@ Sources (checked 2026-08-08):
 ³ [Codex rate card (OpenAI Help)](https://help.openai.com/en/articles/20001106-codex-rate-card) ([alt](https://www.cloudzero.com/blog/openai-codex-pricing/))
 
 "Not tested" means exactly that: it should satisfy the three requirements on paper, but we have
-not run a weave through it.
+not run a weave through it. The Gemini cost estimate above was measured under v0.1, when the
+weaver received and returned the whole note; v0.2 sends and returns less, but we have not
+re-measured it.
+
+**Knobs** (all optional, in `config/living-notes.json`):
+
+| Key | Default | What it does |
+|---|---|---|
+| `weave_timeout` | 1800 | seconds before a weave is abandoned (it is retried the next day) |
+| `weave_stdin` | false | pass the prompt to your `weave_command` on stdin instead of as an argument — use this if you see "argument list too long" (Linux caps one argument at 128 KB) |
+| `weave_model` | — | passed to the default `claude` as `--model` |
+| `max_weave_entries` | 50 | papers per weave, oldest first (0 = all at once; at least one block is always taken) |
+
+The default `claude` weaver runs with `--tools "" --strict-mcp-config --disable-slash-commands
+--no-session-persistence` from an empty temporary folder, so your own Claude Code settings, MCP
+servers, skills and hooks do not leak into the unattended weave. These flags need a recent Claude
+Code; an older CLI fails with a message telling you to update it (or to set `weave_command`).
 
 ## 4. Local LLM, measured: Gemma
 
@@ -71,10 +104,13 @@ entry, short synthesis) plus 3 new arrivals with abstracts; weave prompt 2.8 KB 
 **Conclusion**: a free, local 6 GB model **can** weave — but not through bare `ollama run`; it needs
 a ~20-line wrapper hitting the HTTP API (same pattern as the Gemini wrapper) set as
 `weave_command`. **Untested and honestly unknown**: full-size notes. This test used a 2.8 KB prompt;
-production notes are 30–60 KB, which on CPU would be proportionally slower and pushes harder on a
+real notes are much larger, which on CPU would be proportionally slower and pushes harder on a
 small model's context and discipline. Treat local weaving as "verified for small notes, unproven at
-full scale".
+full scale". (This test ran under v0.1, when the weaver returned the whole note; it has not been
+repeated with v0.2's three-section contract.)
 
-Either way, the pipeline's fail-soft holds: a weave that fails the validation gate (missing
-anchors, truncation) is discarded, the collected ⏳ entries remain in the note, and the next run —
-or a manual weave — picks them up. A weak local weaver costs you polish, never data.
+Either way, the pipeline's fail-soft holds: a weave that fails the checks (a missing or empty
+section, a PMID/DOI/link that was not in the input, a dropped bibliography entry, a synthesis cut
+by more than half, changed HTML comments) is discarded, the collected ⏳ entries remain in the
+note, and the next day's run — or a manual weave — picks them up. A weak local weaver costs you
+polish, never data.

@@ -4,6 +4,10 @@
   "max_per_run": 25,
   "max_log_blocks": 8,
   "dedupe_sources": [],
+  "search_cap": 1000,
+  "max_weave_entries": 50,
+  "weave_timeout": 1800,
+  "weave_stdin": false,
   "topics": [
     {
       "slug": "appendicitis",

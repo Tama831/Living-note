@@ -36,7 +36,16 @@ cp notes/template.md notes/appendicitis.md   # slug と合わせたファイル�
 | `topics[].library_query` | 蔵書モードで拾う条件 (正規表現、タイトル+keywords に当たる)。英語文献には英語で |
 | `topics[].lang` | `ja` (既定) / `en` — 英語は既定の `notes/template.md`、日本語雛形は `notes/template.ja.md`、織りとログ見出しが英語になる |
 | `library_sources` | 蔵書モードの供給源を dedupe と分けたい時だけ指定 (省略時は dedupe_sources を使う) |
-| `weave_command` | 織り手 LLM CLI (省略時は `claude -p`) |
+| `weave_command` | 織り手 LLM CLI。例 `["gemini", "-p"]` — 問いは最後の引数として足される (省略時は道具なしの `claude -p`・問いは標準入力) |
+| `weave_stdin` | `true` なら `weave_command` に問いを標準入力で渡す (長い問い向け・既定 `false`) |
+| `weave_timeout` | 織りを打ち切って次の日に回すまでの秒数 (既定 1800) |
+| `weave_model` | 既定の `claude` に `--model` として渡すモデル名 (省略時は CLI の既定) |
+| `max_weave_entries` | 1回の織りで織る論文の本数・古い ⏳ から。残りは次の日に (既定 50・`0` は全部) |
+| `search_cap` | 1回の実行で検索式1本あたりに読む PubMed の結果の上限 (既定 1000)。超えたら警告が出る — 検索式を絞るか上限を上げる |
+
+環境変数 (任意): `NCBI_EMAIL` と `NCBI_API_KEY` があれば PubMed E-utilities に送ります (NCBI は
+たくさん使う人に名乗るよう求めています。API キーがあると回数の上限も上がります)。
+`tool=living-note` は常に送ります。
 
 ## 動かす
 
@@ -50,11 +59,13 @@ python3 scripts/living_notes_update.py --status            # 状態確認
 
 ```bash
 python3 scripts/living_notes_update.py --force --no-weave        # 収集のみ
-python3 scripts/living_notes_update.py --print-weave-prompt appendicitis
+python3 scripts/living_notes_update.py --print-weave-prompt appendicitis > prompt.txt
+# prompt.txt を ChatGPT / Claude / Gemini に貼り、返事を reply.md に保存
+python3 scripts/living_notes_update.py --apply-weave appendicitis reply.md   # - なら標準入力
 ```
 
-出てきたプロンプトを ChatGPT / Claude / Gemini に貼り、返ってきた Markdown で
-ノートを上書きすれば、それが「織り」です。
+返事は3つの節だけです。`--apply-weave` がそれを差し込み、⏳ を ✅ に変え、自動の織りと
+同じ検査を通します。通らなかった返事は何も変えません。
 
 ### 止める・再開する
 
@@ -109,7 +120,7 @@ push しないため)、grep や AI セッションでの「本文からの解�
 ## テスト
 
 ```bash
-python3 -m pytest tests/ -q   # 24本、ネットワーク不要
+python3 -m pytest tests/ -q   # ネットワーク不要
 ```
 
 pytest だけは標準ライブラリ外です (パイプライン本体には不要):

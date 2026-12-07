@@ -37,11 +37,14 @@ walls" cannot be built inside it. Living-note answers the wish from the opposite
 - A note is simultaneously a human document, a machine-edit target, and an LLM-rewrite target.
   The smallest structure where those three don't collide turned out to be "eight anchor comments
   placed outside the headings"
-- `<!-- LN:SUMMARY/SYNTHESIS/BIB/LOG:START/END -->` — the machine only appends inside LOG; the
-  LLM rewrites everything but is **checked by a validation gate for anchor preservation** before
-  its output is accepted
+- `<!-- LN:SUMMARY/SYNTHESIS/BIB/LOG:START/END -->` — **the structure belongs to the script, only
+  the prose to the LLM**. The machine appends inside LOG and flips ⏳ to ✅; the LLM returns only
+  the SUMMARY, SYNTHESIS and BIB sections, and the script puts them in place after checking them
+  (all three present, no PMID/DOI/link that was not in the input, no bibliography entry lost, the
+  synthesis not cut by half, your HTML comments unchanged)
 - Output that fails validation is discarded and the collected log survives (fail-soft). Never
-  trust AI output before verifying it.
+  trust AI output before verifying it. (Until v0.1 the LLM rewrote the whole note; that did not
+  survive notes growing past 100 KB — see CHANGELOG.md)
 
 ### Why bare PubMed E-utilities HTTP
 - Keyless, no auth, stdlib-only → runs as-is in thin cron/launchd environments

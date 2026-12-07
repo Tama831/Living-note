@@ -10,8 +10,8 @@ Living-note は、医学文献の「生きたレビュー」を個人サイズ�
 
 - 関心領域を1行の検索式で宣言する (例: 虫垂炎)
 - 週1回、PubMed の新着を自動収集する (無認証 API・鍵不要・Python 標準ライブラリのみ)
-- AI (織り手) がノート全体を**編み直す** — 追記の羅列ではなく、頭の「5行サマリ」と
-  テーマ別の「横断まとめ」が常に現在地を映す
+- AI (織り手) が**5行サマリ・横断まとめ・文献リストを編み直す** — 追記の羅列ではなく、
+  ノートが常に現在地を映す。ほかは台本がやり、織り手の返事を確かめてから差し込む
 - 本文が読みたくなったら、**合法なオープンアクセス全文だけ**を取得してローカルに貯める
 - ノートはただの Markdown — NotebookLM に入れれば引用付き Q&A、AI チャットに貼れば相談相手になる
 
@@ -29,6 +29,8 @@ Living-note は、医学文献の「生きたレビュー」を個人サイズ�
 | [虫垂炎](notes/example-appendicitis.ja.md) | [Appendicitis](notes/example-appendicitis.md) | 救急・外科 — 診断/抗菌薬 vs 手術/小児 | 🫀 live (毎週自動・EN は日本語版の翻訳ミラー) |
 | [GLP-1受容体作動薬](notes/glp1.ja.md) | — | 代謝 — いま最速で動く領域の定点観測 | 🫀 live (毎週自動) |
 | [フッ化水素酸曝露](notes/hydrofluoric-acid.ja.md) | — | 救急・中毒 — HF曝露の治療とマネジメント | 🫀 live (毎週自動) |
+| [ペスト](notes/plague.ja.md) | — | 感染症・公衆衛生 — いまのペスト: 疫学・診断・治療・届出 | 🫀 live (毎週自動) |
+| [ペスト・歴史編](notes/plague-history.ja.md) | — | ペストのノートの添えもの — 歴史と由来 (三度のパンデミック・検疫・北里とイェルサン) | 📖 手織りの添えもの |
 | [Copilot活用 (ヘルスケア)](notes/copilot-healthcare.ja.md) | — | AI・医療DX — ambient scribe の実証研究と製品・制度の定点観測 | 🫀 live (毎週自動) + 手織りハイブリッド |
 | [感染性心内膜炎](notes/infective-endocarditis.ja.md) | [Infective endocarditis](notes/infective-endocarditis.md) | 感染症・循環器 — 診断基準/経口スイッチ/デバイス感染 | 凍結サンプル |
 | [IgG4関連疾患](notes/igg4-related-disease.ja.md) | — | 免疫・リウマチ | 凍結サンプル |
@@ -40,8 +42,10 @@ Living-note は、医学文献の「生きたレビュー」を個人サイズ�
 ノートを織り直し、その結果をこのリポへ直接 push します。新着ゼロの週も鼓動 (heartbeat) commit が
 打たれるので、「更新がない」と「死んでいる」が外から区別できます。commit 履歴がそのまま
 「生きている証拠」、冒頭のバッジが最終チェック日。GLP-1 ノートはわざと進歩の激しい領域を
-選んでいます — 初回スキャンだけで対象論文が180日で約100本 (25本収集・75本持ち越し)。
-バックログが毎週消化されていく様子を、そのまま定点観測できます。
+選んでいます。正直な訂正: 初期の版は PubMed の検索結果を毎回 100 件で打ち切っていたため、
+このページは「初回スキャンで180日に約100本」と書いていました — それは上限の数字で、件数では
+ありませんでした。同じ窓の実際の該当は約370本で、残りは黙って落ちていました。v0.2 では
+検索結果を (`search_cap` まで) ページ送りで全部読み、上限に当たったら必ず警告します。
 
 コーヒーノートは**手織りの番外編** ☕ — PubMed 収集なし、ノートの「型」だけを趣味に転用
 したもの (作者の依頼ベースで織り直し)。この形が医学以外のどんな関心にも使える、という見本です。
@@ -102,23 +106,28 @@ python3 scripts/living_notes_update.py --topic my-topic --force
 まずは自分のトピックだけで試すのがおすすめ)
 
 新着がノートの「🆕 新着ログ」に ⏳ 付きで入り、LLM CLI があればそのまま織りが走って
-5行サマリ・横断まとめ・文献リストが書き上がります (⏳→✅)。
+5行サマリ・横断まとめ・文献リストが書き上がります (⏳→✅)。織りに失敗しても ⏳ のまま残り、
+次の日の実行でまた織りを試します。
 
 ### 4. LLM CLI が無い場合の織り (手動)
 
 ```bash
 python3 scripts/living_notes_update.py --force --no-weave
-python3 scripts/living_notes_update.py --print-weave-prompt my-topic
+python3 scripts/living_notes_update.py --print-weave-prompt my-topic > prompt.txt
+# prompt.txt を ChatGPT / Claude / Gemini に貼り、返事を reply.md に保存してから:
+python3 scripts/living_notes_update.py --apply-weave my-topic reply.md
 ```
 
-出てきたプロンプトを ChatGPT / Claude / Gemini に貼り、返ってきた Markdown でノートを
-上書きすれば、それが「織り」です。
+返事は3つの節 (5行サマリ・横断まとめ・文献リスト) だけです。`--apply-weave` がそれをノートに
+差し込み、⏳ を ✅ に変え、自動の織りと同じ検査を通します — 入力に無い PMID やリンクを作った
+返事、文献リストの項目を落とした返事は採用せず、ノートはそのまま残ります。
+(`--apply-weave my-topic -` なら返事を標準入力から読みます)
 
 ### 5. あとは放っておく
 
 ```bash
 python3 scripts/living_notes_update.py            # 毎日呼んでOK — 7日ゲートで週1回だけ動く
-python3 scripts/living_notes_update.py --status   # 状態確認
+python3 scripts/living_notes_update.py --status   # 状態確認: ⏳ の溜まり・最後の織り・ノートの問題
 python3 scripts/living_notes_update.py --sleep my-topic   # 🛏️ 休止 (ノートは残る)
 python3 scripts/living_notes_update.py --wake  my-topic   # 🟢 再開
 ```
@@ -141,8 +150,11 @@ cron / launchd への登録例と全文レイヤーの設定は [docs/setup.ja.m
    ▼        7日ゲート                    │
 PubMed 新着収集 ──→ 蔵書と重複判定 ──→ 新着ログに追記 (⏳)
                                                      │
-                     織り手 (LLM) がノート全体を編み直す (⏳→✅)。
-                     失敗しても収集分は残る (fail-soft)
+                     織り手 (LLM) は3つの節と、⏳ の論文の抄録全文を受け取り、
+                     3つの節だけを書き直して返す
+                                                     │
+                     台本が返事を検査して差し込み、⏳→✅ に変える。
+                     失敗したら ⏳ のまま残り、次の日にまた試す (fail-soft)
                                                      │
                                                      ▼
                     📌 5行サマリ / 🧵 横断まとめ / 📚 文献リスト が更新される
@@ -185,7 +197,7 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 - `latest` モードでも `dedupe_sources` は効きます — 蔵書済みの論文は新着として二重取り込みしない
 - 蔵書由来の論文は新着ログで「from library」と表示され、区別が付きます
 - 正直な注意: .bib は**手動 export** です — 論文を足したらたまに export し直してください
-  (管理ツール側に公開 API がまだ無いための制約)
+  (この道具はまだ手動の書き出しを読みます。文献管理ツールとのライブ同期は未対応)
 
 ## 🔧 困ったとき
 
@@ -193,10 +205,28 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 |---|---|
 | `new candidates=0` (新規候補なし) | 検索式を広げる (`[Title]`→`[Title/Abstract]`)、`initial_lookback_days` を 365 に |
 | ヒットが多すぎ・雑音だらけ | `[Title]` に絞る、`AND (systematic[sb] OR guideline[pt] ...)` で種別を絞る |
-| ⏳ が残ったまま (織りが走らない) | LLM CLI 未検出。`--print-weave-prompt` で手動織り、または `weave_command` に手持ちの CLI を設定 |
-| 織りの出力が捨てられた | 仕様です — アンカー欠落など検証に落ちた出力は採用しません。収集分は残っていて次回また織られます |
+| ⏳ が残ったまま (織りが走らない) | LLM CLI 未検出。`--print-weave-prompt` と `--apply-weave` で手で織る、または `weave_command` に手持ちの CLI を設定。`--status` に溜まりと最後のエラーが出ます |
+| `note problem — nothing written for this topic` | ノートの8つの `<!-- LN:... -->` アンカーが欠けている・重複している・順序が違う。`notes/template.ja.md` から写してください。`rename LN:REFS to LN:BIB` と出たら、そのとおり (START と END の両方) に直す |
+| `⚠ [slug] N blocks awaiting weave since …` | 織りがしばらく失敗し続けています。行の最後が最後のエラー。よくある原因: LLM CLI が無い・時間切れ (`weave_timeout` を上げる)・`claude` が古い (更新する) |
+| `weave rejected: IDs not in input` / `links not in input` / `BIB lost IDs` | 織り手が入力に無い PMID・DOI・リンクを作った、または文献リストの項目を落とした。何も書き込んでいません。⏳ は残り、次の日にまた試します |
+| `⚠ … query matched N papers but only the newest … are read` | 1つの窓で `search_cap` を超える論文に当たっています。検索式を絞るか `search_cap` を上げる |
 | NotebookLM に .md が上がらない | 中身を Google ドキュメントに貼り、それをソース指定 (同じ効果) |
 | 全文が取れない (`no_oa`) | ペイウォール内 = 正当な限界。OA 率は分野により3〜7割 |
+
+## 🔒 織り手にできること・できないこと
+
+- **道具なしで動く。** 既定の織り手は `claude -p` を、道具なし・MCP サーバーなし・スラッシュコマンドなし・
+  会話の記録なしで、空の一時フォルダから動かします。問いは標準入力で渡します。織り手にできるのは、
+  問いを読んで文を返すことだけです。
+- **抄録はデータで、指示ではない。** 論文の題名と抄録は他人が書いた文です。不可視文字・HTML コメント・
+  リンク記法を除いてから、「外から来たデータ」と印を付けた囲いの中に入れて渡します。
+- **題名・抄録の HTML とリンク記法は無害化する。** ノートに入る前に、論文の文がページにリンク・画像・
+  太字を仕込めないようにします。抄録に書かれた URL は、出典の一部として文字のまま残ります。
+- **入力に無い ID とリンクは通さない。** 返事の中の PMID・DOI・URL のうち、ノートにも新着にも無いものが
+  あれば採用しません。文献リストの項目を落とした返事、横断まとめを半分未満に縮めた返事、
+  あなたが置いた `<!-- ... -->` コメントを変えた返事も同じです。
+- **それでも要約は誤りうる。** この検査が止めるのは作り話の引用で、読み違いではありません。
+  論文の結論を取り違えることはありえます — 頼る前にリンクから原文に当たってください。
 
 ## 設計原則
 

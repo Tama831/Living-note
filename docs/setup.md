@@ -36,7 +36,16 @@ Edit `config/living-notes.json`:
 | `topics[].library_query` | what to pick from your library (regex over titles + keywords). Write it in English for English-language papers |
 | `topics[].lang` | `ja` (default) / `en` — `en` uses `notes/template.md` conventions and switches the weave prompt and log labels to English |
 | `library_sources` | only if you want library-mode sources separate from dedupe (defaults to dedupe_sources) |
-| `weave_command` | weaver LLM CLI (default: `claude -p`) |
+| `weave_command` | weaver LLM CLI, e.g. `["gemini", "-p"]` — the prompt is appended as the last argument (default: `claude -p` without tools, prompt on stdin) |
+| `weave_stdin` | `true` = pass the prompt to `weave_command` on stdin instead (for long prompts; default `false`) |
+| `weave_timeout` | seconds before a weave is abandoned and retried the next day (default 1800) |
+| `weave_model` | model name passed to the default `claude` as `--model` (default: the CLI's own default) |
+| `max_weave_entries` | papers per weave, oldest ⏳ first; the rest wait for the next day (default 50, `0` = all) |
+| `search_cap` | most PubMed results read per query per run (default 1000). Above it the run prints a warning — narrow the query or raise the cap |
+
+Environment variables (optional): `NCBI_EMAIL` and `NCBI_API_KEY` are sent to PubMed E-utilities
+when set (NCBI asks heavy users to identify themselves; an API key also raises the rate limit).
+The script always sends `tool=living-note`.
 
 ## Running
 
@@ -50,11 +59,13 @@ python3 scripts/living_notes_update.py --status            # state check
 
 ```bash
 python3 scripts/living_notes_update.py --force --no-weave        # collection only
-python3 scripts/living_notes_update.py --print-weave-prompt appendicitis
+python3 scripts/living_notes_update.py --print-weave-prompt appendicitis > prompt.txt
+# paste prompt.txt into ChatGPT / Claude / Gemini and save the reply as reply.md
+python3 scripts/living_notes_update.py --apply-weave appendicitis reply.md   # or - for stdin
 ```
 
-Paste the printed prompt into ChatGPT / Claude / Gemini and overwrite the note with the returned
-Markdown — that *is* the weave.
+The reply contains only the three sections. `--apply-weave` inserts them, flips ⏳ to ✅ and
+applies the same checks as the automatic weave; a rejected reply changes nothing.
 
 ### Pausing and resuming
 
@@ -109,7 +120,7 @@ Rule of thumb: 30–70% of recent papers are retrievable as OA, depending on the
 ## Tests
 
 ```bash
-python3 -m pytest tests/ -q   # 24 tests, no network required
+python3 -m pytest tests/ -q   # no network required
 ```
 
 pytest is the only piece outside the standard library (not needed for the pipeline itself):
