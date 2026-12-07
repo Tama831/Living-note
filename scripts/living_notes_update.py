@@ -100,8 +100,8 @@ def clean_external(text, max_chars: int = 0) -> str:
     `](` を `] (` に（Markdown のリンクを作らせない）。max_chars > 0 なら切って「…」を付ける。"""
     s = "" if text is None else str(text)
     s = INVISIBLE.sub("", s)
+    s = s.replace("<!--", " ").replace("-->", " ").replace("](", "] (")
     s = re.sub(r"\s+", " ", s)
-    s = s.replace("<!--", "").replace("-->", "").replace("](", "] (")
     s = s.strip()
     if max_chars and len(s) > max_chars:
         s = s[:max_chars].rstrip() + "…"
@@ -386,15 +386,19 @@ def format_log_block(entries: list[dict], date: str, source: str = "収集分",
         abst, concl = "抄録", "結論"
     lines = [heading, ""]
     for e in entries:
-        au = ", ".join(e["authors"][:3]) + (" et al." if len(e["authors"]) > 3 else "")
-        head = f"- **{e['title']}** — {au} *{e['journal']}* ({e['year']})."
+        # 題名・著者・誌名・抄録は外から来た文: 不可視文字・改行・HTML コメント・リンク記法を落とす
+        authors = [clean_external(a, 120) for a in e.get("authors", [])]
+        au = ", ".join(authors[:3]) + (" et al." if len(authors) > 3 else "")
+        head = (f"- **{clean_external(e.get('title', ''), 500)}** — {au} "
+                f"*{clean_external(e.get('journal', ''), 200)}* ({clean_external(e.get('year', ''), 10)}).")
         links = ""
         if e.get("pmid"):
             links += f" PMID [{e['pmid']}](https://pubmed.ncbi.nlm.nih.gov/{e['pmid']}/)"
         if e["doi"]:
             links += f" / [DOI](https://doi.org/{e['doi']})" if links else f" [DOI](https://doi.org/{e['doi']})"
         lines.append(head + links)
-        label, src = (concl, e["conclusion"]) if e.get("conclusion") else (abst, e.get("abstract", ""))
+        label, src = ((concl, clean_external(e["conclusion"])) if e.get("conclusion")
+                      else (abst, clean_external(e.get("abstract", ""))))
         if src:
             snippet = src[:300] + ("…" if len(src) > 300 else "")
             lines.append(f"  - {label}: {snippet}")
