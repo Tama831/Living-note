@@ -25,7 +25,9 @@ is lost and the weekday does not drift.
 
 **The weave is retried on its own schedule.** Whenever a note still has ⏳ blocks, the daily tick
 tries to weave them — even on days when the 7-day collection gate is closed — at most once per
-topic per day (`--force` skips both limits). Large backlogs are woven oldest first, up to
+topic per day (`--force` skips both limits). After three failures in a row the daily retry pauses
+and the weave is only tried on collection days until it succeeds, so a broken weaver does not burn
+a weave every day. Large backlogs are woven oldest first, up to
 `max_weave_entries` papers (default 50) per weave, so a big backlog is digested over several days.
 Each run prints `⚠ [slug] N blocks awaiting weave since YYYY-MM-DD — last error: …` for any note
 whose oldest ⏳ is more than twice `interval_days` old, and `--status` shows `pending_blocks`,

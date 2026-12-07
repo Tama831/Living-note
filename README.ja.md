@@ -44,7 +44,8 @@ Living-note は、医学文献の「生きたレビュー」を個人サイズ�
 「生きている証拠」、冒頭のバッジが最終チェック日。GLP-1 ノートはわざと進歩の激しい領域を
 選んでいます。正直な訂正: 初期の版は PubMed の検索結果を毎回 100 件で打ち切っていたため、
 このページは「初回スキャンで180日に約100本」と書いていました — それは上限の数字で、件数では
-ありませんでした。同じ窓の実際の該当は約370本で、残りは黙って落ちていました。v0.2 では
+ありませんでした。2026-12-07 に同じ窓 (2026/03/01–2026/08/28) で数え直すと 380 件で、残りは
+黙って落ちていました。v0.2 では
 検索結果を (`search_cap` まで) ページ送りで全部読み、上限に当たったら必ず警告します。
 
 コーヒーノートは**手織りの番外編** ☕ — PubMed 収集なし、ノートの「型」だけを趣味に転用
@@ -93,7 +94,15 @@ cp notes/template.ja.md notes/my-topic.md      # 英語ノートなら notes/tem
 python3 scripts/living_notes_update.py --dry-run --force
 ```
 
-ヒット数と新規候補の一覧が出れば成功です。`new candidates=0` なら検索式が狭すぎます
+こんな出力が出れば成功です:
+
+```
+[my-topic] window 2026/02/08->2026/08/07: hits=30 new candidates=25 (25-cap overflow: 5 carried to next run)
+  - 42384223 Evidence map of appendicitis - a living systematic review with meta-analyses.
+  ...
+```
+
+`new candidates=0` なら検索式が狭すぎます
 (→ 下の「困ったとき」)。※スクリプトの画面出力は英語です (国際公開のため)。
 
 ### 3. 初回実行
@@ -209,6 +218,7 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 | `note problem — nothing written for this topic` | ノートの8つの `<!-- LN:... -->` アンカーが欠けている・重複している・順序が違う。`notes/template.ja.md` から写してください。`rename LN:REFS to LN:BIB` と出たら、そのとおり (START と END の両方) に直す |
 | `⚠ [slug] N blocks awaiting weave since …` | 織りがしばらく失敗し続けています。行の最後が最後のエラー。よくある原因: LLM CLI が無い・時間切れ (`weave_timeout` を上げる)・`claude` が古い (更新する) |
 | `weave rejected: IDs not in input` / `links not in input` / `BIB lost IDs` | 織り手が入力に無い PMID・DOI・リンクを作った、または文献リストの項目を落とした。何も書き込んでいません。⏳ は残り、次の日にまた試します |
+| `weave paused after 3 failures — next automatic try on the next collection day` | 織りが3回続けて失敗したので、毎日の再挑戦を次の収集の日 (ふつうは週1回) まで休んでいます。`--status` に出る原因を直してから、`--force` で今すぐ試せます |
 | `⚠ … query matched N papers but only the newest … are read` | 1つの窓で `search_cap` を超える論文に当たっています。検索式を絞るか `search_cap` を上げる |
 | NotebookLM に .md が上がらない | 中身を Google ドキュメントに貼り、それをソース指定 (同じ効果) |
 | 全文が取れない (`no_oa`) | ペイウォール内 = 正当な限界。OA 率は分野により3〜7割 |

@@ -4,7 +4,7 @@
 
 ### Why
 
-In the author's own instance, **4 of 5 live notes went up to 12 weeks without being re-woven, and
+In the author's own instance, **4 of 5 live notes went for up to three months without being re-woven, and
 nobody noticed.** New papers kept arriving (⏳), so every weekly commit looked alive. The causes:
 
 - Three hand-seeded notes named their bibliography anchor `LN:REFS` instead of `LN:BIB`. The
@@ -30,6 +30,8 @@ nobody noticed.** New papers kept arriving (⏳), so every weekly commit looked 
   more than half, or if your own `<!-- ... -->` comments change.
 - ⏳ blocks are retried every day (once a day per topic), even when the collection gate is
   closed. `--force` skips both limits.
+- After three failed weaves in a row, the daily retry pauses and the weave is only tried on
+  collection days, until one succeeds (`--force` still tries at once).
 - Failures are visible: a `⚠ [slug] N blocks awaiting weave since … — last error: …` line on every
   run, new `--status` fields (`pending_blocks`, `pending_since`, `note_problems`, `last_weave_ok`,
   `last_weave_error`), and a final `done: N new; M topic(s) with problems` line. The exit code is
@@ -51,6 +53,8 @@ nobody noticed.** New papers kept arriving (⏳), so every weekly commit looked 
 - HTTP retries on 429 / 5xx / network errors. Requests carry `tool=living-note`, plus `NCBI_EMAIL`
   and `NCBI_API_KEY` when set.
 - A missing config file is reported (exit 1); one topic's error no longer stops the others.
+- A run whose search or fetch failed does not record `last_run`, so the next daily start retries.
+- PMIDs and DOIs are shape-checked before any link is built.
 - Titles, authors, journals and abstracts are cleaned before they reach the note or the weaver
   (invisible characters, HTML comments, raw HTML, autolinks, link syntax, `*` and backticks).
 - The log snippet shows the abstract's conclusion when there is one.

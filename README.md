@@ -46,8 +46,9 @@ heartbeat commit even on zero-news weeks, so "no update" and "dead" are distingu
 outside. The commit history itself is proof the notes are alive; the badge above shows the last
 check date. The GLP-1 note is deliberately a fast-moving field. An honest correction: early
 versions stopped every PubMed search at 100 results, so this page used to say the first sweep
-found "~100" papers in 180 days — that was the cap, not the count. The real number for that
-window was about 370, and the rest were silently missed. v0.2 pages through all results (up to
+found "~100" papers in 180 days — that was the cap, not the count. Recounted on 2026-12-07 over
+the same window (2026/03/01–2026/08/28), the query matches 380 papers; the rest were silently
+missed. v0.2 pages through all results (up to
 `search_cap`) and warns loudly when the cap is reached.
 
 The coffee note is a **hand-woven bonus** ☕ — no PubMed collection, just the note format applied
@@ -224,6 +225,7 @@ Each topic can then choose one of three modes (`"mode"`):
 | `note problem — nothing written for this topic` | the note's eight `<!-- LN:... -->` anchors are missing, duplicated or out of order. Copy them from `notes/template.md`. If it says `rename LN:REFS to LN:BIB`, do exactly that (both START and END) |
 | `⚠ [slug] N blocks awaiting weave since …` | the weave has been failing for a while; the line ends with the last error. Common causes: no LLM CLI, timeout (raise `weave_timeout`), an old `claude` (update it) |
 | `weave rejected: IDs not in input` / `links not in input` / `BIB lost IDs` | the weaver invented a PMID/DOI/link or dropped a bibliography entry. Nothing was written; the ⏳ stay and are retried next day |
+| `weave paused after 3 failures — next automatic try on the next collection day` | three weaves in a row failed, so the daily retry is paused until the next collection day (normally weekly). Fix the cause shown in `--status`, then run with `--force` to try now |
 | `⚠ … query matched N papers but only the newest … are read` | the query hits more than `search_cap` papers in one window — narrow the query or raise `search_cap` |
 | NotebookLM won't take the .md | paste the content into a Google Doc and add that as the source |
 | Full text unavailable (`no_oa`) | it's paywalled — a legitimate limit. OA rates run 30–70% by field |
