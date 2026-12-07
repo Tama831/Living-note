@@ -8,7 +8,7 @@ parent: plague.md
 # 📖 ペスト・歴史編（おまけ） (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本体ノートの
-> おまけとして一緒に push されます。**最終チェック: 2026-11-30 JST。**
+> おまけとして一緒に push されます。**最終チェック: 2026-12-07 JST。**
 > **内容は AI が資料から編んだ要約であり、鵜呑みにしないでください。**
 > 各記述の出典リンクから原文に当たれます。
 
@@ -97,7 +97,7 @@ parent: plague.md
 <!-- LN:SYNTHESIS:END -->
 
 ## 📚 参考リスト
-<!-- LN:REFS:START -->
+<!-- LN:BIB:START -->
 ### 査読文献（PubMed で抄録確認済み）
 - ✅ **Mordechai L, Eisenberg M, Newfield TP, Izdebski A, Kay JE, Poinar H.** The Justinianic Plague: An inconsequential pandemic? *PNAS* 2019;116(51):25546-25554. PMID 31792176 / [DOI](https://doi.org/10.1073/pnas.1903797116) — 第一波の「古代を終わらせた」説への多系統データによる反論
 - ✅ **Klunk J, Vilgalys TP, Demeure CE, ... Poinar HN, Barreiro LB.** Evolution of immune genes is associated with the Black Death. *Nature* 2022;611(7935):312-319. PMID 36261521 / [DOI](https://doi.org/10.1038/s41586-022-05349-x) — 古代DNA 206検体、ERAP2 rs2549794、自己免疫感受性とのトレードオフ
@@ -122,7 +122,7 @@ parent: plague.md
 - ⚠️ 明治・大正期の累計患者数（1986年の記事由来、公式統計未照合）
 
 *（PubMed から取得した情報を含みます。各論文の DOI リンクを併記しています。）*
-<!-- LN:REFS:END -->
+<!-- LN:BIB:END -->
 
 ## 🪵 更新ログ
 <!-- LN:LOG:START -->
