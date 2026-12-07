@@ -93,7 +93,19 @@ INVISIBLE = re.compile(
 )
 
 
-DOI_SHAPE = re.compile(r"^10\.\d{4,9}/[^\s<>\"'`\\]+$")
+DOI_SHAPE = re.compile(r"^10\.\d{4,9}/[A-Za-z0-9._;:/()+\-]+$")
+
+
+def _parens_balanced(s: str) -> bool:
+    depth = 0
+    for ch in s:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
 
 
 def valid_pmid(p) -> str:
@@ -105,7 +117,7 @@ def valid_pmid(p) -> str:
 def valid_doi(d) -> str:
     """DOI の形に合えば返す。合わなければ空（リンクを作らない）。"""
     s = str(d or "").strip()
-    return s if DOI_SHAPE.match(s) else ""
+    return s if DOI_SHAPE.match(s) and _parens_balanced(s) else ""
 
 
 def safe_ids(e: dict) -> dict:
@@ -554,15 +566,30 @@ def replace_section(text: str, name: str, body: str) -> str:
 
 PUBMED_URL_RE = re.compile(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)", re.I)
 # URL と DOI の終わりとみなす文字（日本語の句読点・括弧・表の縦棒・Markdown の強調とコード）
-STOP_CHARS = "、。，．）」』】〉》｜|`*"
-TRAIL_CHARS = ".,;)" + STOP_CHARS
-_STOP_CLASS = re.escape(STOP_CHARS)
+STOP_CHARS = "、。，．）」』】〉》｜|`*[]"
+TRAIL_CHARS = ".,;" + STOP_CHARS
+# 括弧は1段だけ認める: 「止める文字と括弧以外の1文字」か「(括弧なしの並び)」の繰り返し。
+# `10.1016/S0140-6736(20)30183-5` は最後まで拾い、Markdown のリンクを閉じる `)` では止まる
+_CH = r"[^\s<>\"'()" + re.escape(STOP_CHARS) + r"]"
+_SEG = rf"(?:{_CH}|\({_CH}*\))+"
 # DOI の登録者番号は 4〜9 桁（`10.5/100,000` のような率の数字を DOI にしない）
-DOI_LINK_RE = re.compile(r"doi\.org/(10\.\d{4,9}/[^)\s" + _STOP_CLASS + r"]+)", re.I)
+_DOI_CORE = rf"10\.\d{{4,9}}/{_SEG}"
+DOI_LINK_RE = re.compile(r"doi\.org/(" + _DOI_CORE + ")", re.I)
+
+
+def _trim_tail(s: str, extra: str = "") -> str:
+    """末尾の句読点を落とす。`)` は釣り合わないときだけ落とす（括弧つき DOI を生かす）。"""
+    while True:
+        t = s.rstrip(TRAIL_CHARS + extra)
+        if t.endswith(")") and t.count("(") < t.count(")"):
+            t = t[:-1]
+        if t == s:
+            return t
+        s = t
 
 
 def _strip_doi(d: str) -> str:
-    return d.rstrip(TRAIL_CHARS).lower()
+    return _trim_tail(d).lower()
 
 
 def _uniq(xs):
@@ -738,8 +765,8 @@ def weave_prompt(note_text: str, topic_title: str, lang: str = "ja", arrivals_te
 # ── 織った結果の検証 ──────────────────────────────────────────────
 
 PMID_TEXT_RE = re.compile(r"\bPMID\W{0,3}(\d+)", re.I)
-DOI_RE = re.compile(r"\b10\.\d{4,9}/[^\s<>\"'\])" + _STOP_CLASS + r"]+", re.I)
-URL_RE = re.compile(r"https?://[^\s<>\"'\])" + _STOP_CLASS + r"]+", re.I)
+DOI_RE = re.compile(r"\b" + _DOI_CORE, re.I)
+URL_RE = re.compile(r"https?://" + _SEG, re.I)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 
@@ -752,7 +779,7 @@ def extract_ids(text: str) -> set[str]:
 
 
 def _norm_url(u: str) -> str:
-    return u.rstrip("/" + TRAIL_CHARS).lower()
+    return _trim_tail(u, "/").lower()
 
 
 def extract_urls(text: str) -> set[str]:

@@ -45,12 +45,18 @@ PDFTOTEXT_HINT = ("pdftotext is not installed. Install poppler:\n"
                   "  Ubuntu: sudo apt install poppler-utils")
 
 
+# DOI の拾い方は living_notes_update.py とそろえる: 括弧は1段だけ認め、Markdown のリンクを閉じる `)` で止まる
+_STOP = "、。，．）」』】〉》｜|`*[]"
+_CH = r"[^\s<>\"'()" + re.escape(_STOP) + r"]"
+DOI_LINK_RE = re.compile(rf"doi\.org/(10\.\d{{4,9}}/(?:{_CH}|\({_CH}*\))+)", re.I)
+
+
 def extract_refs(note_text: str) -> list[dict]:
     """ノート .md の各行から PMID / DOI を対で拾う (行内に共起する前提の文献リスト形式)。"""
     refs, seen = [], set()
     for line in note_text.splitlines():
         pmid_m = re.search(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)", line)
-        doi_m = re.search(r"doi\.org/(10\.[^)\s]+)", line)
+        doi_m = DOI_LINK_RE.search(line)
         if not pmid_m and not doi_m:
             continue
         # DOI は case-insensitive — 小文字に正規化しないと大文字違いが dedupe をすり抜ける

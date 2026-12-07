@@ -8,13 +8,13 @@ import fulltext_fetch as ff
 
 def test_extract_refs_pairs_and_dedupes_case_insensitive():
     note = (
-        "1. **A.** PMID [111](https://pubmed.ncbi.nlm.nih.gov/111/) / [DOI](https://doi.org/10.1/AAA)\n"
+        "1. **A.** PMID [111](https://pubmed.ncbi.nlm.nih.gov/111/) / [DOI](https://doi.org/10.1000/AAA)\n"
         "2. **B.** PMID [222](https://pubmed.ncbi.nlm.nih.gov/222/)\n"
-        "- log line duplicate: [DOI](https://doi.org/10.1/aaa)\n"
+        "- log line duplicate: [DOI](https://doi.org/10.1000/aaa)\n"
         "3. 素のテキスト行 (リンクなし)\n"
     )
     refs = ff.extract_refs(note)
-    assert refs == [{"pmid": "111", "doi": "10.1/aaa"}, {"pmid": "222", "doi": ""}]
+    assert refs == [{"pmid": "111", "doi": "10.1000/aaa"}, {"pmid": "222", "doi": ""}]
 
 
 def test_doi_slug_safe_chars():
