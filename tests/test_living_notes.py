@@ -159,24 +159,29 @@ def test_format_log_block_links_and_snippet():
     assert ("x" * 300 + "…") in block and ("x" * 301) not in block
 
 
-# ── weave 検証 ──────────────────────────────────────────────
+# ── weave 検証（v0.2: 3節だけの契約） ──────────────────────
 
-def test_weave_note_rejects_missing_anchor_and_errors():
+def _three_sections(summary: str) -> str:
+    return ("<!-- LN:SUMMARY:START -->\n" + summary + "\n<!-- LN:SUMMARY:END -->\n"
+            "<!-- LN:SYNTHESIS:START -->\n### 診断\n本文\n<!-- LN:SYNTHESIS:END -->\n"
+            "<!-- LN:BIB:START -->\n1. 既存文献\n<!-- LN:BIB:END -->\n")
+
+
+def test_apply_weave_rejects_missing_anchor():
+    # v0.2: 織り手は3節だけ返す契約。節が無い出力は差し込まない
     note = make_note()
-    assert ln.weave_note(note, "T", runner=lambda p: "アンカーの無い出力") is None
-    def boom(p):
-        raise RuntimeError("claude down")
-    assert ln.weave_note(note, "T", runner=boom) is None
+    new, reason = ln.apply_weave(note, "アンカーの無い出力", [], "2026-08-07", "ja")
+    assert new is None and "SUMMARY" in reason
 
 
-def test_weave_note_accepts_valid_and_strips_fence():
+def test_apply_weave_accepts_valid_and_strips_fence():
     note = make_note()
-    woven_body = note.replace("- 要点", "- 更新された要点")
-    fenced = "```markdown\n" + woven_body + "\n```"
-    out = ln.weave_note(note, "T", runner=lambda p: fenced)
-    assert out is not None
+    fenced = "```markdown\n" + _three_sections("- 更新された要点") + "\n```"
+    out, reason = ln.apply_weave(note, fenced, [], "2026-08-07", "ja")
+    assert out is not None, reason
     assert "更新された要点" in out
-    assert not out.startswith("```")
+    assert "```" not in out
+    assert out.startswith("---")
     for a in ln.ANCHORS:
         assert a in out
 
