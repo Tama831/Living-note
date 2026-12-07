@@ -1113,8 +1113,8 @@ def main() -> int:
     ap.add_argument("--print-weave-prompt", metavar="SLUG",
                     help="print the weave prompt (paste into any AI chat to weave manually)")
     ap.add_argument("--apply-weave", nargs="+", metavar=("SLUG", "FILE"),
-                    help="apply an AI reply to the weave prompt (FILE, or '-' / omitted for stdin); "
-                         "the same checks as the automatic weave apply")
+                    help="apply an AI's reply to --print-weave-prompt (FILE, or '-' / omitted for stdin), "
+                         "with the same checks as the automatic weave")
     args = ap.parse_args()
 
     if not CONFIG.exists():
