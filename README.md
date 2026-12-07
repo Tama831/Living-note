@@ -75,7 +75,7 @@ Follow the quickstart below. If you use Claude Code, this repository also works 
 
 | Item | Purpose | How to get it |
 |---|---|---|
-| Python 3.10+ | collector script, no extra libraries | usually preinstalled on macOS/Linux: `python3 --version` |
+| Python 3.10+ | collector script, no extra libraries | Linux: usually preinstalled. macOS: the Command Line Tools python is 3.9, so install a newer one (`brew install python`). Check with `python3 --version` |
 | LLM CLI (optional) | automating the weave | e.g. [Claude Code](https://claude.com/claude-code). **Works without one** — see step 4. Options & real costs: [docs/operations.md](docs/operations.md) |
 | pdftotext (optional) | full-text layer | macOS: `brew install poppler` / Ubuntu: `sudo apt install poppler-utils` |
 
@@ -88,9 +88,21 @@ cp config/living-notes.example.json config/living-notes.json
 cp notes/template.md notes/my-topic.md      # Japanese notes: use notes/template.ja.md
 ```
 
-Open `config/living-notes.json` and edit `topics` to match your interests (the four samples are
-in there — copying one and changing the query is enough). Queries use PubMed syntax; a good
-starting shape is
+Open `config/living-notes.json` and add your topic to `topics`. The smallest entry looks like this:
+
+```json
+{
+  "slug": "my-topic",
+  "title": "My topic",
+  "lang": "en",
+  "queries": ["my disease[Title] AND (systematic[sb] OR guideline[pt] OR randomized controlled trial[pt] OR review[pt])"],
+  "note": "notes/my-topic.md"
+}
+```
+
+`lang` defaults to `ja`, so write `"en"` for an English note. The example config already contains
+four sample topics, and **every topic listed in the config is collected and woven** — delete the
+ones you don't want. Queries use PubMed syntax; a good starting shape is
 `<disease>[Title] AND (systematic[sb] OR guideline[pt] OR randomized controlled trial[pt] OR review[pt])`.
 
 ### 2. Dry run — nothing is written
@@ -106,6 +118,9 @@ Output like this means success:
   - 42384223 Evidence map of appendicitis - a living systematic review with meta-analyses.
   ...
 ```
+
+`hits` is how many papers in the search window match the query; `new candidates` is how many this
+run will take in (up to `max_per_run`, default 25); the rest carry over to the next run.
 
 `new candidates=0` means your query is too narrow (→ Troubleshooting below).
 
@@ -125,13 +140,14 @@ fails, the papers stay ⏳ and the weave is retried on the next daily run.
 ### 4. Weaving without an LLM CLI
 
 ```bash
-python3 scripts/living_notes_update.py --force --no-weave
-python3 scripts/living_notes_update.py --print-weave-prompt my-topic > prompt.txt
+python3 scripts/living_notes_update.py --topic my-topic --force --no-weave   # collect only
+python3 scripts/living_notes_update.py --print-weave-prompt my-topic > prompt.txt   # save the prompt to a file
 # paste prompt.txt into ChatGPT / Claude / Gemini, save the reply as reply.md, then:
 python3 scripts/living_notes_update.py --apply-weave my-topic reply.md
 ```
 
-The reply is three sections only (summary, synthesis, bibliography). `--apply-weave` puts them
+The reply should be exactly the three sections the prompt asks for (summary, synthesis,
+bibliography). `--apply-weave` puts them
 into the note, flips ⏳ to ✅ and runs the same checks as the automatic weave — a reply that
 invents a PMID or a link, or drops a bibliography entry, is rejected and the note is left as it
 was. (`--apply-weave my-topic -` reads the reply from stdin.)
@@ -235,7 +251,7 @@ Each topic can then choose one of three modes (`"mode"`):
 
 | Symptom | Fix |
 |---|---|
-| `new candidates=0` | widen the query (`[Title]` → `[Title/Abstract]`), raise `initial_lookback_days` to 365 |
+| `new candidates=0` | widen the query (`[Title]` → `[Title/Abstract]`) or raise `initial_lookback_days` to 365 — tune these with `--dry-run --force` **before** the first real run. After one real run the first search window is fixed; to start over, delete that topic's entry in `data/status/living-notes-state.json` (papers already in the note are not imported again) |
 | Too many noisy hits | narrow to `[Title]`, filter types with `AND (systematic[sb] OR guideline[pt] ...)` |
 | ⏳ never becomes ✅ (no weave) | no LLM CLI found — weave by hand with `--print-weave-prompt` + `--apply-weave`, or set `weave_command`. `--status` shows the backlog and the last error |
 | `note problem — nothing written for this topic` | the note's eight `<!-- LN:... -->` anchors are missing, duplicated or out of order. Copy them from `notes/template.md`. If it says `rename LN:REFS to LN:BIB`, do exactly that (both START and END) |
@@ -244,13 +260,15 @@ Each topic can then choose one of three modes (`"mode"`):
 | `weave paused after 3 failures — next automatic try on the next collection day` | three weaves in a row failed, so the daily retry is paused until the next collection day (normally weekly). Fix the cause shown in `--status`, then run with `--force` to try now |
 | `⚠ … query matched N papers but only the newest … are read` | the query hits more than `search_cap` papers in one window — narrow the query or raise `search_cap` |
 | NotebookLM won't take the .md | paste the content into a Google Doc and add that as the source |
-| Full text unavailable (`no_oa`) | it's paywalled — a legitimate limit. OA rates run 30–70% by field |
+| Full text unavailable (`no_oa`) | it's paywalled — a legitimate limit. The share of open-access papers varies a lot by field |
 
 ## 🔒 What the weaver can and cannot do
 
 - **It runs without tools.** The default weaver is `claude -p` with no tools, no MCP servers, no
   slash commands and no saved session, started from an empty temporary folder; the prompt goes
-  in on stdin. It can only read the prompt and write text back.
+  in on stdin. It can only read the prompt and write text back. This applies to the **default
+  weaver only**: if you set your own `weave_command`, turn off tools and MCP servers on that CLI's
+  side, and use `"weave_stdin": true` for long prompts (Linux caps one argument at 128 KB).
 - **Abstracts are data, not instructions.** Paper titles and abstracts are written by other
   people. They are cleaned (invisible characters, HTML comments and link syntax removed) and
   passed inside a fenced block that the prompt marks as external data.
@@ -279,8 +297,8 @@ Why this shape (with a 14-tool prior-art table): [docs/design.md](docs/design.md
 
 Notes generated by this tool are **AI summaries of the literature, not medical advice**. They may
 contain errors. Clinical decisions must rest on the original papers, guidelines, and the judgment
-of clinicians on the ground. Every claim in a note links to its source — the ability to reach the
-original is what you should trust, not the summary itself.
+of clinicians on the ground. Notes are built so that their claims carry links to their sources —
+the ability to reach the original is what you should trust, not the summary itself.
 
 ## License
 

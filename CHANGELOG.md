@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — 2026-12
+## 0.2.0 — 2026-12-07
 
 ### Why
 
@@ -47,7 +47,8 @@ nobody noticed.** New papers kept arriving (⏳), so every weekly commit looked 
 
 **Collection**
 - PubMed searches page through results up to `search_cap` (default 1000) and warn when a query
-  matches more. `hits=` now shows the real count.
+  matches more. `hits=` now shows the real count (one topic's first window matched 380 papers,
+  where v0.1 had only looked at the first 100).
 - The first search window's start is fixed until the first complete run; a failed search no
   longer moves the window forward; the 7-day gate compares dates, so the weekday no longer drifts.
 - HTTP retries on 429 / 5xx / network errors. Requests carry `tool=living-note`, plus `NCBI_EMAIL`

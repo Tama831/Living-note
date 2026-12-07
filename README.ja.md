@@ -71,7 +71,7 @@ Living-note は、医学文献の「生きたレビュー」を個人サイズ�
 
 | 項目 | 用途 | 入れ方 |
 |---|---|---|
-| Python 3.10+ | 収集スクリプト (追加ライブラリ不要) | macOS/Linux は大抵入っています: `python3 --version` |
+| Python 3.10+ | 収集スクリプト (追加ライブラリ不要) | Linux は大抵入っています。macOS は Command Line Tools の python が 3.9 なので、新しいものを入れます (`brew install python`)。`python3 --version` で確かめる |
 | LLM CLI (任意) | 織りの自動化 | 例: [Claude Code](https://claude.com/claude-code)。**無くても動く** (手順4)。選択肢と費用の実際: [docs/operations.ja.md](docs/operations.ja.md) |
 | pdftotext (任意) | 全文レイヤー | macOS: `brew install poppler` / Ubuntu: `sudo apt install poppler-utils` |
 
@@ -84,8 +84,21 @@ cp config/living-notes.example.json config/living-notes.json
 cp notes/template.ja.md notes/my-topic.md      # 英語ノートなら notes/template.md
 ```
 
-`config/living-notes.json` を開き、`topics` を自分の関心に書き換えます (サンプル4本の設定が
-そのまま入っているので、真似して1個足すだけでもOK)。検索式は PubMed の記法です — まず
+`config/living-notes.json` を開き、`topics` に自分のトピックを足します。いちばん小さい形はこうです:
+
+```json
+{
+  "slug": "my-topic",
+  "title": "私のトピック",
+  "lang": "ja",
+  "queries": ["my disease[Title] AND (systematic[sb] OR guideline[pt] OR randomized controlled trial[pt] OR review[pt])"],
+  "note": "notes/my-topic.md"
+}
+```
+
+`lang` の既定は `ja` なので、英語のノート (template.md から作ったもの) なら `"en"` と書きます。
+example の設定にはサンプルのトピックが4つ入っていて、**設定に載っているトピックは全部収集され、
+織られます** — 要らないものは消してください。検索式は PubMed の記法です — まず
 `<病名>[Title] AND (systematic[sb] OR guideline[pt] OR randomized controlled trial[pt] OR review[pt])` から始めるのがおすすめ。
 
 ### 2. 素振り (何も書き込まずに確認)
@@ -101,6 +114,9 @@ python3 scripts/living_notes_update.py --dry-run --force
   - 42384223 Evidence map of appendicitis - a living systematic review with meta-analyses.
   ...
 ```
+
+`hits` は検索の窓の中で検索式に当たった件数、`new candidates` は今回取り込む件数
+(`max_per_run`・既定 25 まで) で、残りは次の回に持ち越します。
 
 `new candidates=0` なら検索式が狭すぎます
 (→ 下の「困ったとき」)。※スクリプトの画面出力は英語です (国際公開のため)。
@@ -121,13 +137,13 @@ python3 scripts/living_notes_update.py --topic my-topic --force
 ### 4. LLM CLI が無い場合の織り (手動)
 
 ```bash
-python3 scripts/living_notes_update.py --force --no-weave
-python3 scripts/living_notes_update.py --print-weave-prompt my-topic > prompt.txt
+python3 scripts/living_notes_update.py --topic my-topic --force --no-weave   # 収集だけ
+python3 scripts/living_notes_update.py --print-weave-prompt my-topic > prompt.txt   # 問いをファイルに保存
 # prompt.txt を ChatGPT / Claude / Gemini に貼り、返事を reply.md に保存してから:
 python3 scripts/living_notes_update.py --apply-weave my-topic reply.md
 ```
 
-返事は3つの節 (5行サマリ・横断まとめ・文献リスト) だけです。`--apply-weave` がそれをノートに
+返事は、問いの指示どおりの3つの節 (5行サマリ・横断まとめ・文献リスト) だけです。`--apply-weave` がそれをノートに
 差し込み、⏳ を ✅ に変え、自動の織りと同じ検査を通します — 入力に無い PMID やリンクを作った
 返事、文献リストの項目を落とした返事は採用せず、ノートはそのまま残ります。
 (`--apply-weave my-topic -` なら返事を標準入力から読みます)
@@ -225,7 +241,7 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 
 | 症状 | 対処 |
 |---|---|
-| `new candidates=0` (新規候補なし) | 検索式を広げる (`[Title]`→`[Title/Abstract]`)、`initial_lookback_days` を 365 に |
+| `new candidates=0` (新規候補なし) | 検索式を広げる (`[Title]`→`[Title/Abstract]`)、または `initial_lookback_days` を 365 に — この調整は、最初の本番実行の**前に** `--dry-run --force` で。本番を1回通すと最初の検索の窓が固定されるので、やり直すなら `data/status/living-notes-state.json` のそのトピックの欄を消す (ノートにもう載っている論文は、消しても取り込み直されない) |
 | ヒットが多すぎ・雑音だらけ | `[Title]` に絞る、`AND (systematic[sb] OR guideline[pt] ...)` で種別を絞る |
 | ⏳ が残ったまま (織りが走らない) | LLM CLI 未検出。`--print-weave-prompt` と `--apply-weave` で手で織る、または `weave_command` に手持ちの CLI を設定。`--status` に溜まりと最後のエラーが出ます |
 | `note problem — nothing written for this topic` | ノートの8つの `<!-- LN:... -->` アンカーが欠けている・重複している・順序が違う。`notes/template.ja.md` から写してください。`rename LN:REFS to LN:BIB` と出たら、そのとおり (START と END の両方) に直す |
@@ -234,13 +250,15 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 | `weave paused after 3 failures — next automatic try on the next collection day` | 織りが3回続けて失敗したので、毎日の再挑戦を次の収集の日 (ふつうは週1回) まで休んでいます。`--status` に出る原因を直してから、`--force` で今すぐ試せます |
 | `⚠ … query matched N papers but only the newest … are read` | 1つの窓で `search_cap` を超える論文に当たっています。検索式を絞るか `search_cap` を上げる |
 | NotebookLM に .md が上がらない | 中身を Google ドキュメントに貼り、それをソース指定 (同じ効果) |
-| 全文が取れない (`no_oa`) | ペイウォール内 = 正当な限界。OA 率は分野により3〜7割 |
+| 全文が取れない (`no_oa`) | ペイウォール内 = 正当な限界。オープンアクセスの割合は分野で大きく違う |
 
 ## 🔒 織り手にできること・できないこと
 
 - **道具なしで動く。** 既定の織り手は `claude -p` を、道具なし・MCP サーバーなし・スラッシュコマンドなし・
   会話の記録なしで、空の一時フォルダから動かします。問いは標準入力で渡します。織り手にできるのは、
-  問いを読んで文を返すことだけです。
+  問いを読んで文を返すことだけです。これは**既定の織り手だけ**の話です: 自分の `weave_command` を
+  使うときは、その CLI の側で道具・MCP を切ってください。長い問いには `"weave_stdin": true` を
+  勧めます (Linux は1引数 128KB まで)。
 - **抄録はデータで、指示ではない。** 論文の題名と抄録は他人が書いた文です。不可視文字・HTML コメント・
   リンク記法を除いてから、「外から来たデータ」と印を付けた囲いの中に入れて渡します。
 - **題名・抄録の HTML とリンク記法は無害化する。** ノートに入る前に、論文の文がページにリンク・画像・
@@ -264,8 +282,8 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 ## ⚠️ 医療情報についての断り
 
 このツールが生成するノートは **AI による文献要約であり、医学的助言ではありません**。誤りが
-含まれえます。臨床判断は必ず原著論文・ガイドライン・各現場の判断に基づいてください。ノート内の
-全記述には出典リンクが付きます — 「原文に当たれること」を信頼性の根拠にしてください。
+含まれえます。臨床判断は必ず原著論文・ガイドライン・各現場の判断に基づいてください。ノートは、
+主張に出典へのリンクを付ける作りになっています — 「原文に当たれること」を信頼性の根拠にしてください。
 
 ## ライセンス
 
