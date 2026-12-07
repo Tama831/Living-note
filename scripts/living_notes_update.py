@@ -40,6 +40,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -206,28 +207,84 @@ def library_matches(cfg: dict, topic: dict) -> list[dict]:
     return hits
 
 
-def _http_json(url: str) -> dict:
+# 429・5xx・つながらないときは2回まで待って再試行する（テストでは _sleep を差し替える）
+RETRY_WAITS = (1, 3)
+_sleep = time.sleep
+
+
+def _http_get(url: str, timeout: int) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "living-notes/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for attempt in range(len(RETRY_WAITS) + 1):
+        last = attempt == len(RETRY_WAITS)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if (e.code != 429 and e.code < 500) or last:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if last:
+                raise
+        _sleep(RETRY_WAITS[attempt])
+    raise RuntimeError("unreachable")
+
+
+def _http_json(url: str) -> dict:
+    return json.loads(_http_get(url, 30).decode("utf-8"))
 
 
 def _http_text(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "living-notes/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8", errors="replace")
+    return _http_get(url, 60).decode("utf-8", errors="replace")
 
 
-def esearch(query: str, mindate: str, maxdate: str, retmax: int = 100) -> list[str]:
-    """PubMed 検索。日付は entry date (edat) 基準 = 「PubMed に載った日」の窓。"""
-    params = urllib.parse.urlencode({
-        "db": "pubmed", "retmode": "json", "term": query,
-        "datetype": "edat", "mindate": mindate, "maxdate": maxdate,
-        "retmax": str(retmax), "sort": "date",
-    })
-    time.sleep(HTTP_PAUSE)
-    data = _http_json(f"{EUTILS}/esearch.fcgi?{params}")
-    return list(data.get("esearchresult", {}).get("idlist", []))
+def _eutils_params(params: dict) -> str:
+    """E-utilities の問い合わせ。tool と、環境変数に在れば email・api_key を付ける（NCBI の求め）。"""
+    p = dict(params)
+    p["tool"] = "living-note"
+    if os.environ.get("NCBI_EMAIL"):
+        p["email"] = os.environ["NCBI_EMAIL"]
+    if os.environ.get("NCBI_API_KEY"):
+        p["api_key"] = os.environ["NCBI_API_KEY"]
+    return urllib.parse.urlencode(p)
+
+
+ESEARCH_PAGE = 500
+
+
+class SearchResult(list):
+    """esearch の PMID 列。.count は PubMed が数えた本当の該当件数（cap で切る前）。"""
+    count = 0
+
+
+def esearch(query: str, mindate: str, maxdate: str, cap: int = 1000) -> SearchResult:
+    """PubMed 検索。日付は entry date (edat) 基準 = 「PubMed に載った日」の窓。
+
+    count を見て retstart でページ送りする（1ページ 500）。cap 件で止める（呼び元が警告を出す）。"""
+    ids: list[str] = []
+    count = 0
+    start = 0
+    while True:
+        want = min(ESEARCH_PAGE, cap - len(ids))
+        if want <= 0:
+            break
+        params = _eutils_params({
+            "db": "pubmed", "retmode": "json", "term": query,
+            "datetype": "edat", "mindate": mindate, "maxdate": maxdate,
+            "retstart": str(start), "retmax": str(want), "sort": "date",
+        })
+        time.sleep(HTTP_PAUSE)
+        r = _http_json(f"{EUTILS}/esearch.fcgi?{params}").get("esearchresult", {})
+        if r.get("ERROR"):
+            raise RuntimeError(f"esearch error: {str(r['ERROR'])[:200]}")
+        count = int(r.get("count", 0) or 0)
+        page = list(r.get("idlist", []))
+        ids.extend(page)
+        start += len(page)
+        if not page or len(ids) >= min(count, cap):
+            break
+    res = SearchResult(ids)
+    res.count = max(count, len(ids))
+    return res
 
 
 def parse_efetch_xml(xml_text: str) -> list[dict]:
@@ -256,8 +313,17 @@ def parse_efetch_xml(xml_text: str) -> list[dict]:
                 authors.append(f"{last} {au.findtext('Initials') or ''}".strip())
             elif au.findtext("CollectiveName"):
                 authors.append(au.findtext("CollectiveName").strip())
-        abstract = " ".join(
-            "".join(t.itertext()).strip() for t in a.iter("AbstractText")).strip()
+        abstract_parts, full_parts, conclusion_parts = [], [], []
+        for t in a.iter("AbstractText"):
+            txt = "".join(t.itertext()).strip()
+            label = (t.get("Label") or "").strip()
+            cat = (t.get("NlmCategory") or "").strip()
+            abstract_parts.append(txt)
+            if txt:
+                full_parts.append(f"{label}: {txt}" if label else txt)
+            if txt and (label.upper().startswith("CONCLUSION") or cat.upper().startswith("CONCLUSION")):
+                conclusion_parts.append(txt)
+        abstract = " ".join(abstract_parts).strip()
         # DOI は記事自身の PubmedData/ArticleIdList だけから取る。art.iter() で全域を
         # 舐めると参考文献 (ReferenceList) の ArticleId まで拾い、他人の DOI で上書きされる
         # (2026-08-07 脂質異常症ノートで 10/23 件が化けた実害バグ)
@@ -273,14 +339,15 @@ def parse_efetch_xml(xml_text: str) -> list[dict]:
                     doi = (el.text or "").strip().lower()
                     break
         out.append({"pmid": pmid, "doi": doi, "title": title, "authors": authors,
-                    "journal": journal, "year": year, "abstract": abstract})
+                    "journal": journal, "year": year, "abstract": abstract,
+                    "abstract_full": "\n".join(full_parts), "conclusion": " ".join(conclusion_parts)})
     return out
 
 
 def efetch(pmids: list[str]) -> list[dict]:
     if not pmids:
         return []
-    params = urllib.parse.urlencode({"db": "pubmed", "retmode": "xml", "id": ",".join(pmids)})
+    params = _eutils_params({"db": "pubmed", "retmode": "xml", "id": ",".join(pmids)})
     time.sleep(HTTP_PAUSE)
     return parse_efetch_xml(_http_text(f"{EUTILS}/efetch.fcgi?{params}"))
 
@@ -313,10 +380,10 @@ def format_log_block(entries: list[dict], date: str, source: str = "収集分",
                      lang: str = "ja") -> str:
     if lang == "en":
         heading = f"### ⏳ {date} {source} ({len(entries)} papers, awaiting weave)"
-        abst = "Abstract"
+        abst, concl = "Abstract", "Conclusion"
     else:
         heading = f"### ⏳ {date} {source} ({len(entries)}件・織り待ち)"
-        abst = "抄録"
+        abst, concl = "抄録", "結論"
     lines = [heading, ""]
     for e in entries:
         au = ", ".join(e["authors"][:3]) + (" et al." if len(e["authors"]) > 3 else "")
@@ -327,9 +394,10 @@ def format_log_block(entries: list[dict], date: str, source: str = "収集分",
         if e["doi"]:
             links += f" / [DOI](https://doi.org/{e['doi']})" if links else f" [DOI](https://doi.org/{e['doi']})"
         lines.append(head + links)
-        if e["abstract"]:
-            snippet = e["abstract"][:300] + ("…" if len(e["abstract"]) > 300 else "")
-            lines.append(f"  - {abst}: {snippet}")
+        label, src = (concl, e["conclusion"]) if e.get("conclusion") else (abst, e.get("abstract", ""))
+        if src:
+            snippet = src[:300] + ("…" if len(src) > 300 else "")
+            lines.append(f"  - {label}: {snippet}")
     lines.append("")
     return "\n".join(lines)
 
@@ -768,7 +836,8 @@ def should_run(topic_state: dict, interval_days: int, force: bool, now: datetime
     last = topic_state.get("last_run")
     if not last:
         return True
-    return datetime.fromisoformat(last) <= now - timedelta(days=interval_days)
+    # 日付で比べる（秒まで比べると、前回より少し早く始まった夜が翌日に回り、曜日がずれていく）
+    return (now.date() - datetime.fromisoformat(last).date()).days >= interval_days
 
 
 def _runner_from_cfg(cfg: dict):
@@ -860,6 +929,8 @@ def process_topic(topic: dict, cfg: dict, state: dict, lib: set[str], *,
     fresh_lib: list[dict] = []
     entries: list[dict] = []
     dropped = 0
+    search_failed = False
+    mindate = ""
     seen = set(ts.get("seen_pmids", []))
     if collect_due:
         # ノート自身に既に載っている論文は、state が無くても seen 扱いにする。
@@ -885,14 +956,28 @@ def process_topic(topic: dict, cfg: dict, state: dict, lib: set[str], *,
                 mindate = (datetime.strptime(ts["last_edat"], "%Y/%m/%d")
                            - timedelta(days=3)).strftime("%Y/%m/%d")
             else:
-                mindate = (now - timedelta(days=int(cfg.get("initial_lookback_days", 180)))).strftime("%Y/%m/%d")
+                # 最初の窓の起点は state に固定し、last_edat が付くまで使い回す（古い端を週ごとに落とさない）
+                mindate = ts.get("window_start") or (
+                    now - timedelta(days=int(cfg.get("initial_lookback_days", 180)))).strftime("%Y/%m/%d")
 
+            search_cap = int(cfg.get("search_cap", 1000))
             pmids: list[str] = []
+            hits = 0
             for q in topic["queries"]:
                 try:
-                    pmids.extend(esearch(q, mindate, maxdate))
+                    res = esearch(q, mindate, maxdate, search_cap)
                 except Exception as e:
-                    print(f"[{slug}] esearch failed: {e}", file=sys.stderr)
+                    print(f"[{slug}] esearch failed: {_safe_error(e)}", file=sys.stderr)
+                    search_failed = True
+                    continue
+                n_found = res.count if isinstance(res, SearchResult) else len(res)  # list.count はメソッドなので getattr しない
+                hits += n_found
+                if n_found > search_cap:
+                    print(f"⚠ [{slug}] query matched {n_found} papers but only the newest {search_cap} are read "
+                          f"(search_cap) — narrow the query or raise search_cap: {q[:80]}", file=sys.stderr)
+                    if slug not in problems:
+                        problems.append(slug)
+                pmids.extend(res)
             pmids = list(dict.fromkeys(pmids))  # 順序保持で重複除去
 
             cand_ids = [p for p in pmids if p not in seen]
@@ -902,12 +987,12 @@ def process_topic(topic: dict, cfg: dict, state: dict, lib: set[str], *,
             try:
                 entries = efetch(cand_ids)
             except Exception as e:
-                print(f"[{slug}] efetch failed: {e}", file=sys.stderr)
-                problems.append(slug)
-                return 0
+                print(f"[{slug}] efetch failed: {_safe_error(e)}", file=sys.stderr)
+                search_failed = True
+                entries = []
             fresh = filter_new(entries, seen, lib)
 
-            print(f"[{slug}] window {mindate}->{maxdate}: hits={len(pmids)} new candidates={len(fresh)}"
+            print(f"[{slug}] window {mindate}->{maxdate}: hits={hits} new candidates={len(fresh)}"
                   + (f" ({max_per_run}-cap overflow: {dropped} carried to next run)" if dropped else ""))
 
     if dry_run:
@@ -965,8 +1050,19 @@ def process_topic(topic: dict, cfg: dict, state: dict, lib: set[str], *,
         ts["seen_pmids"] = sorted(seen | {entry_key(e) for e in entries}
                                   | {entry_key(e) for e in fresh_lib})
         ts["last_run"] = now.isoformat(timespec="seconds")
-        if mode in ("latest", "both") and dropped == 0:
-            ts["last_edat"] = now.strftime("%Y/%m/%d")
+        if mode in ("latest", "both"):
+            if search_failed:
+                # 検索が1本でも失敗した回は窓を進めない（その週の窓が落ちる）
+                print(f"[{slug}] search incomplete — search window not advanced; it will be retried",
+                      file=sys.stderr)
+                if slug not in problems:
+                    problems.append(slug)
+            elif dropped == 0:
+                ts["last_edat"] = now.strftime("%Y/%m/%d")
+            if ts.get("last_edat"):
+                ts.pop("window_start", None)
+            elif mindate:
+                ts["window_start"] = mindate
 
     # ── 見える化: ⏳ が溜まっていれば毎回知らせる ──
     n_pending, since = pending_summary(note_text)
@@ -1010,6 +1106,11 @@ def main() -> int:
                          "the same checks as the automatic weave apply")
     args = ap.parse_args()
 
+    if not CONFIG.exists():
+        print(f"config not found: {CONFIG}\n"
+              "Create it from the example first:\n"
+              "    cp config/living-notes.example.json config/living-notes.json", file=sys.stderr)
+        return 1
     cfg = load_json(CONFIG, {})
     state = load_json(STATE, {})
 
@@ -1106,8 +1207,12 @@ def main() -> int:
     total = 0
     problems: list[str] = []
     for topic in topics:
-        total += process_topic(topic, cfg, state, lib, dry_run=args.dry_run,
-                               force=args.force, weave=not args.no_weave, problems=problems)
+        try:
+            total += process_topic(topic, cfg, state, lib, dry_run=args.dry_run,
+                                   force=args.force, weave=not args.no_weave, problems=problems)
+        except Exception as e:  # 1トピックの例外で全体を止めない
+            print(f"[{topic.get('slug', '?')}] error: {_safe_error(e)}", file=sys.stderr)
+            problems.append(topic.get("slug", "?"))
     if not args.dry_run:
         save_state(state)
     print(f"done: {total} new; {len(set(problems))} topic(s) with problems")
