@@ -123,3 +123,15 @@ def test_missing_sdk_is_rc3(monkeypatch, capsys):
     monkeypatch.setitem(sys.modules, "anthropic", None)
     rc, out, err = run(monkeypatch, capsys)
     assert rc == 3 and "pip install anthropic" in err
+
+
+def test_default_cap_and_thinking_off(monkeypatch, capsys):
+    seen, _ = install_fake(monkeypatch, _Msg())
+    run(monkeypatch, capsys)
+    assert seen["max_tokens"] == 128000 and "thinking" not in seen
+    seen2, _ = install_fake(monkeypatch, _Msg())
+    run(monkeypatch, capsys, ["--thinking", "off"])
+    assert seen2["thinking"] == {"type": "between_tools"}
+    seen3, _ = install_fake(monkeypatch, _Msg(model="claude-opus-5-5"))
+    rc, _, err = run(monkeypatch, capsys, ["--model", "claude-opus-5-5", "--thinking", "off"])
+    assert rc == 0 and "thinking" not in seen3 and "keeps thinking" in err

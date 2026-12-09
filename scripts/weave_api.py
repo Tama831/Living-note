@@ -18,7 +18,7 @@ config/living-notes.json:
   "weave_stdin": true
 
 Options: --model (default claude-sonnet-5-5) --effort {low,medium,high,xhigh,max}
-         --max-tokens (default 64000)
+         --max-tokens (default 128000), --thinking adaptive|off
 """
 from __future__ import annotations
 
@@ -48,7 +48,12 @@ def main(argv: list[str] | None = None) -> int:
                                  description="Read a prompt on stdin, print the model's answer.")
     ap.add_argument("--model", default="claude-sonnet-5-5")
     ap.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
-    ap.add_argument("--max-tokens", type=int, default=64000)
+    # A weave rewrites SUMMARY + SYNTHESIS + the whole BIB, so a long note means a long answer
+    # (2026-12-09: a 160k-character note took ~55k output tokens). Stream it with room to spare.
+    ap.add_argument("--max-tokens", type=int, default=128000)
+    ap.add_argument("--thinking", choices=["adaptive", "off"], default="adaptive",
+                    help="off = write without thinking (claude-sonnet-5-5 at effort high or below only); "
+                         "cheaper for long notes")
     try:
         a = ap.parse_args(argv)
     except SystemExit as e:
@@ -67,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
                 "messages": [{"role": "user", "content": prompt}]}
     if a.effort:
         kw["output_config"] = {"effort": a.effort}
+    if a.thinking == "off":
+        if a.model == "claude-sonnet-5-5" and a.effort not in ("xhigh", "max"):
+            kw["thinking"] = {"type": "between_tools"}
+        else:
+            err(f"--thinking off works only with claude-sonnet-5-5 at effort high or below; {a.model} keeps thinking")
     if a.model in FALLBACK_MODELS:
         kw["betas"] = [FALLBACK_BETA]
         kw["fallbacks"] = "default"

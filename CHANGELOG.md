@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `weave_api.py`: `--max-tokens` defaults to 128000 and a `--thinking off` option is added (Sonnet 5.5, effort high or
+  below). Each weave rewrites the whole bibliography, so a long note needs a long answer: a 160k-character note took
+  about 55k output tokens (about $0.72 with `--thinking off`), and with thinking on it hit a 64k cap.
 - New: weave through the Anthropic Messages API instead of `claude -p`. `scripts/weave_api.py` is a
   `weave_command` (prompt on stdin, only the answer on stdout; refusal, cut-off and empty answers are
   errors, so a partial weave is never written). It uses the official `anthropic` package, needed by that one

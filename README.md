@@ -224,15 +224,21 @@ An alternative to `claude -p`: weave through the Anthropic Messages API. The bun
    (`config/weave-api.example.json` holds the same two lines. `claude-sonnet-5-5` is an example: a model name checked working on 2026-12-09.)
    Relative paths count from the repo root (the weaver runs from there). `weave_stdin` is required (the
    prompt is long, so it goes on stdin, not as an argument). `--effort` and `--max-tokens` can be added to the
-   same list, flag and value as separate elements (for example `"--effort", "medium"`).
+   same list, flag and value as separate elements (for example `"--effort", "medium"`). When the note grows long,
+   add `"--thinking", "off"` as well (see the cost guide below).
 4. **Try it once** — `python3 scripts/living_notes_update.py --topic my-topic --force` (use your topic's `slug`).
    `--force` only lifts the collection-interval and once-a-day-weave limits; it does not delete or rewrite
    the note. If the new ⏳ block turns into ✅, it worked (with no new papers, nothing happens).
 
 **Cost (a guide, at list price)**: weaving 25 appendicitis papers (with abstracts) into a fresh note took
 19,202 input and 9,690 output tokens, **about $0.14** (Sonnet 5.5 at list price, $2 input / $10 output per million tokens; measured 2026-12-09, one call of about a
-minute). Re-weaving a note that is already long adds the note's size to the input. One topic a week (4-5 calls a month) is
-about $0.6 a month or more. Prices change; check the current price list.
+minute). Re-weaving a note that is already long adds the note's size to the input **and to the output** (each weave
+rewrites the summary, the synthesis and the whole bibliography). A note of about 160,000 characters (GLP-1 receptor
+agonists, 4 new batches) took about 87,000 input and 55,000 output tokens, **about $0.72**, with `"--thinking", "off"`
+(2026-12-09). Without it, under a 64,000-token cap, the thinking on top of the answer hit the cap and the weave was cut off.
+For long notes, `--thinking off` is the cheaper and surer setting (it works with Sonnet 5.5 at effort high or below).
+One topic a week (4-5 calls a month) is about $0.6 a month or more for a fresh note, and up to about $1 a call for a
+long one. Prices change; check the current price list.
 
 **Notes**
 - **Each kind of credit has its own conditions** on what it can be spent on (API use, which models, expiry).
