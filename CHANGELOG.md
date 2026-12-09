@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- New: weave through the Anthropic Messages API instead of `claude -p`. `scripts/weave_api.py` is a
+  `weave_command` (prompt on stdin, only the answer on stdout; refusal, cut-off and empty answers are
+  errors, so a partial weave is never written). It uses the official `anthropic` package, needed by that one
+  script only (`requirements-api.txt`); the rest stays standard-library only. Authenticate with
+  `ANTHROPIC_API_KEY` or `ant auth login`. Why: the input is only as long as the prompt (weaving 25 papers:
+  about 19k input and 10k output tokens, about $0.14 at list price), and it runs on Console prepaid credit.
+  See the README section "Weaving with an API key" and `config/weave-api.example.json`. The default weaver
+  is unchanged.
+
 ## 0.2.1 — 2026-12-07
 
 - A topic can set its own `"weave_model"`; it wins over the config-wide one. Why: some models

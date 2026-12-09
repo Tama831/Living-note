@@ -76,7 +76,7 @@ Follow the quickstart below. If you use Claude Code, this repository also works 
 | Item | Purpose | How to get it |
 |---|---|---|
 | Python 3.10+ | collector script, no extra libraries | Linux: usually preinstalled. macOS: the Command Line Tools python is 3.9, so install a newer one (`brew install python`). Check with `python3 --version` |
-| LLM CLI (optional) | automating the weave | e.g. [Claude Code](https://claude.com/claude-code). **Works without one** — see step 4. Options & real costs: [docs/operations.md](docs/operations.md) |
+| LLM CLI (optional) | automating the weave | e.g. [Claude Code](https://claude.com/claude-code). **Works without one** — see step 4. You can also weave with an API key (see "Weaving with an API key" below). Options & real costs: [docs/operations.md](docs/operations.md) |
 | pdftotext (optional) | full-text layer | macOS: `brew install poppler` / Ubuntu: `sudo apt install poppler-utils` |
 
 ### 1. Clone and declare your interest
@@ -177,7 +177,8 @@ cron / launchd registration examples and the full-text layer (`UNPAYWALL_EMAIL`)
 - **A real, large note** — a 134 KB note carrying a 12-block backlog wove its oldest 50 papers in
   under 3 minutes (Sonnet); all 43 numbers in the new summary and synthesis were found in the
   abstracts
-- **Not re-run on v0.2**: cron / launchd firing, `weave_command` wrappers (Gemini, Ollama) and the
+- **API path (`scripts/weave_api.py`)**: a fresh clone followed the steps in the section above; 25 papers woven with Sonnet 5.5 (2026-12-09)
+- **Not re-run on v0.2**: cron / launchd firing, other `weave_command` wrappers (Gemini, Ollama) and the
   full-text layer end to end (unit tests only). The v0.1 results below still describe those
 
 **v0.1 (2026-08-07)**
@@ -188,6 +189,58 @@ cron / launchd registration examples and the full-text layer (`UNPAYWALL_EMAIL`)
 - **Weaver compatibility** — both `claude -p` (default) and a Gemini wrapper produced valid
   weaves; when output fails validation, collected data is preserved (fail-soft). A local Gemma
   was also measured — see [docs/operations.md §4](docs/operations.md)
+
+## 🔑 Weaving with an API key (no Claude Code)
+
+An alternative to `claude -p`: weave through the Anthropic Messages API. The bundled
+`scripts/weave_api.py` plugs into `weave_command`; the main script does not change. ("Weaving" = writing the note's summary, synthesis and bibliography from the collected papers. The commands below are for macOS / Linux; on Windows read `.venv/bin/python` as `.venv\Scripts\python.exe`.)
+
+**Why**
+- It does not load Claude Code's own instructions and settings, so **the input is only as long as the
+  prompt**. Weaving 25 papers measured about 19k input and 10k output tokens (below).
+- It runs on **prepaid credit** in the [Anthropic Console](https://platform.claude.com), not on a Claude subscription's allowance.
+
+**Steps**
+
+1. **Authenticate** — if you have the Anthropic CLI (`ant`) signed in with `ant auth login`, the SDK looks for the saved
+   credentials and needs no key (the author has not run this route yet). The sure way is a Console key in the
+   environment: `export ANTHROPIC_API_KEY=...`. If cron runs the script, give cron the same variable (`export`
+   disappears when the shell closes).
+2. **Install the SDK** — only this one script uses the official `anthropic` package (the rest of the repo
+   stays standard-library only). From the repo root:
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements-api.txt
+   ```
+3. **Two lines of config** — add them directly inside the outermost `{ }` of `config/living-notes.json` (not inside a topic), mind the commas between keys:
+   ```json
+   {
+     "interval_days": 7,
+     "weave_command": [".venv/bin/python", "scripts/weave_api.py", "--model", "claude-sonnet-5-5"],
+     "weave_stdin": true,
+     "topics": [ ... ]
+   }
+   ```
+   (`config/weave-api.example.json` holds the same two lines. `claude-sonnet-5-5` is an example: a model name checked working on 2026-12-09.)
+   Relative paths count from the repo root (the weaver runs from there). `weave_stdin` is required (the
+   prompt is long, so it goes on stdin, not as an argument). `--effort` and `--max-tokens` can be added to the
+   same list, flag and value as separate elements (for example `"--effort", "medium"`).
+4. **Try it once** — `python3 scripts/living_notes_update.py --topic my-topic --force` (use your topic's `slug`).
+   `--force` only lifts the collection-interval and once-a-day-weave limits; it does not delete or rewrite
+   the note. If the new ⏳ block turns into ✅, it worked (with no new papers, nothing happens).
+
+**Cost (a guide, at list price)**: weaving 25 appendicitis papers (with abstracts) into a fresh note took
+19,202 input and 9,690 output tokens, **about $0.14** (Sonnet 5.5 at list price, $2 input / $10 output per million tokens; measured 2026-12-09, one call of about a
+minute). Re-weaving a note that is already long adds the note's size to the input. One topic a week (4-5 calls a month) is
+about $0.6 a month or more. Prices change; check the current price list.
+
+**Notes**
+- **Each kind of credit has its own conditions** on what it can be spent on (API use, which models, expiry).
+  Check in your own Console whether the credit you hold covers API use.
+- The weaver only reads the prompt and returns text; it holds no tools. The checks before anything reaches the
+  note (no PMID, DOI or link that was not in the input, and so on) are the same as on the `claude -p` path.
+- To change the model, edit `--model` in `weave_command`. A per-topic `"weave_model"` has no effect on this
+  path (it is a setting of the default `claude -p` path only).
 
 ## How it works
 
@@ -259,6 +312,9 @@ Each topic can then choose one of three modes (`"mode"`):
 | `weave LLM failed … can't respond …` (the model declined) | some models decline some subjects (for example dangerous pathogens). Rewording the prompt is not the fix — put `"weave_model"` on that topic to use another model, or weave that note by hand (`--print-weave-prompt` + `--apply-weave`) |
 | `weave rejected: IDs not in input` / `links not in input` / `BIB lost IDs` | the weaver invented a PMID/DOI/link or dropped a bibliography entry. Nothing was written; the ⏳ stay and are retried next day |
 | `weave paused after 3 failures — next automatic try on the next collection day` | three weaves in a row failed, so the daily retry is paused until the next collection day (normally weekly). Fix the cause shown in `--status`, then run with `--force` to try now |
+| missing `ANTHROPIC_API_KEY` / `Could not resolve authentication` (API path) | export the key, or sign in with `ant auth login`. If cron runs it, give cron the variable too |
+| `credit balance is too low` (API path) | the Console's prepaid balance is too low. Add credit, and check in the Console that your credit type covers API use. The weave stays ⏳ and is retried the next day |
+| `the model declined` (API path, refusal) | that model will not handle the subject. Change `--model` in `weave_command`, or weave that note by hand. A per-topic `"weave_model"` has no effect on this path |
 | `⚠ … query matched N papers but only the newest … are read` | the query hits more than `search_cap` papers in one window — narrow the query or raise `search_cap` |
 | NotebookLM won't take the .md | paste the content into a Google Doc and add that as the source |
 | Full text unavailable (`no_oa`) | it's paywalled — a legitimate limit. The share of open-access papers varies a lot by field |

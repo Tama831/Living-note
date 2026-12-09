@@ -72,7 +72,7 @@ Living-note は、医学文献の「生きたレビュー」を個人サイズ�
 | 項目 | 用途 | 入れ方 |
 |---|---|---|
 | Python 3.10+ | 収集スクリプト (追加ライブラリ不要) | Linux は大抵入っています。macOS は Command Line Tools の python が 3.9 なので、新しいものを入れます (`brew install python`)。`python3 --version` で確かめる |
-| LLM CLI (任意) | 織りの自動化 | 例: [Claude Code](https://claude.com/claude-code)。**無くても動く** (手順4)。選択肢と費用の実際: [docs/operations.ja.md](docs/operations.ja.md) |
+| LLM CLI (任意) | 織りの自動化 | 例: [Claude Code](https://claude.com/claude-code)。**無くても動く** (手順4)。API キーで織る道もあります (下の「API キーで織る」)。選択肢と費用の実際: [docs/operations.ja.md](docs/operations.ja.md) |
 | pdftotext (任意) | 全文レイヤー | macOS: `brew install poppler` / Ubuntu: `sudo apt install poppler-utils` |
 
 ### 1. 取得して、関心を宣言する
@@ -170,7 +170,8 @@ cron / launchd への登録例と全文レイヤーの設定は [docs/setup.ja.m
 - **Linux** (kernel 6.8・Python 3.12・Claude Code 2.1.334) — テスト→素振り→収集＋自動の織り (25本・既定の織り手)
 - **実物の大きなノート** — 織り待ちが12ブロック溜まった 134 KB のノートで、古い50本を3分かからずに
   織り込めた (Sonnet)。新しいサマリとまとめに出てくる数値43個は、すべて抄録の中に在った
-- **v0.2 では通していないもの**: cron / launchd の実発火、`weave_command` のラッパー (Gemini・Ollama)、
+- **API の道 (`scripts/weave_api.py`)**: 素の clone で上の節の手順を通し、25本を Sonnet 5.5 で織れた (2026-12-09)
+- **v0.2 では通していないもの**: cron / launchd の実発火、`weave_command` の他のラッパー (Gemini・Ollama)、
   全文レイヤーの通し (単体テストのみ)。これらは下の v0.1 の結果のまま
 
 **v0.1 (2026-08-07)**
@@ -179,6 +180,56 @@ cron / launchd への登録例と全文レイヤーの設定は [docs/setup.ja.m
 - **まっさらの Debian 12 LXC** — apt 前提→clone→テスト→素振り→収集→cron 実発火→織り手差し替えまで通し確認
 - **織り手の互換性** — `claude -p` (既定) と Gemini ラッパーの両方で織り上がりを実証。検証落ち時も
   収集分は保全 (fail-soft)。ローカル Gemma の実測は [docs/operations.ja.md §4](docs/operations.ja.md)
+
+## 🔑 API キーで織る (Claude Code を使わない道)
+
+`claude -p` の代わりに、Anthropic の Messages API で織る道です。同梱の `scripts/weave_api.py` を
+`weave_command` に差すだけで、本体のスクリプトは変わりません。(「織る」= 集めた論文から、ノートの要約・まとめ・文献リストを書く工程です。以下は macOS / Linux の書き方で、Windows では `.venv\Scripts\python.exe` のように読み替えます)
+
+**うれしいこと**
+- Claude Code の説明書きや設定を読み込まないので、**入力が問いの長さで済みます**。25本を織った実測で入力 約1.9万トークン・出力 約1万トークン (下記)。
+- [Anthropic Console](https://platform.claude.com) の**前払いクレジット**で動きます。Claude のサブスクの枠は使いません。
+
+**手順**
+
+1. **認証** — Anthropic の CLI (`ant`) で `ant auth login` を済ませてあれば、SDK が保存済みの認証情報を探すので鍵は要らない、
+   という道もあります (この道は、筆者はまだ通していません)。確実なのは、Console で作った鍵を環境変数に入れる道です:
+   `export ANTHROPIC_API_KEY=...`。cron で回すなら、cron の環境にも同じ変数を渡してください (`export` はそのシェルを閉じると消えます)
+2. **SDK を入れる** — この1本のスクリプトだけが公式の `anthropic` パッケージを使います
+   (リポジトリの他の部分は今までどおり標準ライブラリだけです)。リポジトリの直下で:
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements-api.txt
+   ```
+3. **config の2行** — `config/living-notes.json` の、いちばん外側の `{ }` の直下 (トピックの中ではありません) に足します。前後のキーとの間のカンマに気を付けて:
+   ```json
+   {
+     "interval_days": 7,
+     "weave_command": [".venv/bin/python", "scripts/weave_api.py", "--model", "claude-sonnet-5-5"],
+     "weave_stdin": true,
+     "topics": [ ... ]
+   }
+   ```
+   (`config/weave-api.example.json` に同じ2行があります。`claude-sonnet-5-5` は例で、2026-12-09 に動作を確かめたモデル名です)
+   相対パスは、リポジトリの直下から数えます (織り手はそこから動きます)。`weave_stdin` は必須です
+   (問いが長いため、引数でなく標準入力で渡します)。`--effort`・`--max-tokens` は、フラグと値を別々の要素にして
+   同じ並びに足せます (例: `"--effort", "medium"`)。
+4. **1回試す** — `python3 scripts/living_notes_update.py --topic my-topic --force` (`my-topic` は自分のトピックの `slug` に)。
+   `--force` は「収集の間隔」と「1日1回の織り」の制限を外すだけで、ノートを消したり書き直したりはしません。
+   新着の ⏳ が ✅ に変われば成功です (新着が無いときは何も起きません)。
+
+**費用の目安** (定価換算・目安です): 虫垂炎の論文25本 (抄録つき) を新しいノートに織って、
+入力 19,202 トークン・出力 9,690 トークン、**約 $0.14** (Sonnet 5.5 の定価 入力 $2・出力 $10 / 100万トークンで計算・2026-12-09 の実測、1回・約1分)。
+既に長いノートを織り直すときは、ノートの分だけ入力が増えます。毎週1トピック (月4〜5回) なら月に約 $0.6〜、円では100円前後からです。
+単価は変わるので、最新の料金表で見直してください。
+
+**注意**
+- **クレジットの種類ごとに、どの使い方に使えるかは条件が違います** (APIで使えるか、対象のモデルは何か、
+  有効期限など)。手元のクレジットが API の利用に使えるかは、自分の Console の表示と条件で確かめてください。
+- 織り手は問いを読んで文を返すだけで、道具は何も持ちません。ノートに入る前の検査 (入力に無い PMID・DOI・リンクを
+  通さない等) は `claude -p` の道と同じです。
+- 使うモデルを変えたいときは、`weave_command` の `--model` を書き換えます。この道では、トピックごとの
+  `"weave_model"` は効きません (`claude -p` の既定の道だけの設定です)。
 
 ## しくみ
 
@@ -249,6 +300,9 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 | `weave LLM failed … can't respond …` (モデルが返事を断った) | モデルによっては扱わない題材があります (例: 危険な病原体)。問いを言い換えて通そうとせず、そのトピックに `"weave_model"` で別のモデルを指定するか、そのノートだけ手で織ってください (`--print-weave-prompt` + `--apply-weave`) |
 | `weave rejected: IDs not in input` / `links not in input` / `BIB lost IDs` | 織り手が入力に無い PMID・DOI・リンクを作った、または文献リストの項目を落とした。何も書き込んでいません。⏳ は残り、次の日にまた試します |
 | `weave paused after 3 failures — next automatic try on the next collection day` | 織りが3回続けて失敗したので、毎日の再挑戦を次の収集の日 (ふつうは週1回) まで休んでいます。`--status` に出る原因を直してから、`--force` で今すぐ試せます |
+| `ANTHROPIC_API_KEY` が無い・`Could not resolve authentication` (API の道) | 鍵を環境変数に入れるか、`ant auth login` でサインインする。cron から回すなら cron の環境にも渡す |
+| `credit balance is too low` (API の道) | Console の前払いクレジットの残高が足りません。入れるか、クレジットが API の利用に使える種類かを Console で確かめる。織りは ⏳ のまま残り、次の日にまた試します |
+| `the model declined` (API の道・refusal) | そのモデルが扱わない題材です。`weave_command` の `--model` を別のモデルにするか、そのノートだけ手で織る。トピックごとの `"weave_model"` はこの道では効きません |
 | `⚠ … query matched N papers but only the newest … are read` | 1つの窓で `search_cap` を超える論文に当たっています。検索式を絞るか `search_cap` を上げる |
 | NotebookLM に .md が上がらない | 中身を Google ドキュメントに貼り、それをソース指定 (同じ効果) |
 | 全文が取れない (`no_oa`) | ペイウォール内 = 正当な限界。オープンアクセスの割合は分野で大きく違う |
