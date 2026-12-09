@@ -235,10 +235,14 @@ An alternative to `claude -p`: weave through the Anthropic Messages API. The bun
 minute). Re-weaving a note that is already long adds the note's size to the input **and to the output** (each weave
 rewrites the summary, the synthesis and the whole bibliography). A note of about 160,000 characters (GLP-1 receptor
 agonists, 4 new batches) took about 87,000 input and 55,000 output tokens, **about $0.72**, with `"--thinking", "off"`
-(2026-12-09). Without it, under a 64,000-token cap, the thinking on top of the answer hit the cap and the weave was cut off.
-For long notes, `--thinking off` is the cheaper and surer setting (it works with Sonnet 5.5 at effort high or below).
-One topic a week (4-5 calls a month) is about $0.6 a month or more for a fresh note, and up to about $1 a call for a
-long one. Prices change; check the current price list.
+(list price, $2 input / $10 output per million tokens; one measured call, 2026-12-09). The model's thinking counts as
+output tokens, so this matters more the longer the note. Without it, under the earlier default cap of 64,000 tokens,
+the thinking on top of the answer hit the cap and the weave was cut off (the default is now 128,000).
+`--thinking off` works with the default model (Sonnet 5.5) when `--effort` is unset or high or below (it sends the API's
+`thinking: {"type": "between_tools"}`, checked working on 2026-12-09). With other models, or at xhigh/max, it warns and
+keeps thinking. One topic a week (4-5 calls a month) is about $0.6 a month or more for a fresh note, and up to about $1
+a call for a long one (the long-note figure is an estimate from the one measured call). Prices change; check the
+current price list.
 
 **Notes**
 - **Each kind of credit has its own conditions** on what it can be spent on (API use, which models, expiry).
