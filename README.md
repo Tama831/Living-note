@@ -309,6 +309,11 @@ Each topic can then choose one of three modes (`"mode"`):
 - Library-sourced entries are labeled "from library" in the arrivals log
 - Honest caveat: the .bib is a **manual export** — refresh it occasionally after adding papers
   (this tool still reads a manual export; live sync with a reference manager is not supported yet)
+- Possible future direction (not a promise): Zotero offers a public Web API (read access, API-key auth) and a
+  local API served by the desktop app on your own machine. Reading from it could remove the manual-export step.
+  The .bib route would stay as the common entry point that works with any reference manager.
+  Paperpile also has a REST API, in limited beta as of 2026-12 (its beta page says access must be requested from
+  Paperpile and an API key created in account settings). Once it is generally available, it could be added the same way.
 
 ## 🔧 Troubleshooting
 
