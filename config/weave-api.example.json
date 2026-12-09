@@ -1,0 +1,5 @@
+{
+  "_comment": "Merge these two keys into config/living-notes.json to weave through the Messages API (see README: weaving with an API key). Needs: python3 -m venv .venv && .venv/bin/pip install anthropic",
+  "weave_command": [".venv/bin/python", "scripts/weave_api.py", "--model", "claude-sonnet-5-5"],
+  "weave_stdin": true
+}
