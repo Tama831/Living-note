@@ -224,8 +224,8 @@ An alternative to `claude -p`: weave through the Anthropic Messages API. The bun
    (`config/weave-api.example.json` holds the same two lines. `claude-sonnet-5-5` is an example: a model name checked working on 2026-12-09.)
    Relative paths count from the repo root (the weaver runs from there). `weave_stdin` is required (the
    prompt is long, so it goes on stdin, not as an argument). `--effort` and `--max-tokens` can be added to the
-   same list, flag and value as separate elements (for example `"--effort", "medium"`). When the note grows long,
-   add `"--thinking", "off"` as well (see the cost guide below).
+   same list, flag and value as separate elements (for example `"--effort", "medium"`). To pay less, see the cost guide
+   below before adding `"--thinking", "off"`.
 4. **Try it once** — `python3 scripts/living_notes_update.py --topic my-topic --force` (use your topic's `slug`).
    `--force` only lifts the collection-interval and once-a-day-weave limits; it does not delete or rewrite
    the note. If the new ⏳ block turns into ✅, it worked (with no new papers, nothing happens).
@@ -234,15 +234,15 @@ An alternative to `claude -p`: weave through the Anthropic Messages API. The bun
 19,202 input and 9,690 output tokens, **about $0.14** (Sonnet 5.5 at list price, $2 input / $10 output per million tokens; measured 2026-12-09, one call of about a
 minute). Re-weaving a note that is already long adds the note's size to the input **and to the output** (each weave
 rewrites the summary, the synthesis and the whole bibliography). A note of about 160,000 characters (GLP-1 receptor
-agonists, 4 new batches) took about 87,000 input and 55,000 output tokens, **about $0.72**, with `"--thinking", "off"`
+agonists, 4 new batches) took about 87,000 input and 73,000 output tokens, **about $0.90**, with the default settings
 (list price, $2 input / $10 output per million tokens; one measured call, 2026-12-09). The model's thinking counts as
-output tokens, so this matters more the longer the note. Without it, under the earlier default cap of 64,000 tokens,
-the thinking on top of the answer hit the cap and the weave was cut off (the default is now 128,000).
-`--thinking off` works with the default model (Sonnet 5.5) when `--effort` is unset or high or below (it sends the API's
-`thinking: {"type": "between_tools"}`, checked working on 2026-12-09). With other models, or at xhigh/max, it warns and
-keeps thinking. One topic a week (4-5 calls a month) is about $0.6 a month or more for a fresh note, and up to about $1
-a call for a long one (the long-note figure is an estimate from the one measured call). Prices change; check the
-current price list.
+output tokens; under the earlier default cap of 64,000 tokens it pushed the weave past the cap, so the default is now
+128,000. To pay less, add `"--thinking", "off"`: the same note cost about $0.72, but the synthesis is then written
+without thinking, so **quality may drop**. We recommend the default. `--thinking off` works with the default model
+(Sonnet 5.5) when `--effort` is unset or high or below (it sends the API's `thinking: {"type": "between_tools"}`, checked
+working on 2026-12-09); with other models, or at xhigh/max, it warns and keeps thinking. One topic a week (4-5 calls a
+month) is about $0.6 a month or more for a fresh note, and up to about $1 a call for a long one (the long-note figure is
+an estimate from the one measured call). Prices change; check the current price list.
 
 **Notes**
 - **Each kind of credit has its own conditions** on what it can be spent on (API use, which models, expiry).
