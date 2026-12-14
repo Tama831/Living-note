@@ -375,3 +375,5 @@ the ability to reach the original is what you should trust, not the summary itse
 ## License
 
 MIT — use it, fix it, share it.
+
+The official source, maintained by the author, is https://github.com/Tama831/Living-note, and Living-note itself is free of charge (the LLM it calls has its own costs). The MIT license lets anyone redistribute or sell copies; versions listed or sold elsewhere are not published or endorsed by the author.

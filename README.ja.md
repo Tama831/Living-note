@@ -357,3 +357,5 @@ BibTeX。できた .bib を `library/my-library.bib` などに置き、config �
 ## ライセンス
 
 MIT — 自由に使い、直し、配ってください。
+
+作者が管理する公式の置き場は https://github.com/Tama831/Living-note で、Living-note そのものは無料です（呼び出す LLM の利用料は別です）。MIT ライセンスなので誰でも再配布・販売できますが、ほかの場所で掲載・販売されているものは、作者が出品・推薦したものではありません。
