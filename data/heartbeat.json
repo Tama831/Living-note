@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "label": "🌱 living note",
-  "message": "last check 2026-12-14",
+  "message": "last check 2026-12-16",
   "color": "brightgreen",
-  "lastRun": "2026-12-14T22:01:13",
+  "lastRun": "2026-12-16T22:04:16",
   "topics": {
-    "appendicitis": "2026-12-09T22:13:52",
-    "glp1": "2026-12-09T22:13:53",
-    "hydrofluoric-acid": "2026-12-09T22:19:01",
-    "copilot-healthcare": "2026-12-09T22:19:02",
+    "appendicitis": "2026-12-16T21:58:03",
+    "glp1": "2026-12-16T21:58:05",
+    "hydrofluoric-acid": "2026-12-16T22:04:15",
+    "copilot-healthcare": "2026-12-16T22:04:16",
     "plague": "2026-12-14T22:01:13"
   }
 }
