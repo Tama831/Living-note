@@ -1,14 +1,14 @@
 ---
 topic: ペスト / plague (Yersinia pestis)
 slug: plague
-updated: 2026-12-07
+updated: 2026-12-21
 ---
 
 # 🌱 生きたノート: ペスト（Yersinia pestis） (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-12-14 JST — ノート更新あり。**
+> がここに push されます。**最終チェック: 2026-12-21 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -18,8 +18,8 @@ updated: 2026-12-07
 - ペストは「終わった病気」ではなく**診断の遅れが死因になる現役の疾患**。WHO によれば 2019–2025 年の報告例はコンゴ民主共和国とマダガスカルに集中し、確定ヒト症例 2646 例の 97.7% が2つの流行国に収まる (Sun 2026)。マダガスカルでは 9月〜4月の流行期にほぼ毎年腺ペストが出る ([WHO fact sheet, 2026-09-29 更新](https://www.who.int/news-room/fact-sheets/detail/plague))
 - 致死率の落差がすべてを語る: 腺ペストは**未治療 66% → 抗菌薬治療で 13%**、抗菌薬以前は全病型で 66–93% だった (CDC/MMWR 2021)。肺ペストは早期治療がなければほぼ致死的で、WHO は「発症から24時間以内の治療開始なら回復率は高い」と書く — 治療の窓が**時間単位**。マダガスカル 2022 年の肺ペストの家族内集積は、治療の遅れが伝播を増幅したと報告された (Randrianasolo 2026)
 - 病型は腺 (80–90%)・敗血症型 (約10%)・肺の3つで、潜伏期は 2–7日 (肺は24時間まで短縮しうる)。厚労省の届出基準は肺ペストを「鮮紅色の泡立った血痰を伴う重篤な肺炎像を示し、２〜３日で死亡する」と記す ([厚労省 届出基準](https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou11/01-01-05.html))
-- 治療は**疑った時点で開始**するもので、検査確定を待たない — 待てる検査が無いからでもある。流行地の前向き研究では PCR (85%) が培養 (65%) を上回り、**現場実施のF1抗原迅速検査は特異度74%** (中央検査室条件では97.6%) にとどまって、著者らは「臨床の症例管理の判断には頼れない」と結論した (Raberahona 2026)。成人第一選択はゲンタマイシン/ストレプトマイシン・フルオロキノロン、腺型ではドキシサイクリンも第一選択。重症の肺・敗血症型は**異なる2クラスの併用**で開始し改善後に単剤へ。全病型 **10–14日** (Nelson 2021 MMWR)
-- 日本では**一類感染症**（感染症法 第6条第2項第5号）で、患者・疑似症患者・無症状病原体保有者・死体のいずれも**直ちに届出**（第12条第1項）。疑似症の判断材料として「流行地への渡航歴」「齧歯類に寄生しているノミによる咬傷」が明記されている — つまり**病歴聴取が届出要件そのもの**
+- 治療は**疑った時点で開始**するもので、検査確定を待たない。ただし流行地でも疑い例の多くはペストではなく (ウガンダでは疑い159例中、確定は 25.8%)、臨床像だけでは切り分けきれず検査が要る。流行地の前向き研究では PCR (85%) が培養 (65%) を上回り、**現場実施のF1抗原迅速検査は特異度74%** (中央検査室条件では97.6%) で、著者らは「臨床の症例管理の判断には頼れない」と結論した (Raberahona 2026)。成人第一選択はゲンタマイシン/ストレプトマイシン・フルオロキノロン、腺型ではドキシサイクリンも第一選択。重症の肺・敗血症型は**異なる2クラスの併用**で開始し改善後に単剤へ。全病型 **10–14日** (Nelson 2021 MMWR)
+- 日本では**一類感染症**（感染症法 第6条第2項第5号）で、患者・疑似症患者・無症状病原体保有者・死体のいずれも**直ちに届出**（第12条第1項）。疑似症の判断材料として「流行地への渡航歴」「齧歯類に寄生しているノミによる咬傷」が明記されている — つまり**病歴聴取が届出要件そのもの**で、疑った段階で検体処理の前に検査室へ知らせる運用も要る
 <!-- LN:SUMMARY:END -->
 
 ## 🧵 横断まとめ
@@ -56,7 +56,7 @@ WHO のファクトシート（2026-09-29 更新）によれば、ヒトのペ�
 
 CDC/MMWR 2021 が示す数値はこの時間軸の意味を定量化している。腺ペストは未治療 66% が抗菌薬治療で **13%** に落ちる。一方で肺ペストには「治療すればこの率」という安心できる数字が置かれていない。WHO は「発症から24時間以内に治療すれば回復率は高い」と書くので、肺ペストの予後を決めているのは薬剤選択よりも**治療開始までの時間**だと読める。これは「検査確定を待って治療を始める」という平時の作法が、この疾患では致命的になるという意味でもある。
 
-肺ペストの臨床データは少ない。Raberahona ら（*Open Forum Infect Dis* 2026）は、マダガスカルで前向きに登録した**疑い肺ペスト13例**（検査室確定7・probable 1・ペストでなかった5）の症例集積を報告した。治療はアミノグリコシド＋シプロフロキサシンを10日間で、既存文献と並べて考察している。⚠️抄録のみ確認で、転帰の数字は抄録に書かれていない。ここで読み取れるのは、**「疑い」で登録した13例のうち5例（約38%）はペストではなかった**という点である。疑った時点で治療を始める運用は、空振りを一定の割合で織り込んだ設計になる。
+肺ペストの臨床データは少ない。Raberahona ら（*Open Forum Infect Dis* 2026）は、マダガスカルで前向きに登録した**疑い肺ペスト13例**（検査室確定7・probable 1・ペストでなかった5）の症例集積を報告した。治療はアミノグリコシド＋シプロフロキサシンを10日間で、既存文献と並べて考察している。⚠️抄録のみ確認で、転帰の数字は抄録に書かれていない。ここで読み取れるのは、**「疑い」で登録した13例のうち5例（約38%）はペストではなかった**という点である。疑った時点で治療を始める運用は、空振りを一定の割合で織り込んだ設計になる。ウガンダの疑い例の登録でも確定は約4分の1にとどまっており（§3）、流行地の「疑い」が空振りを多く含むことは、地域をまたいで繰り返し見えている。
 
 「遅れ」が伝播の増幅装置にもなることを示す報告もある。Randrianasolo ら（*Emerg Infect Dis* 2026）は、マダガスカルのペスト流行地フェノアリボベ地区（2022年）の肺ペスト流行調査で、**家族内の集積**を確認した。伝播は**同居内の接触や集まり**で進み、**治療の遅れによって増幅**されたという。著者は早期診断と適切な治療の迅速な開始が要ると結ぶ。⚠️抄録のみ確認。時間軸の話が、個人の予後だけでなく家族・地域の伝播にもつながっているという位置づけになる。
 
@@ -65,6 +65,12 @@ CDC/MMWR 2021 が示す数値はこの時間軸の意味を定量化している
 厚労省の届出基準が疑似症患者の診断にあたって参考にせよと書くのは次の3つである:「臨床所見」「ペスト流行地への渡航歴」「齧歯類に寄生しているノミによる咬傷の有無」。渡航歴とノミ咬傷が**法令由来の届出要件に組み込まれている**のは珍しく、問診がそのまま公衆衛生の手続きに直結している例といえる。
 
 鑑別も届出基準が親切に名指ししている。**類鼻疽（メリオイドーシス）は臨床症状が肺ペストと類似**し、**野兎病（ツラレミア）は腺ペストに類似し、かつ共通抗原決定基を持つ**。後者は重要で、抗原を共有するということは**血清学的検査が交差する**可能性を含む。熱帯・亜熱帯の渡航後に急速進行する肺炎やリンパ節炎を見たときは、この3つを並べて考えるのが筋ということになる。
+
+**流行地の現場でも、臨床像だけでは切り分けきれない** — Kugeler ら（*Am J Trop Med Hyg* 2026）は、ウガンダのペスト流行地で 2008〜2024 年に、診療所と地域のサーベイランスで拾ったペスト疑い例を登録し、検査室で菌感染の証拠があった人（確定例）となかった人（非確定例）を比べた。登録 159 人のうち確定は **41 人（25.8%）**で、**4人に3人はペストではなかった**。著者らは、発熱とリンパ節腫脹というペストの代表的な徴候が、より一般的な他の病気と区別できず、臨床的な認識を難しくしていると述べる。
+
+差は出ている。ペスト群は受診時点でより重く、体温の中央値は 39.1℃ 対 37.9℃（P<0.0001）、心拍は 91 対 82 回/分（P=0.002）、罹病期間は 2日 対 1日（P=0.0005）だった。死亡は確定例 8/41（19.5%）、非確定例 6/118（5.1%）で、オッズ比 4.5（95%CI 1.5–14.0）。病前の曝露では、**病気や死んだ齧歯類に気づいた**（OR 2.5、1.2–5.4）、**齧歯類の巣穴の近くにいた**（OR 3.4、1.5–7.5）がペスト群で多かった。腺ペストに独立して関連したのは、**腋窩のリンパ節腫脹・二次性の肺炎症状・高い体温**で、曝露歴と罹病期間で調整したあとも残った。
+
+ただし結論は控えめで、著者らはこの結果を「類似疾患との鑑別の手がかりにはなるが、ペストの臨床基準を磨き直すには足りない」とし、**検査室検査の重要性**を強調する。この抄録からは、治療の有無や内容による死亡率の違いは読み取れない。病歴と所見は検査前確率を上げるが、決めはしない。曝露の聞き取り（齧歯類の死骸・巣穴）が検査前確率を動かすという点は、上の届出基準の構造とも整合する。⚠️抄録のみ確認。
 
 ### 4. 診断 — 検体と検査、そして「検査室への事前連絡」
 
@@ -124,6 +130,10 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 
 実務上もう一つ大きいのは、**検査室に事前に伝える**ことである。*Y. pestis* は感染症法上の**一種病原体等**（第6条の「エルシニア属ペスティス（別名ペスト菌）」）に挙げられており、取り扱いには所持等の規制がかかる。培養を知らずに通常のワークフローに流すのは検査技師の曝露リスクになるため、疑った段階で検査室と保健所の双方に声をかけるのが順序になる（CDC も実験室曝露を曝露後予防の対象に挙げている）。
 
+この「検査室への事前連絡」は、欧州の提言でも柱の一つになっている。Vita ら（*Front Public Health* 2026）は、ペストが稀にしか診られない国の医療体制に向けた perspective（意見論文）で、ペストの公衆衛生上の重みは**確率の低さでなく帰結の重さ**にあると述べる。転帰は迅速な認識と治療に左右されるが、臨床的な疑いが低いことと、稀な病原体を想定していない検査経路がそれを妨げるという。
+
+提案は、既存の高リスク感染症の枠組みに組み込む比例的なやり方で、5点が並ぶ。①渡航前の的を絞った助言、②帰国時に曝露歴を明示的に聞くこと、③**検体を処理する前に微生物検査室へ知らせる基準を事前に合意しておくこと**、④指定された参照検査室、⑤飛沫予防策・接触者追跡・曝露後予防の事前作成チェックリスト。データの報告ではなく提言なので、これで転帰が良くなるという検証は抄録に無い。⚠️抄録のみ確認。本ノートの §3（曝露歴）・§7（予防策）・上の事前連絡と同じ向きで、国内の外来でも使える骨組みと読める。
+
 ### 5. 治療 — 成人のクラスと用量
 
 以下は CDC/MMWR 2021（Nelson ら、自然発生例の表1・表2）の成人推奨。**用量は肺/敗血症型（表1）と腺/咽頭型（表2）で同一**で、違いは第一選択の位置づけだけである。
@@ -158,7 +168,7 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 
 標準予防策は全例に。**肺ペストが疑われる/確定した例には飛沫予防策を追加**する。解除の条件は明確で、**抗菌薬を48時間以上投与し、臨床的改善があり、喀痰産生が著明に減少**したとき。バボ穿刺などの手技ではマスク・眼の防護・フェイスシールドを用いる。**N95 は通常のケアには不要**で、エアロゾル発生手技では考慮してよい。
 
-曝露前予防は、標準+飛沫予防策を維持している初期対応者や医療者には**不要**。マスク不足・過密・換気不良といった状況では考慮し、**最後の曝露から48時間後に中止**する。曝露後予防は、**適切な個人防護なしに肺ペスト患者と 2m 以内の持続的接触**があった場合や、一定の実験室・動物曝露で考慮し、**7日間**行う（成人: ドキシサイクリン 100 mg 12時間毎 PO / シプロフロキサシン 500–750 mg 12時間毎 PO / レボフロキサシン 500–750 mg 24時間毎 PO、代替として TMP-SMX 5 mg/kg〈TMP 成分〉12時間毎 PO）。WHO も肺ペスト患者に曝露した医療者・濃厚接触者・腺ペスト患者の同居家族に**7日間の化学予防**を助言しており、国際的に数字は揃っている。
+曝露前予防は、標準+飛沫予防策を維持している初期対応者や医療者には**不要**。マスク不足・過密・換気不良といった状況では考慮し、**最後の曝露から48時間後に中止**する。曝露後予防は、**適切な個人防護なしに肺ペスト患者と 2m 以内の持続的接触**があった場合や、一定の実験室・動物曝露で考慮し、**7日間**行う（成人: ドキシサイクリン 100 mg 12時間毎 PO / シプロフロキサシン 500–750 mg 12時間毎 PO / レボフロキサシン 500–750 mg 24時間毎 PO、代替として TMP-SMX 5 mg/kg〈TMP 成分〉12時間毎 PO）。WHO も肺ペスト患者に曝露した医療者・濃厚接触者・腺ペスト患者の同居家族に**7日間の化学予防**を助言しており、国際的に数字は揃っている。これらの手順を、疑った時点ですぐ使えるよう**あらかじめチェックリストにしておく**という考え方は、§4 の欧州の提言（Vita 2026）にも入っている。
 
 公衆衛生側の作法で面白いのは WHO の順序指定である。**齧歯類より先にノミを制御する** — 先に齧歯類を殺すと、宿主を失ったノミが新しい宿主（＝ヒト）を探すからである。ワクチンについては WHO は検査室職員や医療者といった高リスク群を除いて推奨していない。
 
@@ -196,11 +206,11 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 
 ### 10. 家庭医としての持ち帰り（5行）
 
-1. **渡航歴（流行地＝コンゴ民主共和国・マダガスカル・米国西部など）と齧歯類/ノミ曝露**を、急速進行する発熱・リンパ節炎・肺炎で必ず聞く。これは届出要件そのもの
-2. **強い疼痛を伴うリンパ節腫脹**はバボを疑う。ただし敗血症型は局所所見が先行しないので、バボ不在は除外根拠にならない
-3. 鑑別は**類鼻疽（肺型に類似）と野兎病（腺型に類似・抗原共有）**を並べる
+1. **渡航歴（流行地＝コンゴ民主共和国・マダガスカル・ウガンダ・米国西部など）と齧歯類/ノミ曝露**（病気や死んだ齧歯類・巣穴の近く）を、急速進行する発熱・リンパ節炎・肺炎で必ず聞く。これは届出要件そのもの
+2. **強い疼痛を伴うリンパ節腫脹**はバボを疑う（腋窩の腫脹・二次性の肺炎症状・高い体温が腺ペストに関連）。ただし敗血症型は局所所見が先行しないので、バボ不在は除外根拠にならない
+3. 鑑別は**類鼻疽（肺型に類似）と野兎病（腺型に類似・抗原共有）**を並べる。流行地でも疑い例の多くはペストでなく、臨床像だけでは切り分けきれない
 4. **疑った時点で治療を開始**し確定を待たない。成人はゲンタマイシンまたはフルオロキノロン（腺型はドキシサイクリンも第一選択）、重症は2クラス併用、10–14日
-5. 同時に**検査室に事前連絡**し、**直ちに保健所へ届出**。肺型が疑わしければ飛沫予防策を追加、同居家族を含む濃厚接触者には7日間の曝露後予防を検討
+5. 同時に**検体を処理する前に検査室へ事前連絡**し、**直ちに保健所へ届出**。肺型が疑わしければ飛沫予防策を追加、同居家族を含む濃厚接触者には7日間の曝露後予防を検討
 
 最終判定はたまさんが読んで決めてください。特に国内の薬剤入手性（クロラムフェニコール静注・ストレプトマイシン）と、実際の第一種感染症指定医療機関への繋ぎ方は、岐阜/地域の実情で埋める必要がある部分です。
 <!-- LN:SYNTHESIS:END -->
@@ -218,6 +228,7 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 - ✅ **Demeure CE, Dussurget O, Mas Fiol G, Le Guern AS, Savin C, Pizarro-Cerdá J.** *Yersinia pestis* and plague: an updated view on evolution, virulence determinants, immune subversion, vaccination, and diagnostics. *Genes Immun* 2019;20(5):357-370. PMID 30940874 / [DOI](https://doi.org/10.1038/s41435-019-0065-0) — F1 抗原を含む診断標的、無治療での死亡までの時間（腺 <1週 / 肺 <48時間）
 - ⏳ **Sun W.** Plague Vaccines: Status and Future. *Adv Exp Med Biol* 2016;918:313-360. PMID 27722869 / [DOI](https://doi.org/10.1007/978-94-024-0890-4_12) — ワクチン開発の現状。§7-2 は新しい前臨床・第I相の報告で立てており、このレビュー自体は未織り込み
 - ⚠️ **Sun L, Zhu H, Qi Q, Li J, Tian M, Wang F, Routy JP, Liu J, Lu H.** Plague in the modern world: Ecological persistence, epidemic containment, and the limits of public health preparedness. *Biosci Trends* 2026. PMID 42951599 / [DOI](https://doi.org/10.5582/bst.2026.01267) — **§1・§7 の出典**。確定ヒト症例 2646 例（2019–2025）の 97.7% が2つの流行国に集中、根絶でなく封じ込めという整理、コレラとの比較。抄録のみ確認
+- ⚠️ **Vita S, Spaziante M, Scorzolini L, Binetti E, D'Abramo A, Vairo F, Nicastri E.** Plague in 2026: rethinking the risk of importation and implications for European preparedness. *Front Public Health* 2026. PMID 43200973 / [DOI](https://doi.org/10.3389/fpubh.2026.2032718) — **§4-3 の出典**（perspective）。稀な国の医療体制向けに、渡航前助言・帰国時の曝露歴聴取・検体処理前の検査室への事前連絡・参照検査室・飛沫予防策/接触者追跡/曝露後予防のチェックリストを提案。データ報告ではない。抄録のみ確認
 - ⏳ **Frickmann H, Wiemer DF, Schmidt-Chanasit J.** Plague - an infectious disease challenge far from resolved. *Mil Med Res* 2026. PMID 42999768 / [DOI](https://doi.org/10.1016/j.mmr.2026.100078) — **抄録なし・内容未確認**。題名のみで本文には入れていない
 - ⚠️ **Niu Y, Zhang Y, Zhou S, Liu G, Chen Y, Yuan Y, Du G, Liu J.** Evolutionary trends of plague research from 2016 to 2025: A bibliometric analysis. *PLoS Negl Trop Dis* 2026. PMID 42127162 / [DOI](https://doi.org/10.1371/journal.pntd.0014337) — **§9 の出典**。1994 件の書誌計量、5領域、国際協力の不足。抄録のみ確認
 
@@ -227,7 +238,8 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 - ⚠️ **Davis RM, Biggins DE.** A Likely Plague Epizootic Involving Wild Lagomorphs in the Mojave Desert of California: Public Health and Ecological Implications. *Vector Borne Zoonotic Dis* 2026. PMID 42138633 / [DOI](https://doi.org/10.1177/15303667261451608) — デザートコットンテールとオグロジャックウサギにまたがる動物間流行、モハーベ砂漠での初記載、ヒト症例を伴う
 - ⚠️ **Kumari S, Mandal PS.** Bayesian Parameter Estimation and Stochastic Extinction Analysis in a Seasonal Bubonic Plague Transmission Model. *Bull Math Biol* 2026. PMID 42782382 / [DOI](https://doi.org/10.1007/s11538-026-01762-9) — 季節変動を入れた確率モデル。R0 > 1 でも流行が起きずに終わりうる
 
-### 臨床（肺ペスト・髄膜炎）— §2・§6 の出典（⚠️抄録のみ確認）
+### 臨床（肺ペスト・髄膜炎・臨床像）— §2・§3・§6 の出典（⚠️抄録のみ確認）
+- ⚠️ **Kugeler KJ, Apangu T, Acayo S, Mpanga JT, Atiku L, Griffith KS, Yockey B, Schwartz AM, Nawrocki Luskin C, Eisen RJ, et al.** Clinical Features and Behavioral Features of Human Plague in Uganda. *Am J Trop Med Hyg* 2026. PMID 43204897 / [DOI](https://doi.org/10.4269/ajtmh.26-0554) — **§3 の出典**。2008–2024 年の疑い例 159 人のうち確定 41 人（25.8%）、確定例は受診時に体温・心拍が高く罹病期間が長い、死亡 19.5% 対 5.1%（OR 4.5）、病気や死んだ齧歯類・巣穴の近くの曝露、腺ペストに腋窩リンパ節腫脹・二次性肺炎症状・高体温が関連。臨床基準の改良には不十分で検査室検査が重要
 - ⚠️ **Randrianasolo L, Rakotoarimisa R, Rahajandraibe S, Harimanana A, Ranoelison N, Randriamanantsoa MG, Andrianarisoa BA, Rahelinirina S, Razafimbia V, Raherinandrasana A, et al.** Community Transmission of Pneumonic Plague, Fenoarivobe, Madagascar, 2022. *Emerg Infect Dis* 2026. PMID 42912474 / [DOI](https://doi.org/10.3201/eid3211.260549) — 家族内の集積、同居内の接触や集まりで伝播、治療の遅れで増幅
 - ⚠️ **Raberahona M, Razananaivo LH, Edwards T, Razafindrantsinana TF, Mangahasimbola RT, Mayouya-Gamana T, Randriamparany R, Andrianaivoarimanana V, Rajerison M, Bourner J, et al.** Clinical Characterization and Outcomes of Pneumonic Plague in Madagascar: A Case Series. *Open Forum Infect Dis* 2026. PMID 42851858 / [DOI](https://doi.org/10.1093/ofid/ofag635) — 疑い13例（確定7・probable 1・ペストでなかった5）、アミノグリコシド＋シプロフロキサシン10日。転帰は抄録に記載なし
 - ⚠️ **Smith BA, Klimko CP, Rodriguez CI, Rill NO, Davies ML, Dankmeyer JL, Hunter M, Braun CT, Hernandez-Viezcas Y, Xander CJ, et al.** Vascular-associated bacterial burden and neuroinflammatory transcriptional responses observed in models of pneumonic plague. *Front Microbiol* 2026. PMID 42422735 / [DOI](https://doi.org/10.3389/fmicb.2026.1865125) — マウス肺ペストで脳に2日目から菌を検出、髄膜炎は認めず血管内にとどまる、神経炎症の転写変化。動物モデル
@@ -269,7 +281,7 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 - ⏳ **Bhatt BR, Dwivedi P.** Epidemic imaginaries in literature and film: a comparative study of narrative responses to plague and pandemic. *Med Humanit* 2026. PMID 42103463 / [DOI](https://doi.org/10.1136/medhum-2025-013615)
 
 ### 取り込まなかったもの（*Y. pestis* の話ではない）
-- アヒルペストウイルス（ヘルペスウイルス科）のワクチン・ゲノム・遺伝子機能の4件（PMID 42679716・42576545・42061247・42048789）／アテネの疫病をサルモネラ原因説で論じた論文と、それへの書簡・回答の3件（PMID 42034283・42468736・42580511）／神経性やせ症の「飢餓から逃げる」仮説の1件（PMID 42475006）
+- アヒルペストウイルス（ヘルペスウイルス科）のワクチン・ゲノム・遺伝子機能の5件（PMID 42679716・42576545・42061247・42048789・43208783。最後の1件は生ワクチンの保存温度と力価・免疫原性の研究）／アテネの疫病をサルモネラ原因説で論じた論文と、それへの書簡・回答の3件（PMID 42034283・42468736・42580511）／神経性やせ症の「飢餓から逃げる」仮説の1件（PMID 42475006）
 
 ### モンゴル・中央アジアの疫学（§1 の出典）— ⚠️ワイヤー経由の二次情報
 モンゴルについては**アクセスできる一次資料が実質無い**（NCZD 英語サイトは最新記事が2018年）。以下はワイヤーサービス経由で、年を本文の内部証拠で確かめたものだけを採った。
@@ -285,6 +297,15 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 
 ## 🪵 更新ログ
 <!-- LN:LOG:START -->
+
+### ✅ 2026-12-21 収集分 (3件・織り込み済み)
+
+- **Effect of storage temperature and duration on the stability, potency, and immunogenicity of a live attenuated duck plague vaccine.** — Parvin M, Singha P, Hosain MZ et al. *Vet World* (2026). PMID [43208783](https://pubmed.ncbi.nlm.nih.gov/43208783/) / [DOI](https://doi.org/10.14202/vetworld.2026.5316-5330)
+  - 結論: Both storage conditions preserved vaccine potency and immunogenicity for 6 months, although deep freezer storage provided superior stability and antibody responses. These findings support improved temperature-controlled storage practices for DP vaccination programs.
+- **Clinical Features and Behavioral Features of Human Plague in Uganda.** — Kugeler KJ, Apangu T, Acayo S et al. *Am J Trop Med Hyg* (2026). PMID [43204897](https://pubmed.ncbi.nlm.nih.gov/43204897/) / [DOI](https://doi.org/10.4269/ajtmh.26-0554)
+  - 抄録: Plague, caused by Yersinia pestis, remains a formidable public health concern on several continents. Early treatment reduces mortality, but common clinical signs, including fever and lymphadenopathy, are indistinguishable from those of other more common conditions, challenging clinical recognition. …
+- **Plague in 2026: rethinking the risk of importation and implications for European preparedness.** — Vita S, Spaziante M, Scorzolini L et al. *Front Public Health* (2026). PMID [43200973](https://pubmed.ncbi.nlm.nih.gov/43200973/) / [DOI](https://doi.org/10.3389/fpubh.2026.2032718)
+  - 抄録: On 2 October 2026, a laboratory worker at the anti-plague research institute in Irkutsk, Russian Federation, died of severe pneumonia, prompting speculation about exposure to Yersinia pestis. Plague was not microbiologically confirmed, no secondary cases were identified, and the World Health Organiz…
 
 ### ✅ 2026-12-07 収集分 (1件・織り込み済み)
 
@@ -343,47 +364,4 @@ n=12 の小規模研究なので確定ではないが、示唆は明確である
 - **Nursing the colonised: the politics of representation of the Western nurse in plague-stricken Bombay.** — Koshy R *Med Hist* (2026). PMID [42026837](https://pubmed.ncbi.nlm.nih.gov/42026837/) / [DOI](https://doi.org/10.1017/mdh.2026.10061)
   - 抄録: The 1896 Bombay plague outbreak prompted the colonial government to recruit trained British nurses from England to serve the afflicted Indians of the Presidency. Studying this relatively under-explored aspect of British colonial nursing, this paper examines the politics of representation of the West…
 
-### ✅ 2026-10-09 収集分 (20件・織り込み済み)
-
-- **Russia plague outbreak: Epidemic risk is low, says WHO.** — Wise J *BMJ* (2026). PMID [42843840](https://pubmed.ncbi.nlm.nih.gov/42843840/) / [DOI](https://doi.org/10.1136/bmj-2026-101084)
-- **Russia plague outbreak after reported death of lab worker: what you need to know.** — Wise J *BMJ* (2026). PMID [42833683](https://pubmed.ncbi.nlm.nih.gov/42833683/) / [DOI](https://doi.org/10.1136/bmj-2026-101046)
-- **Bayesian Parameter Estimation and Stochastic Extinction Analysis in a Seasonal Bubonic Plague Transmission Model.** — Kumari S, Mandal PS *Bull Math Biol* (2026). PMID [42782382](https://pubmed.ncbi.nlm.nih.gov/42782382/) / [DOI](https://doi.org/10.1007/s11538-026-01762-9)
-  - 抄録: Mathematical models of plague dynamics provide insight into zoonotic transmission processes and epidemic persistence but often neglect stochastic effects and seasonal variability. In this study, we examine how seasonal variability influences zoonotic disease transmission through a rat-flea-human pla…
-- **The Last Great Plague of Istanbul, 1812: An Overture to Biopolitics in the Ottoman Empire.** — Wigen E, Topal AE, Trombino C *J Hist Med Allied Sci* (2026). PMID [42770908](https://pubmed.ncbi.nlm.nih.gov/42770908/) / [DOI](https://doi.org/10.1093/jhmas/jrag031)
-  - 抄録: Starting in 1812, a plague epidemic killed a third of the population in Istanbul and a third of the population of Izmir. It lasted at least until 1819 and killed some 500,000 people across the Balkans and the eastern and southern coasts of the Mediterranean, including Malta, Algiers, and Bucharest. …
-- **Rational attenuation of duck plague virus by targeting the ICP4 DNA-binding domain generates a safe and efficacious live vaccine candidate.** — Wu Y, He Y, Wang C et al. *Poult Sci* (2026). PMID [42679716](https://pubmed.ncbi.nlm.nih.gov/42679716/) / [DOI](https://doi.org/10.1016/j.psj.2026.107474)
-  - 抄録: Duck plague (DP) is an acute, highly lethal disease of waterfowl caused by duck plague virus (DPV). Viral latency and reactivation pose persistent threats, and current vaccines lack DIVA capability while risking insufficient immunogenicity or reversion to virulence. We targeted the DPV ICP4 DNA-bind…
-- **The 1820 Mallorca plague was not a classic bubonic outbreak.** — Puig P, Pujadas-Mora JM *Proc Natl Acad Sci U S A* (2026). PMID [42607223](https://pubmed.ncbi.nlm.nih.gov/42607223/) / [DOI](https://doi.org/10.1073/pnas.2536892123)
-  - 抄録: The 1820 plague outbreak in eastern Mallorca-long treated as a local episode and traditionally classified as a late bubonic manifestation of the Second Plague Pandemic-offers a unique opportunity to reassess transmission dynamics in a prebacteriological context. Using a previously unexamined primary…
-- **Reply to the Letter to the Editor concerning "The plague of Athens (430-427 BC): Integration of historical, clinical, and ancient DNA data supports an invasive nontyphoidal Salmonella enterica a etiology".** — Trakatelli CM, Kitsios K, Agathangelidi-Trakatelli M et al. *Int J Infect Dis* (2026). PMID [42580511](https://pubmed.ncbi.nlm.nih.gov/42580511/) / [DOI](https://doi.org/10.1016/j.ijid.2026.109042)
-- **Genomic Characterization of an Emergent Cross-Border Recombinant Duck Plague Virus With High Pathogenicity and Reduced Vaccine Efficacy in Guangxi, China.** — Yang S, Xu S, Wang K et al. *Transbound Emerg Dis* (2026). PMID [42576545](https://pubmed.ncbi.nlm.nih.gov/42576545/) / [DOI](https://doi.org/10.1155/tbed/8379232)
-  - 抄録: Duck plague virus (DPV) is a major pathogen causing recurrent outbreaks in waterfowl. This study reports the comprehensive characterization of a novel DPV strain, designated GXGG240520, isolated from clinically diseased ducks in Guangxi, China. The strain was confirmed as a virulent DPV by PCR targe…
-- **Early-life stress at the time of the plague in Northern Italy (17th century): The case of two individuals with severe hypoplastic defects from Lazzaretto Vecchio (Venice).** — Magri S, Higgins OA, Figus C et al. *Arch Oral Biol* (2026). PMID [42531995](https://pubmed.ncbi.nlm.nih.gov/42531995/) / [DOI](https://doi.org/10.1016/j.archoralbio.2026.106706)
-  - 抄録: This study investigates two cases of severe enamel hypoplasia observed in individuals buried at Lazzaretto Vecchio (Venice, Italy) likely during the 1575-1630 plague outbreak. By integrating histological and geochemical evidence, we assess whether severe hypoplastic defects correspond to alterations…
-- **Epidemiological and Epizootological Monitoring and Spatiotemporal Dynamics of Plague in Natural Foci of Kazakhstan.** — Abdel Z, Zhumadilova Z, Mussagalieva R et al. *Pathogens* (2026). PMID [42515012](https://pubmed.ncbi.nlm.nih.gov/42515012/) / [DOI](https://doi.org/10.3390/pathogens15070685)
-  - 抄録: Plague remains a significant natural focal zoonotic infection with continuing epidemiological relevance in the Republic of Kazakhstan. This study provides a comprehensive assessment of epizootological dynamics in natural plague foci during 2020-2025 through the integration of historical epidemiologi…
-- **Famine, plague, and slaughters: The fleeing famine hypothesis of anorexia nervosa reconsidered.** — Udupa NS, Velimirović M, Robison M et al. *Psychol Rev* (2026). PMID [42475006](https://pubmed.ncbi.nlm.nih.gov/42475006/) / [DOI](https://doi.org/10.1037/rev0000643)
-  - 抄録: The fleeing famine hypothesis (FFH) posits that a genetically and evolutionarily based predisposition for food restriction and hyperactivity is activated among susceptible humans and nonhumans upon experiencing a prolonged energy deficit. Such circumstances manifest in the counterintuitive responses…
-- **Letter to the editor on "The plague of Athens (430-427 BC): integration of historical, clinical, and ancient DNA data supports an invasive nontyphoidal Salmonella enterica etiology," by Trakatelli et al., 2026.** — Rojo-Marcos G *Int J Infect Dis* (2026). PMID [42468736](https://pubmed.ncbi.nlm.nih.gov/42468736/) / [DOI](https://doi.org/10.1016/j.ijid.2026.108991)
-- **Vascular-associated bacterial burden and neuroinflammatory transcriptional responses observed in models of pneumonic plague.** — Smith BA, Klimko CP, Rodriguez CI et al. *Front Microbiol* (2026). PMID [42422735](https://pubmed.ncbi.nlm.nih.gov/42422735/) / [DOI](https://doi.org/10.3389/fmicb.2026.1865125)
-  - 抄録: Yersinia pestis is the etiologic agent of plague, and the disease is categorized into several forms, including bubonic, septicemic, and pneumonic. Plague meningitis is a rare but severe complication and estimated to occur in 6-11% of documented cases. It is most frequently observed in bubonic plague…
-- **A field-deployable high-resolution SNP genotyping platform for rapid surveillance of Yersinia pestis.** — Liu Y, Huang Q, Wu Y et al. *Virulence* (2026). PMID [42418343](https://pubmed.ncbi.nlm.nih.gov/42418343/) / [DOI](https://doi.org/10.1080/21505594.2026.2700072)
-  - 抄録: Yersinia pestis, the causative agent of plague, poses a persistent global health threat due to its rapid transmission and high mortality. To enable rapid, field-deployable surveillance, we developed a high-resolution, culture-independent genotyping assay for precise identification of Y. pestis linea…
-- **In Vitro Selection of Antibodies Targeting Yersinia pestis Membrane Lipids Using Nanodisc-Based Antigen Presentation.** — Bolding MR, Mozden SC, Pimentel OR et al. *Pathogens* (2026). PMID [42347263](https://pubmed.ncbi.nlm.nih.gov/42347263/) / [DOI](https://doi.org/10.3390/pathogens15060651)
-  - 抄録: Proteins are the most common targets for antibody discovery and vaccine development, but their sequence variability can limit the breadth of resulting antigens. Lipids represent an alternative class of antigens due to their structural conservation and roles in host-pathogen interactions. Here, we de…
-- **Lethal plague outbreaks in Lake Baikal hunter-gatherers 5,500 years ago.** — Macleod R, Seersholm FV, De Sanctis B et al. *Nature* (2026). PMID [42310115](https://pubmed.ncbi.nlm.nih.gov/42310115/) / [DOI](https://doi.org/10.1038/s41586-026-10540-5)
-  - 抄録: Plague is among the most devastating diseases in human history1. However, early strains of the plague-causing bacterium Yersinia pestis lacked virulence factors that are required for the bubonic form until around 3,800 years ago2,3. Consequently, the morbidity and mortality of early plague strains r…
-- **Bills of Mortality and the Birth of Epidemic Surveillance: Evidence, Uncertainty, and Decision-Making in Defoe's Plague Narrative.** — Tatsiou E, Karamanou M *Cureus* (2026). PMID [42266286](https://pubmed.ncbi.nlm.nih.gov/42266286/) / [DOI](https://doi.org/10.7759/cureus.108532)
-  - 抄録: By drawing parallels rather than following events exactly, we interpret Daniel Defoe's most important work as a literary response to the Bills of Mortality that foreshadows enduring concerns of epidemic surveillance. These include the aggregation of deaths in time and space, the interpretation of tr…
-- **An Overview of the Genetic Diversity and Epidemiological Potential of Yersinia pestis Populations in Natural Plague Foci of Kazakhstan.** — Abdirassilova A, Yessimseit D, Kassenova A et al. *Pathogens* (2026). PMID [42198677](https://pubmed.ncbi.nlm.nih.gov/42198677/) / [DOI](https://doi.org/10.3390/pathogens15050551)
-  - 抄録: This review provides a comprehensive overview of the genetic diversity and epidemiological potential of Yersinia pestis in Kazakhstan's natural plague foci, emphasizing the link between genotypic variation and outbreak capacity. Integrating historical epidemiological records with contemporary microb…
-- **A Likely Plague Epizootic Involving Wild Lagomorphs in the Mojave Desert of California: Public Health and Ecological Implications.** — Davis RM, Biggins DE *Vector Borne Zoonotic Dis* (2026). PMID [42138633](https://pubmed.ncbi.nlm.nih.gov/42138633/) / [DOI](https://doi.org/10.1177/15303667261451608)
-  - 抄録: Plague is a disease that poses serious threats to public and ecosystem health. Its causative bacterium, Yersinia pestis, was transported to North America around 1900, where it quickly became established in native rodent populations and spread throughout the western half of the United States by the m…
-- **[Optimization and applicability evaluation of pretreatment method for rapid detection of Yersinia pestis in clinical samples by the up-converting phosphor technology-based immunochromatographic assay].** — Tang Z, Zhang YY, Shen XN et al. *Zhonghua Yu Fang Yi Xue Za Zhi* (2026). PMID [42128683](https://pubmed.ncbi.nlm.nih.gov/42128683/) / [DOI](https://doi.org/10.3760/cma.j.cn112150-20250508-00401)
-  - 抄録: Objective: To optimize the pretreatment method of clinical samples in the up-converting phosphor technology-based immunochromatographic assay (UPT-ICA) for Yersinia pestis and evaluate its applicability. Methods: A total of 464 clinical samples (including 215 serum samples, 60 cerebrospinal fluid sa…
-- **2026-10-08** 初織り。向きは臨床・公衆衛生（たまさん選択）。一次資料は MMWR 2021 全文・WHO ファクトシート・厚労省届出基準（Shift_JIS を iconv で復号して原文確認）・感染症法原文（e-Gov API）。歴史編は別ファイルに分離（公開版では上のリンク先）。週次の自動収集の対象トピックとして登録済み
-- **2026-10-08（2回目・同日）** §4 診断を全面改稿。初回収集でヒットした Raberahona 2026（IMASOY 精度サブ研究）が**「PCR > 培養」「現場F1RDTは臨床判断に使えない（特異度74%）」**という土台の書き換えだったため、4-1/4-2/4-3 に分節。5行サマリの治療行にも反映。NAAT レビュー（Khosrojerdi 2026）は**本文未取得**のため ⚠️ 扱いで数値は載せず
-
-- **2026-10-13（2回目）** §1 疫学に**モンゴル・中央アジア**を追加（たまさんの持ち込みから）。21省中17省がリスク地域、直近確定例は2026年7月のホブド省、経路は**マーモット肉の摂食** — つまり問診項目に「野生齧歯類を食べたか」が加わる。モンゴルは一次資料が実質無く（NCZD 英語サイトは2018年止まり）ワイヤー依存である旨も明記。公開版の更新ログから本家のファイル名表記を外した
-- **2026-10-08（4回目・同日）** 公開ミラーの仕組みを拡張。本文を丸ごと写す設計だったため「一部の節だけ本家に留める」が表現できなかったので、`living_note_public_sync.py` に private ブロック除外機構を TDD で追加（テスト5本・先に落ちることを確認済み）。**このノートの公開版は、本家から一部の節を除いたものである**
 <!-- LN:LOG:END -->
