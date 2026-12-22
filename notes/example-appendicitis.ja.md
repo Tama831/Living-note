@@ -1,14 +1,14 @@
 ---
 topic: 虫垂炎 / appendicitis
 slug: appendicitis
-updated: 2026-12-02
+updated: 2026-12-23
 ---
 
 # 🌱 生きたノート: 虫垂炎 (ライブミラー)
 
 > **これは作者の実稼働インスタンスのライブミラーです** — 本家で週1回の自動収集
 > (PubMed) と織り直しが走るたび、このノートと鼓動 ([heartbeat](../data/heartbeat.json))
-> がここに push されます。**最終チェック: 2026-12-16 JST — 新着なし (ノートは前回のまま)。**
+> がここに push されます。**最終チェック: 2026-12-23 JST — ノート更新あり。**
 > **内容は AI が論文から編んだ要約であり、鵜呑みにしないでください。** 臨床判断は必ず
 > 原著と主治医・現場の判断に従ってください。各記述の出典リンクから原文に当たれます。
 > ⏳ = 収集済み・織り待ち / ✅ = 本文に編み込み済み。
@@ -19,8 +19,8 @@ updated: 2026-12-02
 - 虫垂炎は外科的急腹症で最も多い。生涯リスク6-9%、ピーク10-19歳。病態は「栄養-マイクロバイオーム-遺伝軸」で捉えられ、非複雑性と複雑性はサイトカイン像が異なる「二つの病気」かもしれない (Ryoo / Han 2026)。微生物は培養菌 (小児複雑性で大腸菌最多・確実性低, Almeida-Gomes 2026)・細菌叢・ウイルスの三層で語られるが、**ウイルス関与も自然軽快の機序も仮説止まり** (Berikkhanov 2026)
 - 診断は「**一つの検査で決めない・一時点で決めない**」へ収束: Alvarado は単独使用不可、連続型 pARC > 固定加点式、早期の曖昧例は**観察して測り直す** (単発 AAS の AUROC 0.629 → ∆AAS 0.932)。**スコアは集団を越えて持ち運べない** (妊婦の AIR は AUC 0.752, Tavakoli 2026)。逆向きの落とし穴として、**切ったあとも熱と腹痛が続くなら診断を開き直す** (Behçet 病, Shi 2026)
 - 画像は院内 CT 最強。妊婦は**超音波が先・MRI が次** (MRI 感度0.95/特異度0.97・陰性 MRI の見落とし報告なし, Habiro Alves / Khalaji 2026)。POCUS は rule-in 専用。AI/ML の高い AUC は**「臨床準備度より方法論の脆さ」の表れ** — 較正・外部検証・臨床有用性の報告が欠ける (Bašković & Pogorelić 2026)。土俵は精度競争から一次医療での振り分けへ (Hogervorst 2026, NCT06762275)
-- 非穿孔性の手術 vs 抗菌薬は shared decision-making だが、**時間軸で像が変わる** — 2年超で NOM 失敗38.9%・コスト優位は長期でも保たれる (Kahana 2026)。小児8 RCT でも1年の手術回避は62.5-70.0%で、**確実な根治は手術側** (Hamodat 2026)。ERAT は技術成功>95%でも再発が多く**まだ研究段階** (Rehné Jensen 2026)。腹腔鏡は小児でも創部感染・腸閉塞・再手術・在院で開腹に勝り、**腹腔内膿瘍は同等** (Bardisi 2026, 大半は観察研究)
-- 周術期は「抗菌薬で時間を稼いで24時間以内に切る」・**非複雑性の術後抗菌薬は不要へ** (Feltracco 2026)。複雑性は**個別化 step-up**、術後は**3日経口が静注に非劣性** (膿瘍 6.8% vs 4.9%・在院 -41時間・再入院 +4.7%, Abdirahman Mohamud 2026)。interval appendectomy の判断軸は年齢連動の腫瘍リスクへ (**40歳以上 15.2% vs 未満 2.1%**, Wu 2026)。蔵書3本→52本
+- 非穿孔性の手術 vs 抗菌薬は shared decision-making だが、**時間軸で像が変わる** — 2年超で NOM 失敗38.9%・コスト優位は長期でも保たれ (Kahana 2026)、北欧の社会レベル試算でも手術室時間と費用の節約になる (Suominen 2026, シナリオ上の数字)。小児8 RCT でも1年の手術回避は62.5-70.0%で、**確実な根治は手術側** (Hamodat 2026)。ERAT は技術成功>95%でも再発が多く**まだ研究段階** (Rehné Jensen 2026)。腹腔鏡は小児でも創部感染・腸閉塞・再手術・在院で開腹に勝り、**腹腔内膿瘍は同等** (Bardisi 2026, 大半は観察研究)
+- 周術期は「抗菌薬で時間を稼いで24時間以内に切る」・**非複雑性の術後抗菌薬は不要へ** (Feltracco 2026)。複雑性は**個別化 step-up**、術後は**3日経口が静注に非劣性** (膿瘍 6.8% vs 4.9%・在院 -41時間・再入院 +4.7%, Abdirahman Mohamud 2026)。interval appendectomy の判断軸は年齢連動の腫瘍リスクへ (**40歳以上 15.2% vs 未満 2.1%**, Wu 2026)
 <!-- LN:SUMMARY:END -->
 
 ## 🧵 横断まとめ
@@ -135,7 +135,7 @@ shared decision-making が型 (Talan & Di Saverio 2021) — この骨格は不�
 (Lin 2026) が現れ、小児の至適レジメン比較 (Kakar 2026) も続く。なぜ一部が抗菌薬なしでも
 治まるのか — その生物学はまだ説明されておらず、ウイルス性だから自然に引くという筋書きも
 証明されていない (Berikkhanov 2026, 後述)。(3) **費用対効果**は保存的
-治療が優位 (手術は16.5-83%高コスト、Farhad 2026)。患者選択・アルゴリズムの整理は narrative
+治療が優位 (手術は16.5-83%高コスト、Farhad 2026。長期と社会レベルの試算は後述)。患者選択・アルゴリズムの整理は narrative
 review 群 (Rincon Mora / Baana / Lehovsky & Hall / 小児は Hong, いずれも2026) で進み、小児では
 **内視鏡的虫垂治療 (ERAT) が手術・抗菌薬に続く第三の選択肢**として論じられ始めた (Hong 2026)。
 ただし ERAT を批判的に吟味した総説 (Rehné Jensen & Penninga 2026, 対象年齢を限らない) は、選ばれた
@@ -178,6 +178,18 @@ WSES 2025 ガイドラインと ACS の手引きに沿って治療史と現行�
 という限界を一段延ばした。NOM 中に見つかる虫垂腫瘍は約0.3%で、後述の腫瘍リスク軸とも接続する。
 ただし非 RCT 6件が混在し「失敗」の定義も研究間で揺れるため、この4割という数字は**再発の重症度・
 QOL・満足度を伴わない粗い指標**である点は留意が要る。
+
+費用の議論は、個人の数字から**社会レベルの試算**にも広がった。APPAC II (CT で確認された非穿孔性
+虫垂炎を、抗菌薬先行 [無作為化例] か腹腔鏡下虫垂切除先行 [適格だが非無作為化例] で治療した試験) の
+患者単位の費用データ (2018年の費用を2022年水準に更新) を使い、3年時点で抗菌薬を第一選択にする
+割合を10-50%と置いたシナリオモデルを組んだ北欧の試算 (Suominen 2026) では、**1人あたり抗菌薬先行が
+腹腔鏡下虫垂切除より €2198 安く**、フィンランド (人口570万) で**年間 €1.6-8.1 million・手術室時間
+721-3607 時間**、北欧全体で**€7.8-39.2 million・3329-16644 時間**の節約になる。著者らは、社会レベルでは
+治療費と手術室資源の大きな節約になると結論する。ただしこれは実測でなく、割合を仮定したシナリオ上の
+数字である。抄録からは、抗菌薬先行の失敗・手術移行の費用がどう織り込まれたか、費用の内訳も読めない
+(Kahana 2026 の長期失敗率と並べて読むとき、3年時点のモデルがそれを含むかは確かめたい点)。比較の
+片側が非無作為化の適格例とも読める書き方で、選択の偏りが入りうる (抄録の記載に基づく読みで、
+本文は未確認)。北欧の医療体制の外への外挿にも、抄録は触れていない。
 
 **複雑性 (complicated)**: 穿孔・蜂窩織炎 (phlegmon)・膿瘍では**個別化した step-up 戦略** — 静注
 抗菌薬と経皮的ドレナージによる保存的治療から、虫垂切除、さらには盲腸底部切除・回盲部切除まで —
@@ -287,6 +299,9 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 ### 未回収の問い
 - 抗菌薬先行群の**5年超**の再発率・QOL・満足度 — 2年超は Kahana 2026 が埋めた (失敗38.9%・中央値33.6ヶ月) が、
   「失敗」の定義が研究間で揺れており、再発の重症度と患者体験は依然ブラックボックス
+- **抗菌薬先行の費用・資源節約の実測での確かめ** — 北欧の試算 (Suominen 2026) は10-50%という仮定の割合に基づくシナリオで、
+  失敗後の手術費用の扱い・内訳、手術群が非無作為化例とも読める比較の偏り、北欧以外の医療体制への外挿が抄録からは読めない。
+  Kahana 2026 の長期失敗率と同じ土俵で費用を出し直せるか
 - 抗菌薬 vs 無投薬観察 (Lin 2026 が提起) の大規模 RCT — 「抗菌薬先行」の中身そのものの再検証
 - **自然軽快の生物学とウイルスの位置** — 抗菌薬なしで治まる非複雑性は何が違うのか。ウイルス前駆症状・検査陽性は
   独立した診断・予後価値を持つか。感染の時系列を局所炎症と転帰に結ぶ前向き研究が要る (Berikkhanov 2026 が枠組みを提示)
@@ -370,20 +385,25 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 50. **Khalaji A, Kiani P, Emami A et al.** MRI performance in diagnosing acute appendicitis during pregnancy: a systematic review of contemporary evidence. *Am J Nucl Med Mol Imaging* 2026;16(5):250-262. PMID [43101330](https://pubmed.ncbi.nlm.nih.gov/43101330/) / [DOI](https://doi.org/10.62347/PWSA7291) — [PMC13809679](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13809679/)・12研究1610例 (2020-2025年)・量的統合なし
 51. **Hamodat O, Najjar S, Alnamous A et al.** Antibiotic-Based Nonoperative Management Versus Appendectomy for Uncomplicated Acute Appendicitis in Children: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. *J Clin Med* 2026;15(22):8910. PMID [43090943](https://pubmed.ncbi.nlm.nih.gov/43090943/) / [DOI](https://doi.org/10.3390/jcm15228910) — [PMC13803771](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13803771/)・PROSPERO CRD420261447254・8 RCT・1920児
 52. **Feltracco H, Bence CM.** Advances in appendectomy for uncomplicated appendicitis. *Semin Pediatr Surg* 2026;45:151703. PMID [43067584](https://pubmed.ncbi.nlm.nih.gov/43067584/) / [DOI](https://doi.org/10.1016/j.sempedsurg.2026.151703) — 小児の総説 (章)
+53. **Suominen S, Haijanen J, Lund H, Hurme S, Kortelainen M, Salminen P.** Non-operative treatment of uncomplicated acute appendicitis: evaluation of potential cost and resource savings in the Nordic region. *Br J Surg* 2026. PMID [43204833](https://pubmed.ncbi.nlm.nih.gov/43204833/) / [DOI](https://doi.org/10.1093/bjs/znag157) — APPAC II 試験の患者単位の費用データに基づくシナリオモデル (フィンランド・北欧)
 
 > ※ No.4-28 は 2026-08-07 第1便、No.29-33 は同日第2便、No.34 は 2026-08-14 便、No.35-36 は 2026-08-29 便、
-> No.37 は 2026-09-13 便、No.38 は 2026-10-11 便、No.39-43 は 2026-10-19 便、No.44 は 2026-11-03 便、No.45-46 は 2026-11-18 便、No.47 は 2026-11-25 便、No.48-52 は 2026-12-02 便の編み込み分。書誌はいずれも PubMed メタデータ (get_article_metadata / efetch) と全件照合済み。
+> No.37 は 2026-09-13 便、No.38 は 2026-10-11 便、No.39-43 は 2026-10-19 便、No.44 は 2026-11-03 便、No.45-46 は 2026-11-18 便、No.47 は 2026-11-25 便、No.48-52 は 2026-12-02 便、No.53 は 2026-12-23 便の編み込み分。No.1-52 の書誌はいずれも PubMed メタデータ (get_article_metadata / efetch) と全件照合済み。No.53 は収集ログの記載どおりで、PubMed 照合は未実施。
 > 収集ログ側の DOI は第1便で9件 (No.5, 10, 11, 15, 16, 17, 21, 23, 24 相当)、第2便でも2件 (No.29, 30 相当) に
 > 別論文の DOI が混入していたため、本リストでは PubMed 照合値に訂正した。2026-08-14 便 (No.34)・2026-08-29 便
 > (No.35-36)・2026-09-13 便 (No.37)・2026-10-11 便 (No.38)・2026-10-19 便 (No.39-43)・2026-11-03 便 (No.44)・2026-11-18 便 (No.45-46)・2026-11-25 便 (No.47)・2026-12-02 便 (No.48-52) は PMID・DOI とも収集ログと
 > PubMed 照合値が一致 (No.50 の DOI は大文字小文字の表記差のみ) — **9便連続で混入なし**。混入は第1・第2便 (2026-08-07) に限られ、収集ロジックかソース側の変化で自然に解消したと
 > 判断し、`living_notes_update.py` の DOI 抽出は**「修理不要・監視のみ」に格下げ済み**
 > (今後も編み込み時の PubMed 照合は続け、再発したら修理に戻す)。
-
 <!-- LN:BIB:END -->
 
 ## 🆕 新着ログ
 <!-- LN:LOG:START -->
+
+### ✅ 2026-12-23 収集分 (1件・織り込み済み)
+
+- **Non-operative treatment of uncomplicated acute appendicitis: evaluation of potential cost and resource savings in the Nordic region.** — Suominen S, Haijanen J, Lund H et al. *Br J Surg* (2026). PMID [43204833](https://pubmed.ncbi.nlm.nih.gov/43204833/) / [DOI](https://doi.org/10.1093/bjs/znag157)
+  - 結論: At a societal level, antibiotic therapy for uncomplicated acute appendicitis would result in substantial treatment cost and OR resource savings.
 
 ### ✅ 2026-12-02 収集分 (5件・編み込み済み)
 
@@ -436,12 +456,5 @@ Klebsiella 属が続く。腸内細菌科と嫌気性菌を軸に、Pseudomonas�
 
 - **Repeated scoring with the adult appendicitis score improves the sensitivity and the specificity of appendicitis diagnosis in patients with early equivocal signs of appendicitis: a secondary analysis.** — Lastunen KS, Leppäniemi AK, Mentula PJ *Eur J Trauma Emerg Surg* (2026). PMID [42690425](https://pubmed.ncbi.nlm.nih.gov/42690425/) / [DOI](https://doi.org/10.1007/s00068-026-03326-x)
   - 抄録: The utilization of computed tomography in the early stage of acute appendicitis may result in overdiagnosis and unnecessarily expose patients to ionising radiation. The Adult Appendicitis Score (AAS) can be used to select patients for imaging. Observation and re-scoring in the DIAMOND trial reduced …
-
-### ✅ 2026-08-29 収集分 (2件・編み込み済み)
-
-- **Comparison of the Alvarado Score with Alternative Diagnostic Tools in Pediatric Acute Appendicitis: A Literature Review.** — Tchouala Tchakoute P, Iuhas A, Nechita VI et al. *Pediatr Rep* (2026). PMID [42646659](https://pubmed.ncbi.nlm.nih.gov/42646659/) / [DOI](https://doi.org/10.3390/pediatric18040115)
-  - 抄録: Acute appendicitis is a leading pediatric surgical emergency. Timely diagnosis remains challenging, particularly in young children with atypical presentations. Clinical evaluation alone yields variable diagnostic performance, prompting the use of risk stratification tools. To evaluate and compare th…
-- **Long-term outcomes of non-operative compared to operative management of acute uncomplicated appendicitis - a systematic review and meta-analysis.** — Kahana N, Boaz E, Emile SH et al. *Am J Surg* (2026). PMID [42636733](https://pubmed.ncbi.nlm.nih.gov/42636733/) / [DOI](https://doi.org/10.1016/j.amjsurg.2026.117203)
-  - 抄録: We evaluated long-term outcomes of non-operative management (NOM) versus surgical management of acute uncomplicated appendicitis. Systematic review of studies comparing NOM versus surgery with ≥2 years follow-up. Primary outcome was long-term failure rate. 9/1635 studies were included (3 RCTs; 6 non…
 
 <!-- LN:LOG:END -->
